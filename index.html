@@ -19,7 +19,7 @@ nav{display:flex;gap:24px;color:#4d5a73;font-size:.93rem}nav a:hover{color:var(-
 section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 35px}.kicker{font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);font-weight:850}.section-head h2{font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-1px;margin:8px 0}.section-head p{color:var(--muted);margin:0}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:23px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 16px 35px #15284c12}.icon{width:44px;height:44px;border-radius:13px;background:#edf1ff;display:grid;place-items:center;font-size:1.3rem;margin-bottom:15px}.card h3{margin:0 0 8px}.card p{color:var(--muted);font-size:.92rem;margin:0 0 17px}.card a{color:var(--blue);font-weight:800;font-size:.9rem}
 .practice{background:#edf2ff}.practice-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:start}.practice-copy h2{font-size:2.35rem;line-height:1.12;letter-spacing:-1px}.practice-copy p{color:var(--muted)}.quiz{background:#fff;border:1px solid #dfe6f4;border-radius:18px;padding:25px;box-shadow:0 12px 30px #15284c0c}.quiz-top{display:flex;justify-content:space-between;color:var(--muted);font-size:.83rem}.quiz h3{font-size:1.1rem;margin:20px 0}.options{display:grid;gap:10px}.option{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;cursor:pointer;color:var(--ink);font:inherit}.option:hover{border-color:var(--blue);background:#f7f8ff}.option.correct{border-color:#0c9b71;background:#eafaf4}.option.wrong{border-color:#d65b5b;background:#fff1f1}.feedback{min-height:28px;margin:12px 0;color:var(--muted);font-size:.9rem}.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.day{padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px}.day b{color:var(--blue);font-size:.8rem}.day h3{font-size:1rem;margin:8px 0}.day p{font-size:.85rem;color:var(--muted);margin:0}
+.test-centre-wrap{max-width:1120px}.test-intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 34px}.test-option-card,.estimator-card{padding:23px;border:1px solid #244a65;border-radius:16px;background:linear-gradient(145deg,#102b44,#0b1d31);color:#eff8ff}.test-option-card h3,.test-section-title h3{margin:10px 0 8px;color:#f3faff}.test-option-card p,.test-section-title p{color:#a9c2d7;line-height:1.6}.test-option-card small,.estimator-card small{display:block;color:#91abc0;font-size:.78rem;line-height:1.5;margin-top:12px}.test-chip{font-size:.68rem;font-weight:850;letter-spacing:1.4px;color:#60e2ed}.test-section-title{margin:28px 0 12px}.test-section-title h3{font-size:1.45rem}.estimator-card{max-width:720px}.estimator-card label{display:block;color:#d8eaf6;margin-bottom:8px}.estimator-card input{margin-bottom:12px;background:#f8fbff;color:#10243a}.estimate-result{margin-top:15px;padding:14px;border-radius:11px;background:#0a1a2b;border:1px solid #2c536d;color:#dffaff;line-height:1.65}.test-notice{margin-top:24px;padding:16px;border:1px solid #31516a;border-radius:12px;background:#0b2033;color:#a9c2d7;font-size:.88rem;line-height:1.6}.test-notice b{color:#66e2ed}@media(max-width:700px){.test-intro-grid{grid-template-columns:1fr}}\n.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.day{padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px}.day b{color:var(--blue);font-size:.8rem}.day h3{font-size:1rem;margin:8px 0}.day p{font-size:.85rem;color:var(--muted);margin:0}
 .cta{background:linear-gradient(115deg,#14264c,#244b91);color:#fff;border-radius:22px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta p{color:#d5def0;margin-bottom:0}.cta h2{margin:0;font-size:2rem}
 form{display:grid;gap:12px;max-width:600px;margin:auto;background:#fff;padding:26px;border:1px solid var(--line);border-radius:17px}input,textarea,select{width:100%;padding:13px;border:1px solid #dce3ef;border-radius:10px;font:inherit;background:#fff}textarea{min-height:110px;resize:vertical}label{font-size:.86rem;font-weight:750}footer{background:#0d1932;color:#dce4f3;padding:35px 0;margin-top:30px}footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer small{color:#aab7d0}.notice{font-size:.8rem;color:#74819a;margin-top:15px}
 @media(max-width:800px){nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}.nav.open nav{display:flex}.menu{display:block}.nav>.btn{display:none}.hero-grid,.practice-grid{grid-template-columns:1fr}.study-card{max-width:470px}.cards{grid-template-columns:repeat(2,1fr)}.plan{grid-template-columns:repeat(2,1fr)}.stats{margin-top:18px}}
@@ -424,9 +424,31 @@ body.member-page-open footer{margin-top:0}
 <article class="card"><div class="icon">🏆</div><h3>JEE Advanced pathway</h3><p>Work on deeper understanding, multi-step reasoning and mixed concepts.</p><a href="#practice" onclick="showMemberPage('practice');return false;">Try a question →</a></article>
 <article class="card"><div class="icon">🗂️</div><h3>Notes & revision</h3><p>Use concise topic notes and a repeatable revision routine.</p><a href="#contact" onclick="setCourse('Notes and revision')">Request resources →</a></article>
 </div></div></section>
-<section class="member-only member-page" id="practice"><div class="wrap practice-grid"><button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button><div class="practice-copy"><div class="kicker">JEE test centre</div><h2>Practice belongs here.</h2><p>Chapter lessons are reserved for detailed teaching and fully worked solutions. Quizzes, timed attempts and score analysis belong in this separate testing area.</p><div class="topic-note"><b>Test pathways</b><ul><li>Chapter-wise custom practice — planned</li><li>Subject-wise JEE Main practice — planned</li><li>JEE Main and JEE Advanced mock tests — planned</li><li>Previous-year paper practice and recurring PYQ-pattern sets — planned</li><li>Timed attempts, marking schemes and score analysis — planned</li></ul><p>The question beside this panel is currently a demonstration question, not an official PYQ.</p></div></div>
-<div class="quiz"><div class="quiz-top"><span>DEMO · PHYSICS · ELECTROSTATICS</span><span id="qcount">Sample question</span></div><h3>Two point charges exert an electrostatic force F on each other in vacuum. If the distance between them is doubled, what is the new force?</h3><div class="options" id="options"><button class="option" onclick="answer(this,false)">A. 2F</button><button class="option" onclick="answer(this,true)">B. F/4</button><button class="option" onclick="answer(this,false)">C. F/2</button><button class="option" onclick="answer(this,false)">D. 4F</button></div><div class="feedback" id="feedback" aria-live="polite">Select one option to check your answer.</div><div class="quiz-actions"><span id="score" style="font-size:.85rem;color:#64718a">Score: 0 / 1</span><button class="btn light" onclick="resetQuiz()">Try again</button></div></div>
-</div></section>
+<section class="member-only member-page" id="practice">
+ <div class="wrap test-centre-wrap">
+  <button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
+  <div class="section-head"><div class="kicker">JEE TEST CENTRE</div><h2>Previous-year mock tests</h2><p>Attempt official past papers in exam conditions, then review your score and historical rank trends.</p></div>
+  <div class="test-intro-grid">
+   <article class="test-option-card"><span class="test-chip">JEE MAIN</span><h3>Previous-year papers</h3><p>Open NTA's official paper and answer-key archive. Choose JEE (Main), select Past papers, and pick a year/session.</p><a class="btn" href="https://examination.nta.gov.in/documents/?type=answer-key" target="_blank" rel="noopener">Open NTA paper archive ↗</a><small>Official NTA document archive. Paper availability depends on the year and release.</small></article>
+   <article class="test-option-card"><span class="test-chip">JEE ADVANCED</span><h3>Paper 1 + Paper 2</h3><p>Choose a year from the official JEE Advanced archive and attempt both papers together for a full simulation.</p><a class="btn" href="https://jeeadv.ac.in/archive.html" target="_blank" rel="noopener">Open official paper archive ↗</a><small>Includes official question papers from multiple years.</small></article>
+  </div>
+  <div class="test-section-title"><span class="profile-label">01 / PERFORMANCE ESTIMATOR</span><h3>JEE Main percentile & rank estimate</h3><p>Enter your total score out of 300. This uses broad 2025 historical marks-to-percentile bands and an approximate candidate pool; real NTA percentile is shift-normalised.</p></div>
+  <div class="estimator-card">
+   <label for="mainMarks">JEE Main score (out of 300)</label><input id="mainMarks" type="number" min="0" max="300" step="1" placeholder="Enter your marks">
+   <button class="btn" type="button" onclick="estimateMain()">Estimate percentile & rank</button>
+   <div class="estimate-result" id="mainEstimate" aria-live="polite">Your estimate will appear here.</div>
+   <small>Reference: 2025 trend data. Rank uses an approximate 14.75 lakh candidate pool. Not an NTA prediction or guarantee.</small>
+  </div>
+  <div class="test-section-title"><span class="profile-label">02 / PERFORMANCE ESTIMATOR</span><h3>JEE Advanced rank estimate</h3><p>Enter your combined Paper 1 + Paper 2 score out of 360. The estimate is for the Common Rank List (CRL) trend.</p></div>
+  <div class="estimator-card">
+   <label for="advMarks">JEE Advanced aggregate score (out of 360)</label><input id="advMarks" type="number" min="0" max="360" step="1" placeholder="Enter combined marks">
+   <button class="btn" type="button" onclick="estimateAdvanced()">Estimate CRL rank range</button>
+   <div class="estimate-result" id="advEstimate" aria-live="polite">Your estimate will appear here.</div>
+   <small>Reference: JEE Advanced 2025 CRL marks-to-rank trend. Subject-wise qualifying marks and tie-break rules also matter.</small>
+  </div>
+  <div class="test-notice"><b>Important:</b> These calculators are historical practice guides only. JEE Main percentile depends on the candidate's shift and normalisation. JEE Advanced rank depends on that year's paper difficulty, candidate performance, subject-wise marks, category and tie-break rules. Official results always take priority.</div>
+ </div>
+</section>
 <section class="member-only member-page" id="plan"><div class="wrap"><button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button><div class="section-head"><div class="kicker">A practical routine</div><h2>Build a steady study rhythm</h2><p>A sample weekly structure. Adjust the time and topics to your syllabus and school schedule.</p></div><div class="plan">
 <div class="day"><b>DAY 01</b><h3>Learn concepts</h3><p>Study one Physics concept and write a short summary.</p></div>
 <div class="day"><b>DAY 02</b><h3>Problem practice</h3><p>Solve Chemistry questions and review explanations.</p></div>
@@ -1286,5 +1308,26 @@ item.addEventListener('click',open);item.addEventListener('keydown',e=>{if(e.key
 });
 });
 })();
+
+function estimateMain(){
+ const el=document.getElementById('mainMarks'),out=document.getElementById('mainEstimate'),m=Number(el.value);
+ if(el.value===''||!Number.isFinite(m)||m<0||m>300){out.textContent='Enter a valid score from 0 to 300.';return;}
+ const bands=[[0,0.8],[10,9.7],[20,33.2],[30,56.6],[40,71.3],[50,81.0],[60,86.9],[70,90.7],[80,94.75],[90,96.06],[100,96.98],[110,97.69],[120,98.25],[130,98.67],[140,98.99],[150,99.24],[160,99.43],[170,99.57],[180,99.69],[190,99.78],[200,99.85],[210,99.89],[220,99.93],[230,99.96],[240,99.975],[250,99.989],[260,99.994],[270,99.996],[280,99.9974],[300,99.9999]];
+ let j=1;while(j<bands.length&&m>bands[j][0])j++;
+ const a=bands[Math.max(0,j-1)],b=bands[Math.min(j,bands.length-1)],p=a[1]+(b[1]-a[1])*(m-a[0])/(b[0]-a[0]);
+ const rank=Math.max(1,Math.round((100-p)/100*1475103));
+ out.innerHTML='<b>Estimated percentile: '+p.toFixed(2)+'</b><br><b>Indicative AIR: '+rank.toLocaleString('en-IN')+'</b><br><span>Broad 2025 trend estimate only. Different shifts can produce different percentiles at the same marks.</span>';
+}
+function estimateAdvanced(){
+ const el=document.getElementById('advMarks'),out=document.getElementById('advEstimate'),m=Number(el.value);
+ if(el.value===''||!Number.isFinite(m)||m<0||m>360){out.textContent='Enter a valid aggregate score from 0 to 360.';return;}
+ const points=[[74,33859],[80,28750],[85,25001],[90,21800],[94,20001],[100,16502],[110,12702],[120,9702],[130,7402],[140,5602],[150,4302],[160,3302],[170,2602],[180,2002],[190,1602],[200,1202],[210,902],[220,702],[230,502],[240,402],[250,302],[260,202],[278,101],[332,1]];
+ if(m<74){out.innerHTML='Below the 2025 CRL aggregate qualifying mark of 74. A CRL rank was not guaranteed at this score in 2025.';return;}
+ if(m>=332){out.innerHTML='At or above the 2025 top score band (332/360). Historical top-rank territory; exact rank depends on tie-breaks.';return;}
+ let j=1;while(j<points.length&&m>points[j][0])j++;
+ const lo=points[j-1],hi=points[j],r=Math.round(lo[1]+(hi[1]-lo[1])*(m-lo[0])/(hi[0]-lo[0]));
+ const spread=Math.max(50,Math.round(r*.06));
+ out.innerHTML='<b>Indicative 2025 CRL rank range: '+Math.max(1,r-spread).toLocaleString('en-IN')+' – '+(r+spread).toLocaleString('en-IN')+'</b><br><span>Interpolated from broad 2025 marks-to-rank reference points; this is not an official rank predictor.</span>';
+}
 </script>
 </body></html>
