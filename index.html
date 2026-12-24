@@ -132,4 +132,4 @@ auth.onAuthStateChanged(function(user){
  else{authPanels.classList.remove('hidden');studentDashboard.classList.add('hidden');}
 });
 </script>
-</body></html>
+<script>document.querySelectorAll("#studentDashboard .card, #courses .card").forEach(function(card){var heading=card.querySelector("h3");var link=card.querySelector("a");if(!heading||!link)return;var name=heading.textContent.trim().toLowerCase();var subject=name==="physics"?"physics":name==="chemistry"?"chemistry":name==="mathematics"?"mathematics":null;if(subject){link.setAttribute("href","#subjectPages");link.addEventListener("click",function(e){e.preventDefault();openSubjectPage(subject)})}});</script></body></html>
