@@ -380,6 +380,30 @@ body.member-page-open footer{margin-top:0}
 .official-paper-note{color:#9eb9cc;font-size:.85rem;line-height:1.6;margin-top:18px}
 @media(max-width:700px){.official-papers-grid{grid-template-columns:1fr}.official-paper-card{padding:20px}.official-paper-card p{min-height:0}}
 
+/* CHAPTER-WISE PROGRESS TRACKER */
+.chapter-tracker{margin:26px 0 30px;padding:22px;border:1px solid #294d67;border-radius:18px;background:linear-gradient(145deg,#0e263c,#091a2b);color:#eaf6ff}
+.chapter-tracker-intro{margin:-4px 0 18px;color:#9eb9ce;font-size:.86rem;line-height:1.55}
+.chapter-progress-subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chapter-progress-summary{padding:16px;border:1px solid #294d67;border-radius:13px;background:#0b2033}
+.chapter-progress-summary b{display:block;color:#f4fbff;font-size:1rem}
+.chapter-progress-summary strong{display:block;margin:8px 0 9px;color:#64e0ec;font-size:1.55rem}
+.chapter-progress-summary small{color:#91acc2;font-size:.72rem}
+.chapter-progress-track{height:7px;overflow:hidden;border-radius:20px;background:#1a3449}
+.chapter-progress-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#2868ed,#16c5d6);transition:width .2s}
+.chapter-tracker-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 12px}
+.chapter-tracker-controls label{color:#b8cede;font-size:.82rem;font-weight:750}
+.chapter-tracker-controls select{padding:9px 12px;border:1px solid #31536c;border-radius:9px;background:#102b42;color:#eff8ff;font:inherit}
+.chapter-tracker-controls span{color:#8eabc1;font-size:.76rem}
+.chapter-progress-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chapter-progress-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #25455d;border-radius:10px;background:#0a1d2e;min-width:0}
+.chapter-progress-row label{display:flex;align-items:center;gap:9px;min-width:0;flex:1;color:#e5f1fa;font-size:.82rem;cursor:pointer}
+.chapter-progress-row input{width:17px;height:17px;accent-color:#19bed2;flex:0 0 auto}
+.chapter-progress-row.is-done label span{text-decoration:line-through;color:#83a6bb}
+.chapter-progress-row button{border:1px solid #31546d;border-radius:8px;padding:6px 9px;background:#102b42;color:#72e2ec;font-size:.72rem;font-weight:750;cursor:pointer}
+.chapter-progress-row button:hover{border-color:#53d9e7;color:#fff}
+.chapter-tracker-footnote{margin:16px 0 0;padding:12px 14px;border:1px solid #25485f;border-radius:10px;background:#0a1b2a;color:#a8c3d7;font-size:.8rem;line-height:1.5}
+@media(max-width:700px){.chapter-progress-subjects{grid-template-columns:1fr}.chapter-progress-list{grid-template-columns:1fr}.chapter-tracker{padding:16px}}
+
 </style>
 </head>
 <body>
@@ -438,6 +462,14 @@ body.member-page-open footer{margin-top:0}
     <a href="#courses"><span class="quick-symbol">▤</span><span><b>Explore learning</b><small>Browse the learning platform</small></span><span class="quick-arrow">→</span></a>
   </div>
   
+<div class="chapter-tracker" id="chapterProgressTracker">
+ <div class="dash-section-heading"><div><div class="kicker">YOUR SYLLABUS CHECKPOINT</div><h3>Chapter-wise progress</h3></div><span class="dash-small-note" id="chapterProgressTotal">0 / 0 completed</span></div>
+ <p class="chapter-tracker-intro">Mark a chapter complete when you have finished its lessons and revision. You can reopen it any time.</p>
+ <div class="chapter-progress-subjects" id="chapterProgressSubjects"></div>
+ <div class="chapter-tracker-controls"><label for="chapterProgressFilter">View chapters</label><select id="chapterProgressFilter"><option value="all">All subjects</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="mathematics">Mathematics</option></select><span id="chapterProgressHint">Start with any chapter you are studying.</span></div>
+ <div class="chapter-progress-list" id="chapterProgressList"></div>
+ <p class="chapter-tracker-footnote" id="chapterProgressNext">Your next suggested chapter will appear here.</p>
+</div>
 <div class="smart-dash" id="smartDashboardInsights">
  <div class="dash-section-heading"><div><div class="kicker">YOUR PERFORMANCE</div><h3>Smart student dashboard</h3></div><span class="dash-small-note">Personal progress overview</span></div>
  <div class="smart-dash-stats">
@@ -451,7 +483,7 @@ body.member-page-open footer{margin-top:0}
   <article class="smart-dash-panel"><h3>What to focus on next</h3><p id="sdFocusIntro">Your practice insights will appear here.</p><div id="sdFocus"></div></article>
  </div>
  <article class="smart-dash-panel smart-history"><h3>Recent practice activity</h3><div id="sdHistory"></div></article>
- <p class="smart-dash-note">These insights use practice attempts and weekly checklist data stored in this browser. They are not synced across devices. Chapter-level accuracy will be added when practice sessions save verified chapter tags.</p>
+ <p class="smart-dash-note">Practice insights use saved attempts; chapter completion is tracked separately in your syllabus tracker. Completion does not measure test accuracy.</p>
 </div>
 </div></div></section>
 
@@ -710,6 +742,37 @@ function openSubjectPage(s){document.querySelectorAll("#subjectPages .subject-pa
 let answered=false;
 function answer(btn,correct){if(answered)return;answered=true;document.querySelectorAll('.option').forEach(b=>b.disabled=true);btn.classList.add(correct?'correct':'wrong');if(!correct)document.querySelectorAll('.option')[1].classList.add('correct');document.getElementById('feedback').textContent=correct?'Correct! By Coulomb’s law, force is inversely proportional to the square of distance.':'Not quite. The correct answer is F/4. Coulomb’s law gives F ∝ 1/r².';document.getElementById('score').textContent='Score: '+(correct?1:0)+' / 1';}
 function resetQuiz(){answered=false;document.querySelectorAll('.option').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});document.getElementById('feedback').textContent='Select one option to check your answer.';document.getElementById('score').textContent='Score: 0 / 1';}
+/* CHAPTER PROGRESS TRACKER */
+(function(){
+ const storageKey='iitJeMantraChapterProgress',ids=['physics','chemistry','mathematics'],labels={physics:'Physics',chemistry:'Chemistry',mathematics:'Mathematics'},$=id=>document.getElementById(id);
+ if(!$('chapterProgressTracker'))return;
+ function read(){try{const v=JSON.parse(localStorage.getItem(storageKey)||'{}');return v&&typeof v==='object'?v:{};}catch(e){return {};}}
+ function chapters(){const out={};ids.forEach(id=>{const p=$(id+'Page');out[id]=p?Array.from(p.querySelectorAll('.chapter-grid .chapter-item b')).map(b=>b.textContent.replace(/^\d+\.\s*/,'').trim()).filter(Boolean):[];});return out;}
+ function render(){
+  const all=chapters(),doneMap=read(),filter=$('chapterProgressFilter').value;let total=0,done=0,next=null;
+  $('chapterProgressSubjects').innerHTML='';
+  ids.forEach(id=>{const names=all[id]||[],n=names.filter(x=>doneMap[id]&&doneMap[id][x]).length;total+=names.length;done+=n;
+   const card=document.createElement('article');card.className='chapter-progress-summary';
+   const title=document.createElement('b');title.textContent=labels[id];const pct=document.createElement('strong');pct.textContent=(names.length?Math.round(n/names.length*100):0)+'%';
+   const track=document.createElement('div');track.className='chapter-progress-track';const bar=document.createElement('i');bar.style.width=(names.length?n/names.length*100:0)+'%';track.appendChild(bar);
+   const note=document.createElement('small');note.textContent=n+' of '+names.length+' chapters completed';card.append(title,pct,track,note);$('chapterProgressSubjects').appendChild(card);
+   if(!next){const upcoming=names.find(x=>!(doneMap[id]&&doneMap[id][x]));if(upcoming)next={id,name:upcoming};}
+  });
+  $('chapterProgressTotal').textContent=done+' / '+total+' completed';$('chapterProgressHint').textContent=total?Math.round(done/total*100)+'% of listed chapters completed':'No chapter list found.';
+  const list=$('chapterProgressList');list.innerHTML='';
+  ids.filter(id=>filter==='all'||filter===id).forEach(id=>(all[id]||[]).forEach((name,index)=>{
+   const checked=!!(doneMap[id]&&doneMap[id][name]),row=document.createElement('div');row.className='chapter-progress-row'+(checked?' is-done':'');
+   const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=checked;input.setAttribute('aria-label','Mark '+name+' complete');
+   const text=document.createElement('span');text.textContent=(index+1)+'. '+name;
+   input.addEventListener('change',()=>save(id,name,input.checked));label.append(input,text);row.appendChild(label);
+   const button=document.createElement('button');button.type='button';button.textContent=checked?'Reopen':'Complete';button.addEventListener('click',()=>save(id,name,!checked));row.appendChild(button);list.appendChild(row);
+  }));
+  $('chapterProgressNext').textContent=next?'Suggested next: '+labels[next.id]+' — '+next.name+'. This is the first unfinished chapter in the listed syllabus, not a weakness prediction.':(total?'All listed chapters are marked complete. Keep revising and practising.':'Chapter progress will appear when chapter lists are available.');
+ }
+ function save(id,name,checked){const data=read();if(!data[id])data[id]={};if(checked)data[id][name]=true;else delete data[id][name];localStorage.setItem(storageKey,JSON.stringify(data));render();}
+ $('chapterProgressFilter').addEventListener('change',render);window.refreshChapterProgress=render;render();
+})();
+
 </script>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -731,7 +794,8 @@ const db = firebase.firestore();
 const cloudKeys = {
  'iitJeMantraExamGoals':'examGoals',
  'iitJeMantraAttempts':'practiceAttempts',
- 'iitJeMantraWeeklyPlanner':'weeklyPlanner'
+ 'iitJeMantraWeeklyPlanner':'weeklyPlanner',
+ 'iitJeMantraChapterProgress':'chapterProgress'
 };
 const nativeStorageSetItem = Storage.prototype.setItem;
 let cloudDataReady = false;
@@ -771,7 +835,8 @@ async function loadStudentCloudData(user){
   const fields={
    'iitJeMantraExamGoals':'examGoals',
    'iitJeMantraAttempts':'practiceAttempts',
-   'iitJeMantraWeeklyPlanner':'weeklyPlanner'
+   'iitJeMantraWeeklyPlanner':'weeklyPlanner',
+   'iitJeMantraChapterProgress':'chapterProgress'
   };
   if(snap.exists){
    const data=snap.data()||{};
@@ -781,6 +846,7 @@ async function loadStudentCloudData(user){
    });
   }else{
    const initial={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+   if(!localStorage.getItem('iitJeMantraChapterProgress'))nativeStorageSetItem.call(localStorage,'iitJeMantraChapterProgress','{}');
    Object.keys(fields).forEach(key=>{
     let value;
     try{value=JSON.parse(localStorage.getItem(key)||(key==='iitJeMantraAttempts'?'[]':'{}'));}catch(e){value=key==='iitJeMantraAttempts'?[]:{};}
