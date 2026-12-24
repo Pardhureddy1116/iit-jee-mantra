@@ -284,7 +284,7 @@ body.member-page-open footer{margin-top:0}
 .custom-builder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
 .custom-builder label{display:flex;flex-direction:column;gap:7px;color:#d9eaf7;font-size:.9rem;font-weight:700}
 .custom-builder select{width:100%;min-height:44px;padding:10px;border:1px solid #365a75;border-radius:9px;background:#0a1d31;color:#eff8ff}
-.custom-builder select[multiple]{min-height:125px}
+.custom-builder select[multiple]{min-height:125px}.custom-chapter-picker{display:flex;flex-direction:column;gap:7px;color:#d9eaf7;font-size:.9rem;font-weight:700}.custom-chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:230px;overflow:auto;padding:10px;border:1px solid #365a75;border-radius:10px;background:#0a1d31}.custom-chapter-option{display:flex;align-items:center;gap:8px;padding:7px;border-radius:7px;background:#102b42;color:#eaf6ff;font-size:.82rem;font-weight:600}.custom-chapter-option input{width:16px;height:16px;accent-color:#20b8c8;flex:0 0 auto}.custom-field-label{font-weight:700}@media(max-width:480px){.custom-chapter-list{grid-template-columns:1fr}}
 .custom-hint{font-size:.8rem;color:#93aec4!important}
 .custom-session{display:none;margin:22px 0;padding:22px;border:1px solid #2a526d;border-radius:18px;background:#091b2e;color:#eaf6ff}
 .custom-session.active{display:block}.custom-session-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
@@ -485,7 +485,7 @@ body.member-page-open footer{margin-top:0}
    <p>Create a practice session around exactly what you want to improve. Pick a subject, one or more available chapters, a difficulty level and the number of questions.</p>
    <div class="custom-builder">
     <label>Subject<select id="customSubject" onchange="updateCustomChapters()"><option value="All">All subjects</option><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Mathematics">Mathematics</option></select></label>
-    <label>Chapter(s)<select id="customChapters" multiple aria-describedby="customChapterHint"></select><small class="custom-hint" id="customChapterHint">Choose one or more chapters. Use Ctrl (Windows) to select multiple.</small></label>
+    <div class="custom-chapter-picker"><span class="custom-field-label">Choose chapters</span><div id="customChapters" class="custom-chapter-list" aria-describedby="customChapterHint"></div><small class="custom-hint" id="customChapterHint">Tick one or more chapters, or leave all unticked to include every chapter in the selected subject.</small></div>
     <label>Difficulty<select id="customDifficulty"><option value="All">All levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></label>
     <label>Number of questions<select id="customCount"><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option></select></label>
    </div>
@@ -1476,22 +1476,26 @@ let activeMock=[],mockIndex=0,mockAnswers={},mockReview={},mockSeconds=1800,mock
 
 /* CUSTOM PRACTICE BUILDER */
 let customPool=[],customIndex=0,customCorrect=0,customWrong=0,customResponses=[],customCurrentAnswered=false;
+function getSelectedCustomChapters(){
+ return [...document.querySelectorAll('#customChapters input[type="checkbox"]:checked')].map(el=>el.value);
+}
 function updateCustomChapters(){
  const subject=document.getElementById('customSubject').value,sel=document.getElementById('customChapters');
  const chapters=[...new Set(mainMockBank.filter(q=>subject==='All'||q.subject===subject).map(q=>q.chapter))].sort();
- sel.innerHTML=chapters.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+ sel.innerHTML=chapters.map(c=>'<label class="custom-chapter-option"><input type="checkbox" value="'+c+'"><span>'+c+'</span></label>').join('');
+ sel.querySelectorAll('input').forEach(el=>el.addEventListener('change',updateCustomAvailability));
  updateCustomAvailability();
 }
 function updateCustomAvailability(){
  const subject=document.getElementById('customSubject').value,diff=document.getElementById('customDifficulty').value;
- const selected=[...document.getElementById('customChapters').selectedOptions].map(o=>o.value);
+ const selected=getSelectedCustomChapters();
  const pool=mainMockBank.filter(q=>(subject==='All'||q.subject===subject)&&(!selected.length||selected.includes(q.chapter))&&(diff==='All'||q.difficulty===diff));
  const count=Number(document.getElementById('customCount').value);
  document.getElementById('customAvailability').textContent=pool.length+' matching questions currently available. Maximum selectable from this set: '+Math.min(pool.length,count)+'. The expanded bank now contains 45 original questions across 15 chapters, with Easy, Medium and Hard levels. More chapters and questions will be added in later updates.';
 }
 function startCustomPractice(){
  const subject=document.getElementById('customSubject').value,diff=document.getElementById('customDifficulty').value;
- const selected=[...document.getElementById('customChapters').selectedOptions].map(o=>o.value),count=Number(document.getElementById('customCount').value);
+ const selected=getSelectedCustomChapters(),count=Number(document.getElementById('customCount').value);
  let pool=mainMockBank.filter(q=>(subject==='All'||q.subject===subject)&&(!selected.length||selected.includes(q.chapter))&&(diff==='All'||q.difficulty===diff));
  if(!pool.length){alert('No questions match those filters yet. Try another subject, chapter or difficulty.');return;}
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}pool=pool.slice(0,count);
