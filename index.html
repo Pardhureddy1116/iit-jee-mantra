@@ -428,6 +428,8 @@ body.member-page-open footer{margin-top:0}
 .ai-prompt-examples span{border:1px solid #294e66;border-radius:30px;padding:7px 10px;color:#a9c7d9;font-size:.78rem}
 @media(max-width:650px){.ai-subject-grid{grid-template-columns:1fr}.ai-composer{flex-direction:column}.ai-composer button{padding:13px}}
 
+ 
+.ai-search-panel{padding:18px}.ai-search-panel label{display:block;color:#eaf5ff;margin-bottom:9px}.ai-search-panel textarea{display:block;width:100%;min-height:100px;resize:vertical;background:#10283c;border:1px solid #31556d;border-radius:10px;padding:13px;color:#fff;font:inherit}.ai-search-panel button{margin-top:11px;border:1px solid #3b9eae;border-radius:10px;padding:11px 18px;background:#123c50;color:#dffcff;font-weight:800;cursor:pointer}.ai-search-panel button:hover{background:#18536a}.ai-results{margin-top:16px;color:#b6cad9}.ai-results p{line-height:1.6}.ai-result{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;margin:9px 0;border:1px solid #2a526c;background:#0b2033;border-radius:11px}.ai-result b{color:#effaff}.ai-result small{display:block;color:#9cb8ca;margin-top:4px}.ai-result button{margin:0;white-space:nowrap;padding:8px 12px}.ai-results .ai-result-empty{padding:13px;border:1px dashed #456178;border-radius:10px}
 </style>
 </head>
 <body>
@@ -717,19 +719,23 @@ body.member-page-open footer{margin-top:0}
 <section class="member-only member-page" id="mantraAI">
  <div class="mantra-ai-shell">
   <button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
-  <div class="ai-hero"><div class="ai-kicker">YOUR JEE DOUBT-SOLVING SPACE</div><h2>MANTRA AI</h2><p>A focused study assistant for JEE Main and Advanced — Physics, Chemistry and Mathematics.</p></div>
+  <div class="ai-hero"><div class="ai-kicker">FREE JEE KNOWLEDGE ASSISTANT</div><h2>MANTRA AI</h2><p>Find relevant lessons in your JEE Main and Advanced study library.</p></div>
   <div class="ai-subject-grid" role="group" aria-label="Choose a subject">
-   <button class="ai-subject selected" type="button" onclick="selectMantraSubject(this,'Physics')">⚛ Physics<small>Concepts, derivations and numericals</small></button>
+   <button class="ai-subject selected" type="button" onclick="selectMantraSubject(this,'Physics')">⚛ Physics<small>Concepts, laws and numericals</small></button>
    <button class="ai-subject" type="button" onclick="selectMantraSubject(this,'Chemistry')">🧪 Chemistry<small>Physical, Organic and Inorganic</small></button>
-   <button class="ai-subject" type="button" onclick="selectMantraSubject(this,'Mathematics')">📐 Mathematics<small>Methods and step-by-step solutions</small></button>
+   <button class="ai-subject" type="button" onclick="selectMantraSubject(this,'Mathematics')">📐 Mathematics<small>Methods and problem-solving</small></button>
   </div>
   <div class="ai-chat-card">
-   <div class="ai-chat-head"><strong id="mantraAiSubject">Physics doubt solving</strong><span class="ai-status">AI connection not set up</span></div>
-   <div class="ai-chat-body"><div><div style="font-size:2.3rem">✧</div><strong>Your JEE doubt-solving assistant is being prepared.</strong><p>Ask about a concept, paste a numerical problem, or request a step-by-step explanation. Real AI replies will be enabled after we connect a free-tier provider securely.</p></div></div>
-   <div class="ai-composer"><textarea aria-label="Your JEE question" placeholder="Example: Explain electric field due to a uniformly charged ring..." disabled></textarea><button type="button" disabled>Connect AI first</button></div>
+   <div class="ai-chat-head"><strong id="mantraAiSubject">Physics study search</strong><span class="ai-status" style="color:#8ee7c2;border-color:#286b56;background:#12382f">Free · Website library</span></div>
+   <div class="ai-search-panel">
+    <label for="mantraAiQuestion"><b>What are you studying or stuck on?</b></label>
+    <textarea id="mantraAiQuestion" aria-label="Search your JEE question" placeholder="Example: electric field due to a charged ring, Kirchhoff's laws, or sequence and series..."></textarea>
+    <button id="mantraAiSearchButton" type="button" onclick="searchMantraLibrary()">Find lessons</button>
+    <div id="mantraAiResults" class="ai-results" aria-live="polite"><p>Choose a subject and enter a topic to find matching chapters in the study library.</p></div>
+   </div>
   </div>
-  <div class="ai-prompt-examples"><span>Explain a concept</span><span>Solve a numerical</span><span>Compare two methods</span><span>Make revision notes</span></div>
-  <div class="ai-notice">Setup stage 1 of 2: this is the chat interface only. It does not generate answers yet. We will connect a real AI service only after checking its free limits and securing the API key on a backend.</div>
+  <div class="ai-prompt-examples"><span>Electrostatics</span><span>Coordination compounds</span><span>Permutation and combination</span><span>Current electricity</span></div>
+  <div class="ai-notice">This free version searches the lessons already published on IIT-JEE MANTRA. It is not a generative AI and cannot solve arbitrary questions yet. Search results open the relevant chapter notes.</div>
  </div>
 </section>
 </main>
@@ -2099,6 +2105,65 @@ document.getElementById('estimateAdvancedButton')?.addEventListener('click', fun
  }
  window.refreshSmartDashboard=refreshSmartDashboard;refreshSmartDashboard();
  window.addEventListener('storage',refreshSmartDashboard);
+})();
+</script>
+
+<script>
+(function(){
+ let selectedMantraSubject='physics';
+ window.selectMantraSubject=function(button,subject){
+  document.querySelectorAll('.ai-subject').forEach(function(item){item.classList.remove('selected');});
+  button.classList.add('selected');
+  selectedMantraSubject=subject.toLowerCase();
+  const title=document.getElementById('mantraAiSubject');
+  if(title)title.textContent=subject+' study search';
+  const results=document.getElementById('mantraAiResults');
+  if(results)results.innerHTML='<p>Subject changed. Enter a topic to search '+subject+' lessons.</p>';
+ };
+ window.searchMantraLibrary=function(){
+  const input=document.getElementById('mantraAiQuestion');
+  const results=document.getElementById('mantraAiResults');
+  if(!input||!results)return;
+  const query=input.value.trim().toLowerCase();
+  if(!query){results.innerHTML='<p class="ai-result-empty">Enter a chapter, concept or keyword first.</p>';return;}
+  const page=document.getElementById(selectedMantraSubject+'Page');
+  if(!page){results.innerHTML='<p class="ai-result-empty">The chapter library for this subject is not available.</p>';return;}
+  const words=query.split(/[^a-z0-9]+/).filter(function(w){return w.length>2;});
+  const items=Array.from(page.querySelectorAll('.chapter-grid .chapter-item'));
+  const scored=items.map(function(item){
+   const title=item.querySelector('b')?.textContent.trim()||'';
+   const description=item.innerText||title;
+   const hay=(title+' '+description).toLowerCase();
+   let score=0;
+   if(hay.includes(query))score+=12;
+   words.forEach(function(word){if(hay.includes(word))score+=3;});
+   return {item:item,title:title,score:score};
+  }).filter(function(x){return x.score>0;}).sort(function(a,b){return b.score-a.score;}).slice(0,6);
+  if(!scored.length){
+   results.innerHTML='<p class="ai-result-empty">No close chapter title match found. Try a shorter keyword or search the chapter name. This version searches published chapter titles, not the full internet.</p>';
+   return;
+  }
+  const heading=document.createElement('p');heading.textContent='Matching lessons in '+selectedMantraSubject.charAt(0).toUpperCase()+selectedMantraSubject.slice(1)+':';
+  results.replaceChildren(heading);
+  scored.forEach(function(match){
+   const row=document.createElement('div');row.className='ai-result';
+   const info=document.createElement('div');const name=document.createElement('b');name.textContent=match.title;
+   const desc=document.createElement('small');desc.textContent='Open the chapter lesson and its available notes, formulas and worked examples.';
+   info.append(name,desc);
+   const open=document.createElement('button');open.type='button';open.textContent='Open lesson';
+   open.addEventListener('click',function(){
+    const dashboardLink=document.querySelector('.sidebar-link[href="#dashboard"]');
+    const chapterPage=document.getElementById('subjectPages');
+    if(typeof window.showMemberPage==='function')window.showMemberPage('dashboard');
+    if(chapterPage)chapterPage.classList.remove('hidden');
+    match.item.scrollIntoView({behavior:'smooth',block:'center'});
+    match.item.click();
+   });
+   row.append(info,open);results.appendChild(row);
+  });
+ };
+ const input=document.getElementById('mantraAiQuestion');
+ if(input)input.addEventListener('keydown',function(event){if((event.ctrlKey||event.metaKey)&&event.key==='Enter')window.searchMantraLibrary();});
 })();
 </script>
 </body></html>
