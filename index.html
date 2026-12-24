@@ -790,6 +790,8 @@ async function loadStudentCloudData(user){
    if(auth.currentUser?.uid!==user.uid)return;
   }
   cloudDataReady=true;
+  try{const goals=JSON.parse(localStorage.getItem('iitJeMantraExamGoals')||'{}');if(goals.exam&&document.getElementById('profileExam'))document.getElementById('profileExam').value=goals.exam;if(goals.year&&document.getElementById('profileYear'))document.getElementById('profileYear').value=goals.year;}catch(e){}
+  if(typeof window.reloadCloudPlanner==='function')window.reloadCloudPlanner();
   if(typeof updateProfileStats==='function')updateProfileStats();
   if(typeof window.refreshSmartDashboard==='function')window.refreshSmartDashboard();
   showCloudStatus('Cloud sync: connected · your profile, practice history and study plan are backed up.',false);
@@ -1942,8 +1944,9 @@ document.getElementById('estimateAdvancedButton')?.addEventListener('click', fun
  function drawProgress(){const total=days.reduce((n,_,i)=>n+(plans[$('plannerFocus').value]||plans.balanced)[i].length,0),done=Object.values(state.done).filter(Boolean).length,pct=Math.round(done/total*100);$('plannerProgressText').textContent=pct+'% completed';$('plannerProgressBar').style.width=pct+'%';$('plannerTaskCount').textContent=Math.min(done,total)+' of '+total+' sessions completed';}
  $('plannerBuild').addEventListener('click',()=>{state.done={};save();draw();$('plannerMessage').textContent='Your updated weekly plan is ready. Previous checklist progress was reset.';});
  $('plannerReset').addEventListener('click',()=>{if(!confirm('Reset all completed sessions in this weekly plan?'))return;state.done={};save();draw();$('plannerMessage').textContent='Weekly checklist reset.';});
- read();if(state.hours)$('plannerHours').value=state.hours;if(state.focus)$('plannerFocus').value=state.focus;
- $('plannerHours').addEventListener('change',save);$('plannerFocus').addEventListener('change',()=>{save();draw();});draw();
+ window.reloadCloudPlanner=function(){read();if(state.hours)$('plannerHours').value=state.hours;if(state.focus)$('plannerFocus').value=state.focus;draw();};
+ window.reloadCloudPlanner();
+ $('plannerHours').addEventListener('change',save);$('plannerFocus').addEventListener('change',()=>{save();draw();});
 })();
 </script>
 
