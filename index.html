@@ -714,6 +714,7 @@ function resetQuiz(){answered=false;document.querySelectorAll('.option').forEach
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyBQnngN8CHPA60_6L4AzDWaBq9hY9O6L00",
@@ -726,6 +727,78 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
+const db = firebase.firestore();
+const cloudKeys = {
+ 'iitJeMantraExamGoals':'examGoals',
+ 'iitJeMantraAttempts':'practiceAttempts',
+ 'iitJeMantraWeeklyPlanner':'weeklyPlanner'
+};
+const nativeStorageSetItem = Storage.prototype.setItem;
+let cloudDataReady = false;
+let cloudUserId = null;
+let cloudStatusElement = null;
+function showCloudStatus(message, isError){
+ if(!cloudStatusElement){
+  cloudStatusElement=document.createElement('p');
+  cloudStatusElement.id='cloudSyncStatus';
+  cloudStatusElement.style.cssText='font-size:.85rem;margin:8px 0;color:'+(isError?'#ff9b9b':'#80e8f2');
+  const anchor=document.getElementById('studentEmail')||document.getElementById('studentDashboard');
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(cloudStatusElement,anchor.nextSibling);
+ }
+ cloudStatusElement.textContent=message;
+ cloudStatusElement.style.color=isError?'#ff9b9b':'#80e8f2';
+}
+Storage.prototype.setItem=function(key,value){
+ nativeStorageSetItem.call(this,key,value);
+ if(this!==localStorage||!cloudKeys[key]||!cloudDataReady||!auth.currentUser||auth.currentUser.uid!==cloudUserId)return;
+ let parsed;
+ try{parsed=JSON.parse(value);}catch(e){return;}
+ const field=cloudKeys[key],uid=cloudUserId;
+ db.collection('students').doc(uid).set({
+  [field]:parsed,
+  updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+ },{merge:true}).then(()=>showCloudStatus('Cloud sync: saved',false))
+ .catch(error=>{console.error('IIT-JEE MANTRA cloud save failed:',error);showCloudStatus('Cloud sync could not save. Check your connection and Firestore rules.',true);});
+};
+async function loadStudentCloudData(user){
+ cloudDataReady=false;
+ cloudUserId=user.uid;
+ showCloudStatus('Cloud sync: loading your student data…',false);
+ try{
+  const ref=db.collection('students').doc(user.uid);
+  const snap=await ref.get();
+  if(auth.currentUser?.uid!==user.uid)return;
+  const fields={
+   'iitJeMantraExamGoals':'examGoals',
+   'iitJeMantraAttempts':'practiceAttempts',
+   'iitJeMantraWeeklyPlanner':'weeklyPlanner'
+  };
+  if(snap.exists){
+   const data=snap.data()||{};
+   Object.keys(fields).forEach(key=>{
+    const field=fields[key],fallback=key==='iitJeMantraAttempts'?'[]':'{}';
+    nativeStorageSetItem.call(localStorage,key,JSON.stringify(data[field]===undefined?JSON.parse(fallback):data[field]));
+   });
+  }else{
+   const initial={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+   Object.keys(fields).forEach(key=>{
+    let value;
+    try{value=JSON.parse(localStorage.getItem(key)||(key==='iitJeMantraAttempts'?'[]':'{}'));}catch(e){value=key==='iitJeMantraAttempts'?[]:{};}
+    initial[fields[key]]=value;
+   });
+   await ref.set(initial,{merge:true});
+   if(auth.currentUser?.uid!==user.uid)return;
+  }
+  cloudDataReady=true;
+  if(typeof updateProfileStats==='function')updateProfileStats();
+  if(typeof window.refreshSmartDashboard==='function')window.refreshSmartDashboard();
+  showCloudStatus('Cloud sync: connected · your profile, practice history and study plan are backed up.',false);
+ }catch(error){
+  console.error('IIT-JEE MANTRA cloud load failed:',error);
+  cloudDataReady=false;
+  showCloudStatus('Cloud sync unavailable. Your current browser data is still available; please refresh or check your connection.',true);
+ }
+}
 const loginForm = document.getElementById('loginForm');
 const signupForm = document.getElementById('signupForm');
 const loginMessage = document.getElementById('loginMessage');
@@ -761,7 +834,7 @@ document.getElementById('logoutButton').addEventListener('click',async function(
 document.getElementById('profileLogoutButton').addEventListener('click',async function(){
  try{await auth.signOut();}catch(error){alert('Could not log out. Please try again.');}
 });
-auth.onAuthStateChanged(function(user){
+auth.onAuthStateChanged(async function(user){
  document.body.classList.toggle('signed-in',!!user);
  const memberSections=document.querySelectorAll('.member-only');
  memberSections.forEach(function(section){section.classList.toggle('unlocked',!!user);});
@@ -769,6 +842,8 @@ auth.onAuthStateChanged(function(user){
  if(memberNav) memberNav.classList.toggle('hidden',!user);
  document.getElementById('publicInsights').classList.toggle('hidden',!!user);
  if(user){
+  await loadStudentCloudData(user);
+  if(auth.currentUser?.uid!==user.uid)return;
   authPanels.classList.add('hidden');
   studentDashboard.classList.remove('hidden');
   document.getElementById('studentEmail').textContent=user.email||'Student account';
