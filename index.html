@@ -214,6 +214,7 @@ footer small{color:#91a8c6}
 @media(max-width:760px){.dash-subjects{grid-template-columns:1fr}.dash-subject p{min-height:0}.dash-quick-links{grid-template-columns:1fr}.dash-welcome{padding:24px}.dash-orbit{width:92px;height:92px;flex-basis:92px}.dash-orbit span{font-size:1.65rem}}
 @media(max-width:480px){.dash-welcome{align-items:flex-start}.dash-orbit{width:68px;height:68px;flex-basis:68px}.dash-orbit span{font-size:1.25rem}.dash-orbit small{font-size:.42rem}.dash-welcome h2{font-size:1.75rem}.dash-topbar h2{font-size:1.4rem}}
 
+.profile-subhead{display:flex;align-items:end;justify-content:space-between;margin:30px 0 13px;color:#eff8ff}.profile-subhead h3{margin:5px 0 0;font-size:1.25rem}.profile-goals{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:14px;padding:20px;border:1px solid #29445a;border-radius:14px;background:#0a1c2c}.profile-goals label{display:grid;gap:7px;color:#a9c2d8;font-size:.8rem;font-weight:750}.profile-goals select{width:100%;padding:12px;border:1px solid #31536c;border-radius:9px;background:#102b42;color:#eef8ff;font:inherit}.profile-save-message{grid-column:1/-1;margin:0;color:#91b6ce;font-size:.75rem}.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.profile-stat{padding:18px;border:1px solid #29445a;border-radius:14px;background:#0a1c2c;color:#eaf6ff}.profile-stat span{display:block;color:#84a9c7;font-size:.65rem;font-weight:850;letter-spacing:1px}.profile-stat strong{display:block;margin:12px 0 6px;font-size:2rem;color:#f4fbff}.profile-stat small{color:#91aabe;font-size:.72rem;line-height:1.4}.profile-level{display:flex;align-items:center;gap:16px;padding:19px;border:1px solid #31516a;border-radius:14px;background:linear-gradient(110deg,#102a40,#0b1e31);color:#eef8ff}.profile-level-icon{display:grid;place-items:center;width:54px;height:54px;flex:0 0 54px;border-radius:15px;background:#173f57;color:#64dce9;font-size:1.8rem}.profile-level p{margin:5px 0 0;color:#a5bbce;font-size:.82rem;line-height:1.5}.profile-subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.profile-subjects article{padding:17px;border:1px solid #29445a;border-radius:13px;background:#0a1c2c;color:#eef8ff}.profile-subjects article span{display:block;margin:7px 0 12px;color:#8faabe;font-size:.72rem}.profile-track{height:7px;overflow:hidden;border-radius:10px;background:#1a344a}.profile-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#2868ed,#08aebe)}.profile-data-note{margin:16px 0 0;color:#89a4ba;font-size:.76rem;line-height:1.5}.profile-actions{margin-top:22px}@media(max-width:700px){.profile-goals{grid-template-columns:1fr}.profile-stats,.profile-subjects{grid-template-columns:1fr}.profile-save-message{grid-column:auto}}
 .profile-wrap{max-width:900px}.profile-card{display:flex;align-items:center;gap:20px;padding:26px;border:1px solid #28516b;border-radius:18px;background:linear-gradient(135deg,#0b2035,#102d45);box-shadow:0 14px 35px #0003;color:#eef8ff}.profile-avatar{display:grid;place-items:center;width:76px;height:76px;flex:0 0 76px;border-radius:22px;background:linear-gradient(135deg,#2868ed,#08aebe);font-size:2rem;color:#fff;box-shadow:0 0 24px #16bde455}.profile-label{font-size:.68rem;letter-spacing:1.6px;color:#83a9c7;font-weight:850}.profile-details h3{margin:7px 0 12px;font-size:1.15rem;overflow-wrap:anywhere}.profile-status{display:inline-flex;align-items:center;gap:8px;color:#9be6cf;font-size:.8rem}.profile-status i{width:7px;height:7px;border-radius:50%;background:#3bd8a5;box-shadow:0 0 9px #3bd8a5}.profile-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:16px;padding:20px 22px;border:1px solid #29445a;border-radius:14px;background:#0a1c2c;color:#eaf6ff}.profile-actions p{margin:6px 0 0;color:#9fb8cc;font-size:.85rem;line-height:1.5}@media(max-width:560px){.profile-card{align-items:flex-start;gap:14px;padding:19px}.profile-avatar{width:58px;height:58px;flex-basis:58px;border-radius:17px}.profile-details h3{font-size:.95rem}.profile-actions{align-items:flex-start;flex-direction:column}}
 /* SEPARATE MEMBER PAGES */
 .member-only.member-page{display:none!important}
@@ -435,12 +436,34 @@ body.member-page-open footer{margin-top:0}
 <section class="member-only member-page" id="profile">
  <div class="wrap profile-wrap">
   <button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
-  <div class="section-head"><div class="kicker">YOUR ACCOUNT</div><h2>Student profile</h2><p>View your account details and manage your sign-in.</p></div>
+  <div class="section-head"><div class="kicker">YOUR JEE JOURNEY</div><h2>Student performance profile</h2><p>Your exam goals, practice record and preparation level in one place.</p></div>
   <div class="profile-card">
    <div class="profile-avatar" aria-hidden="true">◎</div>
-   <div class="profile-details"><span class="profile-label">REGISTERED EMAIL</span><h3 id="profileEmail">Loading account…</h3><span class="profile-status"><i></i> Student account active</span></div>
+   <div class="profile-details"><span class="profile-label">STUDENT ACCOUNT</span><h3 id="profileEmail">Loading account…</h3><span class="profile-status"><i></i> Account active</span></div>
   </div>
-  <div class="profile-actions"><div><b>Account access</b><p>Your IIT-JEE MANTRA account is used to sign in to your student workspace.</p></div><button class="btn light" id="profileLogoutButton" type="button">Log out</button></div>
+  <div class="profile-subhead"><div><span class="profile-label">01 / EXAM INFORMATION</span><h3>Your target</h3></div></div>
+  <div class="profile-goals">
+   <label>Exam goal<select id="profileExam"><option value="JEE Main + JEE Advanced">JEE Main + JEE Advanced</option><option value="JEE Main">JEE Main</option><option value="JEE Advanced">JEE Advanced</option></select></label>
+   <label>Target year<select id="profileYear"><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option></select></label>
+   <button class="btn" id="saveProfileGoals" type="button">Save exam goals</button>
+   <p class="profile-save-message" id="profileSaveMessage" aria-live="polite">Your goals are saved in this browser.</p>
+  </div>
+  <div class="profile-subhead"><div><span class="profile-label">02 / PRACTICE STATISTICS</span><h3>Your practice record</h3></div></div>
+  <div class="profile-stats">
+   <article class="profile-stat"><span>QUESTIONS PRACTISED</span><strong>—</strong><small>Waiting for saved test attempts</small></article>
+   <article class="profile-stat"><span>ACCURACY</span><strong>—</strong><small>Calculated from answered questions</small></article>
+   <article class="profile-stat"><span>TESTS COMPLETED</span><strong>—</strong><small>Recorded mock tests</small></article>
+  </div>
+  <div class="profile-subhead"><div><span class="profile-label">03 / PREPARATION LEVEL</span><h3>Where you stand</h3></div></div>
+  <div class="profile-level"><div class="profile-level-icon">◈</div><div><b>Not assessed yet</b><p>Your level will be estimated after you complete practice tests. It will be based on your results across Physics, Chemistry and Mathematics—not a guess.</p></div></div>
+  <div class="profile-subhead"><div><span class="profile-label">04 / SUBJECT PERFORMANCE</span><h3>Subject-wise progress</h3></div></div>
+  <div class="profile-subjects">
+   <article><b>Physics</b><span>Waiting for test data</span><div class="profile-track"><i></i></div></article>
+   <article><b>Chemistry</b><span>Waiting for test data</span><div class="profile-track"><i></i></div></article>
+   <article><b>Mathematics</b><span>Waiting for test data</span><div class="profile-track"><i></i></div></article>
+  </div>
+  <div class="profile-actions"><div><b>Account access</b><p>Log out of your IIT-JEE MANTRA student account on this device.</p></div><button class="btn light" id="profileLogoutButton" type="button">Log out</button></div>
+  <p class="profile-data-note">Practice statistics and subject levels are not connected to saved test results yet. They will show real figures after test attempts are recorded.</p>
  </div>
 </section>
 
@@ -449,6 +472,18 @@ body.member-page-open footer{margin-top:0}
 <footer><div class="wrap foot"><div><b>IIT-JEE MANTRA</b><br><small>Learn. Practise. Improve.</small></div><small>Independent educational project. Not affiliated with or endorsed by NTA, IITs or any coaching institute.<br>© <span id="year"></span> IIT-JEE Mantra</small></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
+ const exam=document.getElementById('profileExam'), year=document.getElementById('profileYear'), msg=document.getElementById('profileSaveMessage');
+ try{
+  const saved=JSON.parse(localStorage.getItem('iitJeMantraExamGoals')||'{}');
+  if(saved.exam) exam.value=saved.exam;
+  if(saved.year) year.value=saved.year;
+ }catch(e){}
+ document.getElementById('saveProfileGoals').addEventListener('click',function(){
+  try{localStorage.setItem('iitJeMantraExamGoals',JSON.stringify({exam:exam.value,year:year.value}));msg.textContent='Saved on this browser. Use the same browser and device to see these settings.';}
+  catch(e){msg.textContent='Could not save in this browser. Please check browser storage settings.';}
+ });
+})();
 function setSidebarActive(link){document.querySelectorAll('.sidebar-link').forEach(function(item){item.classList.remove('active')});if(link)link.classList.add('active');}
 function showMemberPage(page){
  const pages=document.querySelectorAll('.member-page');
