@@ -329,6 +329,27 @@ body.member-page-open footer{margin-top:0}
 .pyq-caution{font-size:.82rem;color:#ffd58b!important;background:#3a2b12;padding:11px;border-radius:9px}
 @media(max-width:700px){.pyq-question-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.pyq-attempt{padding:15px}}
 
+
+.smart-planner{padding:24px;border:1px solid #244a65;border-radius:18px;background:linear-gradient(145deg,#102b44,#091a2d);color:#eff8ff}
+.planner-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:end}
+.planner-settings label{display:grid;gap:8px;color:#d8eaf6;font-weight:700}
+.planner-settings select{width:100%;padding:12px;border:1px solid #345b77;border-radius:10px;background:#071a2b;color:#eff8ff;font:inherit}
+.planner-progress{margin:24px 0;padding:17px;background:#071a2b;border:1px solid #244a65;border-radius:13px}
+.planner-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.planner-progress span{color:#67e8f9;font-weight:800}
+.planner-track{height:11px;margin:12px 0;background:#18354b;border-radius:99px;overflow:hidden}.planner-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#0da4bf,#52e0d0);transition:width .2s}
+.planner-progress small,.planner-note{color:#9fb9cc;line-height:1.55}
+.planner-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.planner-day{padding:17px;border:1px solid #2b536e;border-radius:13px;background:#0b2034}
+.planner-day h3{margin:0 0 12px;color:#f3faff;font-size:1.05rem}
+.planner-task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #1d3b52;color:#d5e7f3;line-height:1.4}
+.planner-task input{margin-top:3px;accent-color:#16b8c9;width:17px;height:17px;flex-shrink:0}
+.planner-task.done span{text-decoration:line-through;color:#82a6b6}
+.planner-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.planner-footer p{color:#8de0d0;font-size:.88rem}
+.planner-reset{border:1px solid #456b84;border-radius:9px;padding:10px 13px;background:#102b44;color:#eaf6ff;cursor:pointer}
+.planner-note{font-size:.82rem;margin-top:18px}
+@media(max-width:720px){.planner-settings,.planner-days{grid-template-columns:1fr}.smart-planner{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -600,11 +621,19 @@ body.member-page-open footer{margin-top:0}
   <div class="test-notice"><b>Important:</b> These calculators are historical practice guides only. JEE Main percentile depends on the candidate's shift and normalisation. JEE Advanced rank depends on that year's paper difficulty, candidate performance, subject-wise marks, category and tie-break rules. Official results always take priority.</div>
  </div>
 </section>
-<section class="member-only member-page" id="plan"><div class="wrap"><button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button><div class="section-head"><div class="kicker">A practical routine</div><h2>Build a steady study rhythm</h2><p>A sample weekly structure. Adjust the time and topics to your syllabus and school schedule.</p></div><div class="plan">
-<div class="day"><b>DAY 01</b><h3>Learn concepts</h3><p>Study one Physics concept and write a short summary.</p></div>
-<div class="day"><b>DAY 02</b><h3>Problem practice</h3><p>Solve Chemistry questions and review explanations.</p></div>
-<div class="day"><b>DAY 03</b><h3>Build accuracy</h3><p>Practise Mathematics problems with clear working.</p></div>
-<div class="day"><b>DAY 04</b><h3>Review & reflect</h3><p>Revisit mistakes and plan the next learning cycle.</p></div>
+<section class="member-only member-page" id="plan"><div class="wrap">
+<button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
+<div class="section-head"><div class="kicker">YOUR WEEKLY ROUTINE</div><h2>Personal Study Planner</h2><p>Plan focused sessions, track what you complete and keep a balanced weekly rhythm.</p></div>
+<div class="smart-planner" id="smartStudyPlanner">
+ <div class="planner-settings">
+  <label for="plannerHours">Daily study target <select id="plannerHours"><option value="2">2 hours</option><option value="3">3 hours</option><option value="4" selected>4 hours</option><option value="5">5 hours</option><option value="6">6 hours</option><option value="7">7 hours</option><option value="8">8 hours</option></select></label>
+  <label for="plannerFocus">Main focus <select id="plannerFocus"><option value="balanced">Balanced preparation</option><option value="physics">Improve Physics</option><option value="chemistry">Improve Chemistry</option><option value="maths">Improve Mathematics</option><option value="revision">Revision and problem solving</option></select></label>
+  <button class="btn" id="plannerBuild" type="button">Update my weekly plan</button>
+ </div>
+ <div class="planner-progress"><div><b>Weekly progress</b><span id="plannerProgressText">0% completed</span></div><div class="planner-track"><span id="plannerProgressBar"></span></div><small id="plannerTaskCount">0 of 0 sessions completed</small></div>
+ <div class="planner-days" id="plannerDays"></div>
+ <div class="planner-footer"><p id="plannerMessage" aria-live="polite">Your progress is saved on this device.</p><button class="planner-reset" id="plannerReset" type="button">Reset this week's checklist</button></div>
+ <p class="planner-note">Study-time targets are adjustable suggestions, not requirements. Take breaks, protect sleep and adapt the plan around school, coaching and other responsibilities.</p>
 </div></div></section>
 <section class="member-only member-page" id="profile">
  <div class="wrap profile-wrap">
@@ -1817,6 +1846,42 @@ document.getElementById('estimateAdvancedButton')?.addEventListener('click', fun
  exam.addEventListener('change',()=>{if(exam.value==='advanced'){root.style.display='none';return;}root.style.display='block';loadState();});
  paper.addEventListener('change',()=>{if(exam.value==='main')loadState();});
  if(exam.value==='advanced')root.style.display='none';else loadState();
+})();
+</script>
+
+<script>
+(function(){
+ const root=document.getElementById('smartStudyPlanner');if(!root)return;
+ const $=id=>document.getElementById(id),days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ const plans={
+ balanced:[['Physics: learn one concept and make concise notes','Chemistry: revise theory and key reactions','Mathematics: solve graded problems'],['Chemistry: learn a new concept','Mathematics: practise core examples','Physics: revise formulas'],['Mathematics: concept study','Physics: solve application problems','Chemistry: practise questions'],['Physics: strengthen a weak subtopic','Chemistry: active recall and reactions','Mathematics: timed problem set'],['Chemistry: consolidate the week','Physics: mixed problem practice','Mathematics: review errors'],['Mixed PCM: previous-topic revision','Mixed PCM: challenging problem practice','Review mistakes and update weak-topic list'],['Weekly recap and light revision','Plan next week and organise notes']],
+ physics:[['Physics: concept study','Physics: worked examples','Chemistry: short revision'],['Physics: problem practice','Mathematics: core practice','Physics: error review'],['Physics: advanced applications','Chemistry: concept recap','Mathematics: practice'],['Physics: revise formulas and derivations','Physics: mixed questions','Chemistry: short revision'],['Physics: timed practice set','Mathematics: practice','Review Physics errors'],['Physics: cumulative revision','Mixed PCM: practice','Update weak-topic list'],['Light revision and weekly recap']],
+ chemistry:[['Chemistry: concept study','Chemistry: reactions/formulas recall','Physics: short revision'],['Chemistry: numerical practice','Mathematics: core practice','Chemistry: error review'],['Chemistry: inorganic revision','Physics: practice','Mathematics: practice'],['Chemistry: organic mechanisms/concepts','Chemistry: mixed questions','Physics: short revision'],['Chemistry: timed practice set','Mathematics: practice','Review Chemistry errors'],['Chemistry: cumulative revision','Mixed PCM: practice','Update weak-topic list'],['Light revision and weekly recap']],
+ maths:[['Mathematics: concept study','Mathematics: worked examples','Physics: short revision'],['Mathematics: problem practice','Chemistry: core practice','Mathematics: error review'],['Mathematics: advanced applications','Physics: practice','Chemistry: practice'],['Mathematics: revise formulas and methods','Mathematics: mixed questions','Chemistry: short revision'],['Mathematics: timed practice set','Physics: practice','Review Maths errors'],['Mathematics: cumulative revision','Mixed PCM: practice','Update weak-topic list'],['Light revision and weekly recap']],
+ revision:[['Revise Physics notes and formulas','Chemistry active recall','Maths error-log practice'],['Physics mixed problems','Chemistry reactions and concepts','Maths mixed problems'],['Review last week's mistakes','Revise difficult Chemistry topics','Revise Maths methods'],['Physics timed practice','Chemistry timed practice','Analyse mistakes'],['Maths timed practice','Mixed PCM questions','Update weak-topic list'],['Cumulative PCM revision','Difficult problem practice','Review progress'],['Light recap and plan next week']]
+ };
+ const storage='iitJeMantraWeeklyPlanner';
+ let state={};
+ function read(){try{state=JSON.parse(localStorage.getItem(storage)||'{}');}catch(e){state={};}if(!state.done)state.done={};}
+ function save(){state.hours=$('plannerHours').value;state.focus=$('plannerFocus').value;localStorage.setItem(storage,JSON.stringify(state));}
+ function draw(){
+  const focus=$('plannerFocus').value,hours=Number($('plannerHours').value),list=plans[focus]||plans.balanced;
+  $('plannerDays').innerHTML='';
+  days.forEach((day,i)=>{
+   const card=document.createElement('article');card.className='planner-day';
+   const h=document.createElement('h3');h.textContent=day+' · '+(i===6?'Recovery and recap':hours+' hour target');card.appendChild(h);
+   list[i].forEach((task,j)=>{
+    const id=i+'-'+j,label=document.createElement('label');label.className='planner-task'+(state.done[id]?' done':'');
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state.done[id];cb.addEventListener('change',()=>{state.done[id]=cb.checked;save();drawProgress();label.classList.toggle('done',cb.checked);});
+    const span=document.createElement('span');span.textContent=task;label.append(cb,span);card.appendChild(label);
+   });$('plannerDays').appendChild(card);
+  });drawProgress();
+ }
+ function drawProgress(){const total=days.reduce((n,_,i)=>n+(plans[$('plannerFocus').value]||plans.balanced)[i].length,0),done=Object.values(state.done).filter(Boolean).length,pct=Math.round(done/total*100);$('plannerProgressText').textContent=pct+'% completed';$('plannerProgressBar').style.width=pct+'%';$('plannerTaskCount').textContent=Math.min(done,total)+' of '+total+' sessions completed';}
+ $('plannerBuild').addEventListener('click',()=>{state.done={};save();draw();$('plannerMessage').textContent='Your updated weekly plan is ready. Previous checklist progress was reset.';});
+ $('plannerReset').addEventListener('click',()=>{if(!confirm('Reset all completed sessions in this weekly plan?'))return;state.done={};save();draw();$('plannerMessage').textContent='Weekly checklist reset.';});
+ read();if(state.hours)$('plannerHours').value=state.hours;if(state.focus)$('plannerFocus').value=state.focus;
+ $('plannerHours').addEventListener('change',save);$('plannerFocus').addEventListener('change',()=>{save();draw();});draw();
 })();
 </script>
 </body></html>
