@@ -252,6 +252,32 @@ body.member-page-open main>section.member-page.active{display:block!important;mi
 body.member-page-open main>section.member-page.active>.wrap{max-width:1120px}
 body.member-page-open footer{margin-top:0}
 
+
+/* TIMED JEE MAIN PRACTICE MOCK */
+.mock-launch{margin:22px 0;padding:24px;border:1px solid #28617c;border-radius:18px;background:radial-gradient(circle at 90% 10%,#13cce522,transparent 30%),linear-gradient(145deg,#102b44,#091a2d);color:#eaf6ff}
+.mock-launch h3{margin:6px 0;color:#f4fbff}.mock-launch p{color:#b2c9dc;max-width:760px}
+.mock-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.mock-controls select{max-width:230px}
+.mock-workspace{display:none;margin:22px 0;padding:22px;border:1px solid #2a526d;border-radius:18px;background:#0a1b2e;color:#eaf6ff}
+.mock-workspace.active{display:block}.mock-top{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #29445d;padding-bottom:14px}
+.mock-clock{font-size:1.25rem;font-weight:900;color:#63e8f3;font-variant-numeric:tabular-nums}
+.mock-body{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;margin-top:18px}
+.mock-question{padding:18px;border:1px solid #294963;border-radius:14px;background:#0e243a;min-height:260px}
+.mock-question h4{margin:10px 0 18px;color:#f4faff;font-size:1.08rem;line-height:1.55}
+.mock-option{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px;margin:9px 0;border:1px solid #31516d;border-radius:10px;background:#091a2c;color:#e6f2ff;cursor:pointer;font:inherit}
+.mock-option.selected{border-color:#31d5e9;background:#10364b;box-shadow:inset 0 0 0 1px #31d5e955}
+.mock-side{padding:15px;border:1px solid #294963;border-radius:14px;background:#0d2034}
+.mock-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0}
+.mock-palette button{padding:9px 0;border:1px solid #35536c;border-radius:8px;background:#10263b;color:#dcecff;cursor:pointer;font-weight:800}
+.mock-palette button.current{outline:2px solid #5ce7f1}.mock-palette button.done{background:#125342;border-color:#24a981}.mock-palette button.review{background:#57451a;border-color:#d4a842}
+.mock-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.mock-actions .btn{padding:10px 13px}
+.mock-result{display:none;margin:22px 0;padding:24px;border:1px solid #2a718a;border-radius:18px;background:linear-gradient(145deg,#102b44,#091a2d);color:#eaf6ff}
+.mock-result.active{display:block}.mock-score{font-size:2.1rem;font-weight:950;color:#5fe8f2}
+.mock-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.mock-metric{padding:13px;border:1px solid #2b4b64;border-radius:11px;background:#0a1b2e}.mock-metric b{display:block;font-size:1.25rem;color:#f4fbff}.mock-metric span{font-size:.78rem;color:#a9c2d7}
+.mock-review-item{padding:14px;margin:10px 0;border:1px solid #294963;border-radius:12px;background:#0b1d30}
+.mock-review-item h4{margin:0 0 8px;color:#f4fbff}.mock-review-item p{margin:6px 0;color:#c1d3e7}
+@media(max-width:760px){.mock-body{grid-template-columns:1fr}.mock-metrics{grid-template-columns:repeat(2,1fr)}}
+
 </style>
 </head>
 <body>
@@ -432,6 +458,37 @@ body.member-page-open footer{margin-top:0}
    <article class="test-option-card"><span class="test-chip">JEE MAIN</span><h3>Previous-year papers</h3><p>Open NTA's official paper and answer-key archive. Choose JEE (Main), select Past papers, and pick a year/session.</p><a class="btn" href="https://examination.nta.gov.in/documents/?type=answer-key" target="_blank" rel="noopener">Open NTA paper archive ↗</a><small>Official NTA document archive. Paper availability depends on the year and release.</small></article>
    <article class="test-option-card"><span class="test-chip">JEE ADVANCED</span><h3>Paper 1 + Paper 2</h3><p>Choose a year from the official JEE Advanced archive and attempt both papers together for a full simulation.</p><a class="btn" href="https://jeeadv.ac.in/archive.html" target="_blank" rel="noopener">Open official paper archive ↗</a><small>Includes official question papers from multiple years.</small></article>
   </div>
+
+  <div class="mock-launch" id="mainMockLaunch">
+   <span class="test-chip">IN-SITE PRACTICE · ORIGINAL QUESTIONS</span>
+   <h3>JEE Main timed mini mock</h3>
+   <p>Start a 15-question mixed-subject practice paper with a 30-minute timer, question palette, mark-for-review, automatic scoring and worked explanations. This is an original practice set, not an official previous-year paper.</p>
+   <div class="mock-controls">
+    <label for="mockSet" style="color:#d8eaf6">Practice set</label>
+    <select id="mockSet"><option value="mixed">Full syllabus mix · 15 questions</option><option value="physics">Physics focus · 5 questions</option><option value="chemistry">Chemistry focus · 5 questions</option><option value="mathematics">Mathematics focus · 5 questions</option></select>
+    <button class="btn" type="button" onclick="startMainMock()">Start timed mock</button>
+   </div>
+   <small style="display:block;color:#91abc0;margin-top:12px">Practice scoring: +4 correct, −1 incorrect, 0 unanswered. Timer: 30 minutes for the mixed set; 12 minutes for a subject set. This is a custom practice format.</small>
+  </div>
+  <div class="mock-workspace" id="mainMockWorkspace" aria-live="polite">
+   <div class="mock-top"><div><b id="mockExamLabel">JEE Main practice</b><div style="color:#9eb7d0;font-size:.82rem" id="mockProgress">Question 1 of 15</div></div><div class="mock-clock" id="mockClock">30:00</div></div>
+   <div class="mock-body">
+    <div><div class="mock-question" id="mockQuestionArea"></div>
+     <div class="mock-actions">
+      <button class="btn light" type="button" onclick="mockPrevious()">Previous</button>
+      <button class="btn light" type="button" onclick="mockClear()">Clear response</button>
+      <button class="btn light" type="button" onclick="mockToggleReview()">Mark for review</button>
+      <button class="btn" type="button" onclick="mockNext()">Save & next</button>
+     </div>
+    </div>
+    <aside class="mock-side"><b>Question palette</b><div class="mock-palette" id="mockPalette"></div>
+     <small style="color:#a9c2d7;line-height:1.7">Blue outline: current<br>Green: answered<br>Gold: marked for review<br>Plain: unanswered</small>
+     <div style="margin-top:16px"><button class="btn" type="button" style="width:100%" onclick="submitMainMock(false)">Submit test</button></div>
+    </aside>
+   </div>
+  </div>
+  <div class="mock-result" id="mainMockResult"></div>
+
   <div class="test-section-title"><span class="profile-label">01 / PERFORMANCE ESTIMATOR</span><h3>JEE Main percentile & rank estimate</h3><p>Enter your total score out of 300. This uses broad 2025 historical marks-to-percentile bands and an approximate candidate pool; real NTA percentile is shift-normalised.</p></div>
   <div class="estimator-card">
    <label for="mainMarks">JEE Main score (out of 300)</label><input id="mainMarks" type="number" min="0" max="300" step="1" placeholder="Enter your marks">
@@ -1308,6 +1365,67 @@ item.addEventListener('click',open);item.addEventListener('keydown',e=>{if(e.key
 });
 });
 })();
+
+
+/* JEE MAIN MINI MOCK ENGINE — original practice questions */
+const mainMockBank = [
+ {id:1,subject:'Physics',q:'A particle moves in a circle of radius r with constant speed v. Its centripetal acceleration is:',o:['v/r','v²/r','vr','v²r'],a:1,e:'Centripetal acceleration is a = v²/r, directed towards the centre.'},
+ {id:2,subject:'Physics',q:'Two point charges exert force F on each other in vacuum. If their separation is doubled, the new force is:',o:['2F','F/2','F/4','4F'],a:2,e:'By Coulomb’s inverse-square law, F is proportional to 1/r². Doubling r makes the force F/4.'},
+ {id:3,subject:'Physics',q:'A 2 kg body initially at rest is acted on by a constant net force of 6 N for 2 s. Its final speed is:',o:['3 m/s','6 m/s','9 m/s','12 m/s'],a:1,e:'Acceleration a = F/m = 3 m/s². From rest, v = at = 3 × 2 = 6 m/s.'},
+ {id:4,subject:'Physics',q:'The equivalent capacitance of 3 μF and 6 μF capacitors connected in series is:',o:['9 μF','3 μF','2 μF','1 μF'],a:2,e:'For series capacitors, 1/C = 1/3 + 1/6 = 1/2, so C = 2 μF.'},
+ {id:5,subject:'Physics',q:'A wave has frequency 50 Hz and wavelength 4 m. Its speed is:',o:['12.5 m/s','46 m/s','54 m/s','200 m/s'],a:3,e:'Wave speed v = fλ = 50 × 4 = 200 m/s.'},
+ {id:6,subject:'Chemistry',q:'The number of molecules present in 0.5 mol of a substance is:',o:['6.022 × 10²³','3.011 × 10²³','1.204 × 10²⁴','0.5 × 10²²'],a:1,e:'Number of entities = nNA = 0.5 × 6.022 × 10²³ = 3.011 × 10²³.'},
+ {id:7,subject:'Chemistry',q:'The oxidation number of chromium in K₂Cr₂O₇ is:',o:['+3','+4','+6','+7'],a:2,e:'2(+1) + 2x + 7(−2) = 0, giving x = +6.'},
+ {id:8,subject:'Chemistry',q:'Which of the following has the highest bond order according to molecular orbital theory?',o:['O₂','O₂⁺','O₂⁻','O₂²⁻'],a:1,e:'Removing one electron from antibonding π* orbital of O₂ increases bond order from 2 to 2.5 in O₂⁺.'},
+ {id:9,subject:'Chemistry',q:'For a first-order reaction, the unit of the rate constant is:',o:['mol L⁻¹ s⁻¹','L mol⁻¹ s⁻¹','s⁻¹','mol² L⁻² s⁻¹'],a:2,e:'For first order, rate = k[A]. Therefore k has units of time⁻¹, i.e. s⁻¹.'},
+ {id:10,subject:'Chemistry',q:'The coordination number of the central metal ion in [Co(NH₃)₆]Cl₃ is:',o:['3','4','6','9'],a:2,e:'Six monodentate NH₃ ligands are directly bonded to Co, so coordination number is 6.'},
+ {id:11,subject:'Mathematics',q:'If the roots of x² − 5x + 6 = 0 are α and β, then α + β equals:',o:['−6','−5','5','6'],a:2,e:'For ax² + bx + c, sum of roots = −b/a = 5.'},
+ {id:12,subject:'Mathematics',q:'The sum of the first n natural numbers is:',o:['n²','n(n+1)/2','n(n−1)/2','2n+1'],a:1,e:'The standard arithmetic-series result is 1 + 2 + … + n = n(n+1)/2.'},
+ {id:13,subject:'Mathematics',q:'The coefficient of x² in (1 + x)⁵ is:',o:['5','10','15','20'],a:1,e:'By the binomial theorem, the coefficient is C(5,2) = 10.'},
+ {id:14,subject:'Mathematics',q:'The derivative of sin(3x) with respect to x is:',o:['cos(3x)','3cos(3x)','−3cos(3x)','sin(3x)/3'],a:1,e:'Apply the chain rule: d[sin(3x)]/dx = cos(3x) × 3.'},
+ {id:15,subject:'Mathematics',q:'Two fair dice are thrown. The probability that their sum is 7 is:',o:['1/12','1/6','1/9','1/3'],a:1,e:'There are 6 favourable ordered outcomes out of 36 equally likely outcomes, so probability = 6/36 = 1/6.'}
+];
+let activeMock=[],mockIndex=0,mockAnswers={},mockReview={},mockSeconds=1800,mockTimer=null,mockFinished=false;
+function startMainMock(){
+ const mode=document.getElementById('mockSet').value;
+ activeMock=mode==='mixed'?mainMockBank.slice():mainMockBank.filter(q=>q.subject.toLowerCase()===mode);
+ mockAnswers={};mockReview={};mockIndex=0;mockFinished=false;mockSeconds=activeMock.length===15?1800:720;
+ document.getElementById('mockExamLabel').textContent='JEE Main · '+(mode==='mixed'?'Mixed practice':mode.charAt(0).toUpperCase()+mode.slice(1)+' practice');
+ document.getElementById('mainMockResult').classList.remove('active');
+ document.getElementById('mainMockWorkspace').classList.add('active');
+ document.getElementById('mainMockWorkspace').scrollIntoView({behavior:'smooth',block:'start'});
+ renderMockQuestion();renderMockPalette();updateMockClock();
+ clearInterval(mockTimer);mockTimer=setInterval(()=>{if(mockFinished)return;mockSeconds--;updateMockClock();if(mockSeconds<=0)submitMainMock(true);},1000);
+}
+function updateMockClock(){const m=Math.floor(mockSeconds/60),s=mockSeconds%60;const el=document.getElementById('mockClock');if(el){el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');el.style.color=mockSeconds<=300?'#ff9c9c':'#63e8f3';}}
+function renderMockQuestion(){
+ const q=activeMock[mockIndex];if(!q)return;
+ document.getElementById('mockProgress').textContent='Question '+(mockIndex+1)+' of '+activeMock.length+' · '+q.subject;
+ document.getElementById('mockQuestionArea').innerHTML='<div class="test-chip">'+q.subject.toUpperCase()+' · QUESTION '+q.id+'</div><h4>'+q.q+'</h4>'+q.o.map((v,i)=>'<button type="button" class="mock-option '+(mockAnswers[q.id]===i?'selected':'')+'" onclick="chooseMockAnswer('+i+')"><b>'+String.fromCharCode(65+i)+'.</b><span>'+v+'</span></button>').join('');
+ renderMockPalette();
+}
+function chooseMockAnswer(i){if(mockFinished)return;mockAnswers[activeMock[mockIndex].id]=i;renderMockQuestion();}
+function renderMockPalette(){
+ const el=document.getElementById('mockPalette');if(!el)return;
+ el.innerHTML=activeMock.map((q,i)=>'<button type="button" class="'+(i===mockIndex?'current ':'')+(mockReview[q.id]?'review':(mockAnswers[q.id]!==undefined?'done':''))+'" onclick="goMockQuestion('+i+')" aria-label="Go to question '+(i+1)+'">'+(i+1)+'</button>').join('');
+}
+function goMockQuestion(i){if(i<0||i>=activeMock.length)return;mockIndex=i;renderMockQuestion();}
+function mockPrevious(){goMockQuestion(Math.max(0,mockIndex-1));}
+function mockNext(){goMockQuestion(Math.min(activeMock.length-1,mockIndex+1));}
+function mockClear(){delete mockAnswers[activeMock[mockIndex].id];renderMockQuestion();}
+function mockToggleReview(){const id=activeMock[mockIndex].id;mockReview[id]=!mockReview[id];renderMockPalette();}
+function submitMainMock(autoSubmit){
+ if(mockFinished)return;
+ if(!autoSubmit&&!confirm('Submit this test now? You will not be able to change your answers.'))return;
+ mockFinished=true;clearInterval(mockTimer);
+ let correct=0,wrong=0,unanswered=0,score=0;const subjects={Physics:{c:0,w:0,u:0,score:0},Chemistry:{c:0,w:0,u:0,score:0},Mathematics:{c:0,w:0,u:0,score:0}};
+ activeMock.forEach(q=>{const a=mockAnswers[q.id],st=subjects[q.subject];if(a===undefined){unanswered++;st.u++;}else if(a===q.a){correct++;score+=4;st.c++;st.score+=4;}else{wrong++;score-=1;st.w++;st.score-=1;}});
+ const max=activeMock.length*4,accuracy=correct+wrong?Math.round(correct/(correct+wrong)*100):0;
+ const attempt={date:new Date().toISOString(),exam:'JEE Main',mode:activeMock.length===15?'Mixed practice':'Subject practice',total:activeMock.length,correct,wrong,unanswered,score,max,accuracy,subjects};
+ try{const old=JSON.parse(localStorage.getItem('iitJeMantraAttempts')||'[]');old.push(attempt);localStorage.setItem('iitJeMantraAttempts',JSON.stringify(old.slice(-100)));}catch(e){}
+ const result=document.getElementById('mainMockResult');result.innerHTML='<div class="test-chip">TEST SUBMITTED'+(autoSubmit?' · TIME EXPIRED':'')+'</div><div class="mock-score">'+score+' / '+max+'</div><p>Score under this practice set’s +4 / −1 marking scheme.</p><div class="mock-metrics"><div class="mock-metric"><b>'+correct+'</b><span>Correct</span></div><div class="mock-metric"><b>'+wrong+'</b><span>Incorrect</span></div><div class="mock-metric"><b>'+unanswered+'</b><span>Unanswered</span></div><div class="mock-metric"><b>'+accuracy+'%</b><span>Accuracy</span></div></div><h3>Subject-wise analysis</h3>'+Object.keys(subjects).filter(k=>activeMock.some(q=>q.subject===k)).map(k=>'<div class="mock-metric" style="margin:8px 0"><b>'+k+': '+subjects[k].score+' marks</b><span>'+subjects[k].c+' correct · '+subjects[k].w+' incorrect · '+subjects[k].u+' unanswered</span></div>').join('')+'<h3>Solutions and answer review</h3>'+activeMock.map((q,i)=>'<article class="mock-review-item"><h4>Q'+(i+1)+' · '+q.subject+' · '+(mockAnswers[q.id]===q.a?'Correct':mockAnswers[q.id]===undefined?'Unanswered':'Incorrect')+'</h4><p><b>'+q.q+'</b></p><p>Your answer: '+(mockAnswers[q.id]===undefined?'Not answered':String.fromCharCode(65+mockAnswers[q.id])+'. '+q.o[mockAnswers[q.id]])+'</p><p>Correct answer: <b>'+String.fromCharCode(65+q.a)+'. '+q.o[q.a]+'</b></p><p><b>Explanation:</b> '+q.e+'</p></article>').join('')+'<button class="btn" type="button" onclick="startMainMock()">Retake practice set</button>';
+ result.classList.add('active');document.getElementById('mainMockWorkspace').classList.remove('active');result.scrollIntoView({behavior:'smooth',block:'start'});
+}
 
 function estimateMain(){
  const el=document.getElementById('mainMarks'),out=document.getElementById('mainEstimate'),m=Number(el.value);
