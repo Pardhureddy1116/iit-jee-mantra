@@ -297,6 +297,18 @@ body.member-page-open footer{margin-top:0}
 .custom-result{display:none;margin:20px 0;padding:22px;border:1px solid #2a718a;border-radius:16px;background:#0d263b;color:#eaf6ff}.custom-result.active{display:block}
 @media(max-width:700px){.custom-builder{grid-template-columns:1fr}}
 
+ 
+.pyq-library{margin:24px 0 34px;padding:24px;border:1px solid #244a65;border-radius:18px;background:linear-gradient(145deg,#102b44,#091a2c);color:#eff8ff}
+.pyq-library h3{margin:10px 0 8px;font-size:1.5rem;color:#f3faff}
+.pyq-intro,.pyq-source-note{color:#a9c2d7;line-height:1.65}
+.pyq-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.pyq-controls label{display:grid;gap:8px;color:#d8eaf6;font-weight:700}
+.pyq-controls select{width:100%;padding:12px;border:1px solid #345b77;border-radius:10px;background:#071a2b;color:#eff8ff;font:inherit}
+.pyq-viewer-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 15px;background:#071a2b;border:1px solid #244a65;border-bottom:0;border-radius:12px 12px 0 0;color:#eaf8ff}
+.pyq-viewer-head span{font-size:.78rem;color:#62dce8}
+#pyqFrame{display:block;width:100%;height:820px;border:1px solid #244a65;border-radius:0 0 12px 12px;background:#fff}
+.pyq-source-note{font-size:.78rem;margin:12px 0 0}
+@media(max-width:700px){.pyq-controls{grid-template-columns:1fr}#pyqFrame{height:620px}.pyq-library{padding:16px}.pyq-viewer-head{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -473,10 +485,22 @@ body.member-page-open footer{margin-top:0}
  <div class="wrap test-centre-wrap">
   <button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
   <div class="section-head"><div class="kicker">JEE TEST CENTRE</div><h2>Previous-year mock tests</h2><p>Attempt official past papers in exam conditions, then review your score and historical rank trends.</p></div>
-  <div class="test-intro-grid">
-   <article class="test-option-card"><span class="test-chip">JEE MAIN</span><h3>Previous-year papers</h3><p>Open NTA's official paper and answer-key archive. Choose JEE (Main), select Past papers, and pick a year/session.</p><a class="btn" href="https://examination.nta.gov.in/documents/?type=answer-key" target="_blank" rel="noopener">Open NTA paper archive ↗</a><small>Official NTA document archive. Paper availability depends on the year and release.</small></article>
-   <article class="test-option-card"><span class="test-chip">JEE ADVANCED</span><h3>Paper 1 + Paper 2</h3><p>Choose a year from the official JEE Advanced archive and attempt both papers together for a full simulation.</p><a class="btn" href="https://jeeadv.ac.in/archive.html" target="_blank" rel="noopener">Open official paper archive ↗</a><small>Includes official question papers from multiple years.</small></article>
-  </div>
+  <section class="pyq-library" id="pyqLibrary">
+   <div class="test-chip">OFFICIAL PREVIOUS-YEAR PAPERS</div>
+   <h3>Previous Year Paper Library</h3>
+   <p class="pyq-intro">Choose JEE Main or JEE Advanced, then select a year and paper. The official question paper opens in the viewer below, without taking you away from IIT-JEE MANTRA.</p>
+   <div class="pyq-controls">
+    <label for="pyqExam">Exam
+     <select id="pyqExam"><option value="main">JEE Main</option><option value="advanced">JEE Advanced</option></select>
+    </label>
+    <label for="pyqPaper">Year / paper
+     <select id="pyqPaper"></select>
+    </label>
+   </div>
+   <div class="pyq-viewer-head"><b id="pyqCurrentTitle">JEE Main · 28 January 2025 · Shift 1</b><span>Official paper viewer</span></div>
+   <iframe id="pyqFrame" title="Official JEE previous-year question paper" src="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611201173848642.pdf" loading="lazy"></iframe>
+   <p class="pyq-source-note">Papers are displayed from the official NTA and JEE Advanced document hosts. Availability and embedded viewing depend on those hosts and your browser's PDF support. IIT-JEE MANTRA is an independent learning platform.</p>
+  </section>
 
 
   <section class="custom-practice-card" id="customPracticeLaunch">
@@ -1671,6 +1695,50 @@ document.getElementById('estimateAdvancedButton')?.addEventListener('click', fun
     if(event.target&&event.target.id==='mainMarks'){event.preventDefault();window.estimateMain();}
     if(event.target&&event.target.id==='advMarks'){event.preventDefault();window.estimateAdvanced();}
   });
+})();
+</script>
+
+<script>
+(function(){
+ const papers={
+  main:[
+   {label:'28 January 2025 · Shift 1 (B.Tech)',url:'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611201173848642.pdf'},
+   {label:'23 January 2025 · Shift 2 (B.Tech)',url:'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/20261120569639672.pdf'},
+   {label:'2 April 2025 · Shift 2 (B.Tech)',url:'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611201861541815.pdf'},
+   {label:'8 April 2025 · Shift 2 (B.Tech)',url:'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/20261120756935664.pdf'},
+   {label:'7 April 2025 · Shift 2 (B.Tech)',url:'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/20261120998443382.pdf'},
+   {label:'7 April 2025 · Shift 1 (B.Tech)',url:'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611201193130010.pdf'},
+   {label:'4 April 2025 · Shift 2 (B.Tech)',url:'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611201015393057.pdf'},
+   {label:'4 April 2025 · Shift 1 (B.Tech)',url:'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/2026112022376238.pdf'},
+   {label:'3 April 2025 · Shift 2 (B.Tech)',url:'https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/2026112014447862.pdf'},
+   {label:'3 April 2025 · Shift 1 (B.Tech)',url:'https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611201343557125.pdf'},
+   {label:'2 April 2025 · Shift 1 (B.Tech)',url:'https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/2026112046597796.pdf'}
+  ],
+  advanced:[
+   {label:'2026 · Paper 1 (English)',url:'https://jeeadv.ac.in/past_qps/2026_1_English.pdf'},
+   {label:'2026 · Paper 2 (English)',url:'https://jeeadv.ac.in/past_qps/2026_2_English.pdf'},
+   {label:'2025 · Paper 1 (English)',url:'https://jeeadv.ac.in/past_qps/2025_1_English.pdf'},
+   {label:'2025 · Paper 2 (English)',url:'https://jeeadv.ac.in/past_qps/2025_2_English.pdf'},
+   {label:'2024 · Paper 1 (English)',url:'https://jeeadv.ac.in/past_qps/2024_1_English.pdf'},
+   {label:'2024 · Paper 2 (English)',url:'https://jeeadv.ac.in/past_qps/2024_2_English.pdf'}
+  ]
+ };
+ const exam=document.getElementById('pyqExam'),paper=document.getElementById('pyqPaper'),frame=document.getElementById('pyqFrame'),title=document.getElementById('pyqCurrentTitle');
+ if(!exam||!paper||!frame||!title)return;
+ function loadPaper(){
+  const list=papers[exam.value]||[];
+  paper.innerHTML=list.map((item,i)=>'<option value="'+i+'">'+item.label+'</option>').join('');
+  showPaper();
+ }
+ function showPaper(){
+  const item=(papers[exam.value]||[])[Number(paper.value)];
+  if(!item)return;
+  frame.src=item.url;
+  title.textContent=(exam.value==='main'?'JEE Main · ':'JEE Advanced · ')+item.label;
+ }
+ exam.addEventListener('change',loadPaper);
+ paper.addEventListener('change',showPaper);
+ loadPaper();
 })();
 </script>
 
