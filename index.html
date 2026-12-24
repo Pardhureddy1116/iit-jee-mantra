@@ -588,6 +588,22 @@ body.member-page-open footer{margin-top:0}
     <a class="official-paper-link" href="https://jeeadv.ac.in/archive.html" target="_blank" rel="noopener noreferrer">Open official JEE Advanced paper archive ↗</a>
    </article>
   </div>
+
+  <div class="test-section-title"><span class="profile-label">01 / PERFORMANCE ESTIMATOR</span><h3>JEE Main percentile & rank estimate</h3><p>Enter your total score out of 300. This uses broad 2025 historical marks-to-percentile bands; actual percentile is shift-normalised.</p></div>
+  <div class="estimator-card">
+   <label for="mainMarks">JEE Main score (out of 300)</label><input id="mainMarks" type="number" min="0" max="300" step="1" placeholder="Enter your marks">
+   <button class="btn" type="button" id="estimateMainButton">Estimate percentile & rank</button>
+   <div class="estimate-result" id="mainEstimate" aria-live="polite">Your estimate will appear here.</div>
+   <small>Historical reference only. Rank uses an approximate candidate pool and is not an NTA prediction or guarantee.</small>
+  </div>
+  <div class="test-section-title"><span class="profile-label">02 / PERFORMANCE ESTIMATOR</span><h3>JEE Advanced rank estimate</h3><p>Enter your combined Paper 1 + Paper 2 score out of 360. The estimate follows historical Common Rank List trends.</p></div>
+  <div class="estimator-card">
+   <label for="advMarks">JEE Advanced aggregate score (out of 360)</label><input id="advMarks" type="number" min="0" max="360" step="1" placeholder="Enter combined marks">
+   <button class="btn" type="button" id="estimateAdvancedButton">Estimate CRL rank range</button>
+   <div class="estimate-result" id="advEstimate" aria-live="polite">Your estimate will appear here.</div>
+   <small>Historical reference only. Subject-wise qualifying marks and tie-break rules also affect rank.</small>
+  </div>
+  <div class="test-notice"><b>Important:</b> These calculators are historical practice guides only. JEE Main percentile depends on shift normalisation. JEE Advanced rank depends on that year's paper, qualifying marks, category and tie-break rules. Official results always take priority.</div>
   <p class="official-paper-note">These links open the examination authorities' websites in a new tab. IIT-JEE MANTRA is an independent learning platform and is not affiliated with NTA or the IITs.</p>
  </div>
 </section>
