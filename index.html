@@ -29,6 +29,116 @@ form{display:grid;gap:12px;max-width:600px;margin:auto;background:#fff;padding:2
 @media(max-width:700px){.auth-grid{grid-template-columns:1fr}.dashboard-card{grid-column:auto}}
 .subject-page{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;margin:24px auto;max-width:950px}.chapter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.chapter-item{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcff}.chapter-item span{font-size:.85rem;color:var(--muted)}.back-link{margin-bottom:16px;color:var(--blue);font-weight:800;cursor:pointer;border:0;background:none;font:inherit}@media(max-width:600px){.chapter-grid{grid-template-columns:1fr}}
 .chapter-item{cursor:pointer;transition:.18s}.chapter-item:hover{border-color:var(--blue);background:#f3f6ff;transform:translateY(-2px)}.chapter-content{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:24px;background:#fbfcff}.chapter-content h2,.chapter-content h3{color:var(--navy)}.chapter-content h3{margin-top:25px}.formula{background:#eef2ff;border-left:4px solid var(--blue);padding:12px 15px;border-radius:8px;margin:10px 0;font-weight:700;overflow-wrap:anywhere}.topic-note{background:#fff;border:1px solid var(--line);padding:15px;border-radius:11px;margin:12px 0}.chapter-content li{margin:7px 0}.chapter-content .back-link{display:inline-block}.chapter-content .btn{margin-top:10px}.formula{white-space:pre-line;line-height:1.75}.solution-block{background:#fff;border:1px solid #dfe6f4;border-radius:12px;padding:17px;margin:12px 0;white-space:pre-line;line-height:1.75}.lesson-subtopic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;margin:13px 0}.lesson-subtopic h4{margin:0 0 8px;color:var(--navy);font-size:1.02rem}.lesson-label{font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--blue);font-weight:850;margin-bottom:6px}.lesson-checklist{background:#f0f7ff;border:1px solid #d9e8ff;border-radius:12px;padding:17px;margin:14px 0}
+
+/* FUTURISTIC IIT MANTRA THEME */
+:root{
+ --navy:#071326;--blue:#3987ff;--cyan:#28e0ef;--ink:#e8f1ff;--muted:#9aacc8;
+ --bg:#07111f;--line:#203753;--white:#0d1c30;
+ color-scheme:dark;
+}
+html{scroll-padding-top:88px}
+body{
+ color:var(--ink);
+ background:
+  radial-gradient(ellipse at 12% 4%,#123a6640,transparent 34%),
+  radial-gradient(ellipse at 88% 24%,#0b7a9440,transparent 30%),
+  linear-gradient(180deg,#07111f 0%,#09172a 52%,#07111f 100%);
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;
+ background-image:linear-gradient(#4e8fc51c 1px,transparent 1px),linear-gradient(90deg,#4e8fc51c 1px,transparent 1px);
+ background-size:44px 44px;
+ mask-image:linear-gradient(to bottom,black,transparent 82%);
+}
+header{background:#071326eF;border-bottom:1px solid #2a5272;box-shadow:0 8px 30px #0005}
+.brand{color:#f1f7ff;letter-spacing:.5px;text-shadow:0 0 18px #39aaff55}
+.brand span{color:var(--cyan)}
+nav{color:#b7c8e2}
+nav a:hover{color:var(--cyan);text-shadow:0 0 14px #28e0ef88}
+.btn{
+ background:linear-gradient(110deg,#2563eb,#08a9c5);color:#fff;border:1px solid #5bdcf1;
+ border-radius:12px;box-shadow:0 0 0 1px #39c9ff22,0 8px 28px #087ec744;
+ transition:transform .2s,box-shadow .2s,filter .2s
+}
+.btn:hover{filter:brightness(1.12);box-shadow:0 0 24px #16c8f077;transform:translateY(-2px)}
+.btn.light{background:#102842;color:#c8f7ff;border:1px solid #28617c}
+.menu{color:#d8f5ff}
+.hero{
+ position:relative;
+ background:
+  radial-gradient(circle at 78% 25%,#13cce544,transparent 25%),
+  radial-gradient(circle at 8% 90%,#235de955,transparent 32%),
+  linear-gradient(125deg,#06101f,#0a2341 58%,#073449);
+ border-bottom:1px solid #1c6c88;
+}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#35e6ff,transparent);box-shadow:0 0 18px #35e6ff}
+.eyebrow,.kicker{color:#55e6f2}
+.hero h1{text-shadow:0 0 36px #3bafff45}
+.hero p{color:#c1d4ed}
+.study-card,.stat,.card,.quiz,.day,.subject-page,.auth-card,.dashboard-card,.chapter-content,.chapter-item,.topic-note,.solution-block,.lesson-subtopic,form{
+ background:linear-gradient(145deg,#10243b,#0b1a2d);
+ color:var(--ink);border:1px solid #284762;box-shadow:0 14px 42px #0003
+}
+.study-card{box-shadow:0 25px 65px #0008,0 0 30px #1d8ec022;transform:none}
+.study-card h3,.card h3,.day h3,.auth-card h3,.dashboard-card h3{color:#f1f7ff}
+.progress{background:#1c3450}.progress span{background:linear-gradient(90deg,#3778ff,#28e0ef);box-shadow:0 0 14px #28e0ef99}
+.tag{background:#0c3544;color:#5df0ed;border:1px solid #1b6878}
+.stats{margin-top:-22px}
+.stat{border-radius:16px}
+.stat strong{color:#63e8f3}
+.stat span,.section-head p,.card p,.practice-copy p,.day p,.notice,.auth-note,.chapter-item span{color:#a6b8d2}
+section{position:relative}
+.section-head h2,.practice-copy h2{color:#f0f6ff}
+.cards .card{border-radius:18px;transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover{transform:translateY(-5px);border-color:#38bfe0;box-shadow:0 16px 42px #008cb333,0 0 18px #24d8e522}
+.icon{background:linear-gradient(135deg,#153d61,#104451);border:1px solid #28738b;color:#70edff}
+.card a{color:#5fe8f2}
+.practice{background:linear-gradient(130deg,#0b1a2e,#102b46);border-top:1px solid #1e4762;border-bottom:1px solid #1e4762}
+.quiz{border-color:#315775}
+.quiz-top{color:#9eb4d0}
+.option{background:#0b1a2d;color:#e4efff;border-color:#29435d}
+.option:hover{background:#102b45;border-color:#31cce5}
+.option.correct{background:#10382f;border-color:#26bd8b;color:#c9ffea}
+.option.wrong{background:#3a2029;border-color:#e46c82;color:#ffe0e5}
+.feedback{color:#b3c4dc}
+.day b{color:#5fe8f2}
+.cta{background:radial-gradient(circle at 90% 20%,#20bcd344,transparent 35%),linear-gradient(115deg,#102b4a,#0c4355);border:1px solid #2a718a;box-shadow:0 18px 48px #0005}
+.cta p{color:#c2d9ec}
+input,textarea,select{
+ background:#08182a;color:#eaf4ff;border:1px solid #31516d;
+}
+input:focus,textarea:focus,select:focus{outline:2px solid #29cce8;outline-offset:1px;border-color:#29cce8}
+input::placeholder,textarea::placeholder{color:#7188a6}
+footer{background:#040b15;border-top:1px solid #1b4961;color:#dceeff}
+footer small{color:#91a8c6}
+.auth-section{background:linear-gradient(180deg,#09172a,#0c2035)}
+.auth-message{color:#ff9aa9}
+.dashboard-email{color:#5fe8f2}
+.subject-page{border-radius:20px}
+.chapter-item{background:#0b1b2e}
+.chapter-item:hover{background:#102b43;border-color:#2dd5e9;box-shadow:0 0 20px #16c4df22}
+.chapter-content{background:#09182a;border-color:#29445f}
+.chapter-content h2,.chapter-content h3{color:#eaf6ff}
+.chapter-content p,.chapter-content li{color:#c3d2e6}
+.formula{
+ color:#e6fbff;background:linear-gradient(100deg,#103d63,#0d3448);
+ border-left:4px solid #29d9ef;border-top:1px solid #236c89;
+ box-shadow:inset 0 0 22px #13b9d51c,0 5px 18px #0003;
+}
+.solution-block{border-color:#294963;color:#dceaff}
+.lesson-subtopic{border-color:#294963}
+.back-link{color:#55ddec}
+@media(max-width:800px){
+ nav{background:#08182a;border-color:#294963}
+ .nav.open nav{box-shadow:0 18px 28px #0007}
+}
+@media(max-width:520px){
+ .hero{background:radial-gradient(circle at 80% 15%,#13cce533,transparent 30%),linear-gradient(145deg,#06101f,#0a2943)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
