@@ -306,7 +306,7 @@ document.querySelectorAll('#subjectPages .subject-page .chapter-content').forEac
 const extra=extraPractice[subject]&&extraPractice[subject][title];
 const groups=deepNotes[subject]&&deepNotes[subject][title]||[];
 const worked=(chapterWorked[subject]&&chapterWorked[subject][title])||(extra&&extra.worked)||'Start from the governing principle, state the assumptions, substitute the known values with units, and verify the result.';
-const formulaLines=String(data[2]||'').split(/\\n/).filter(x=>x.trim());
+const formulaLines=String(data[2]||'').split(String.fromCharCode(10)).filter(x=>x.trim());
 document.getElementById('generatedLessonBody').innerHTML=
 '<div class="kicker">'+subjectNames[subject].toUpperCase()+' · JEE MAIN + ADVANCED LEARNING MODULE</div>'+
 '<h2>'+esc(title)+'</h2><p>'+esc(data[0])+'</p>'+
