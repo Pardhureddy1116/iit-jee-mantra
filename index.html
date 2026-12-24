@@ -218,6 +218,31 @@ footer small{color:#91a8c6}
 .member-only.member-page{display:none!important}
 .member-only.member-page.active{display:block!important}
 .page-back{margin:4px 0 22px;grid-column:1/-1}
+
+/* FIXED STUDENT LEFT SIDEBAR */
+.student-sidebar{display:none;position:fixed;z-index:20;left:0;top:72px;bottom:0;width:236px;padding:24px 15px 18px;background:linear-gradient(180deg,#08182a,#061321);border-right:1px solid #244a64;box-shadow:12px 0 35px #0003;flex-direction:column;gap:7px}
+body.signed-in .student-sidebar{display:flex}
+.sidebar-brand{display:flex;align-items:center;gap:11px;padding:0 9px 22px;margin-bottom:12px;border-bottom:1px solid #24445c;color:#f2f8ff}
+.sidebar-brand b,.sidebar-brand small{display:block;line-height:1.25}.sidebar-brand b{font-size:.92rem;letter-spacing:.5px}.sidebar-brand small{font-size:.68rem;color:#55ddeb;letter-spacing:2px;font-weight:850}
+.sidebar-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#2868ed,#08aebe);color:white;font-size:.82rem;font-weight:900;box-shadow:0 0 18px #16bde455}
+.sidebar-label{padding:13px 10px 5px;color:#6888a5;font-size:.62rem;letter-spacing:1.5px;font-weight:900}
+.sidebar-link{display:flex;align-items:center;gap:12px;padding:12px 11px;border:1px solid transparent;border-radius:10px;color:#b9cce0;font-size:.88rem;font-weight:700;transition:.18s}
+.sidebar-link span{width:22px;text-align:center;color:#60dce9;font-size:1.12rem}
+.sidebar-link:hover,.sidebar-link.active{background:#102d45;border-color:#24566f;color:#f3fbff;box-shadow:inset 3px 0 #34d6e8}
+.sidebar-bottom{display:flex;align-items:center;gap:9px;margin-top:auto;padding:15px 10px 5px;border-top:1px solid #24445c;color:#8ca8c1;font-size:.75rem}
+.sidebar-status{width:7px;height:7px;border-radius:50%;background:#3bd8a5;box-shadow:0 0 10px #3bd8a5}
+body.signed-in main{padding-left:236px}
+body.signed-in main>.auth-section{padding-left:24px;padding-right:24px}
+@media(max-width:800px){
+ body.signed-in main{padding-left:0;padding-top:0}
+ body.signed-in .student-sidebar{top:auto;bottom:0;width:100%;height:68px;padding:7px 8px;flex-direction:row;justify-content:space-around;gap:4px;border-right:0;border-top:1px solid #244a64;background:#071629f5;box-shadow:0 -10px 28px #0006}
+ .sidebar-brand,.sidebar-label,.sidebar-bottom{display:none}
+ .sidebar-link{flex:1;justify-content:center;flex-direction:column;gap:2px;padding:5px 3px;font-size:.66rem;text-align:center}
+ .sidebar-link span{font-size:1.1rem}
+ body.signed-in footer{margin-bottom:68px}
+ body.signed-in main{padding-bottom:68px}
+}
+
 </style>
 </head>
 <body>
@@ -227,6 +252,18 @@ footer small{color:#91a8c6}
 <nav id="memberNav" class="hidden"><a href="#home">Home</a><a href="#courses">Subjects</a><a href="#practice" onclick="showMemberPage('practice');return false;">Test Centre</a><a href="#plan" onclick="showMemberPage('plan');return false;">Study plan</a></nav>
 <a class="btn" href="#student-area">Student access</a>
 </div></header>
+
+<aside class="student-sidebar" id="studentSidebar" aria-label="Student navigation">
+  <div class="sidebar-brand"><span class="sidebar-mark">JM</span><span><b>IIT-JEE</b><small>MANTRA</small></span></div>
+  <div class="sidebar-label">WORKSPACE</div>
+  <a href="#student-area" class="sidebar-link active" onclick="showMemberPage('dashboard');setSidebarActive(this);return false;"><span>⌂</span> Dashboard</a>
+  <a href="#subjectPages" class="sidebar-link" onclick="showMemberPage('dashboard');document.getElementById('subjectPages').scrollIntoView({behavior:'smooth'});setSidebarActive(this);return false;"><span>▦</span> Subjects & Chapters</a>
+  <div class="sidebar-label">PREPARATION</div>
+  <a href="#practice" class="sidebar-link" onclick="showMemberPage('practice');setSidebarActive(this);return false;"><span>✦</span> Test Centre</a>
+  <a href="#plan" class="sidebar-link" onclick="showMemberPage('plan');setSidebarActive(this);return false;"><span>◷</span> Study Plan</a>
+  <div class="sidebar-bottom"><span class="sidebar-status"></span><span>Student workspace</span></div>
+</aside>
+
 <main>
 <section class="auth-section landing-auth" id="student-area"><div class="wrap"><div class="section-head landing-heading"><div class="kicker">Welcome to IIT-JEE MANTRA</div><h1>Your JEE preparation, <span>in one place.</span></h1><p>Sign in to continue learning, or create a student account to unlock the complete learning space.</p></div>
 <div class="auth-grid" id="authPanels">
@@ -396,7 +433,9 @@ footer small{color:#91a8c6}
 <footer><div class="wrap foot"><div><b>IIT-JEE MANTRA</b><br><small>Learn. Practise. Improve.</small></div><small>Independent educational project. Not affiliated with or endorsed by NTA, IITs or any coaching institute.<br>© <span id="year"></span> IIT-JEE Mantra</small></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+function setSidebarActive(link){document.querySelectorAll('.sidebar-link').forEach(function(item){item.classList.remove('active')});if(link)link.classList.add('active');}
 function showMemberPage(page){
+ if(page==='dashboard'){setSidebarActive(document.querySelector('.sidebar-link'));}
  const pages=document.querySelectorAll('.member-page');
  pages.forEach(function(section){section.classList.remove('active')});
  if(page==='dashboard'){
@@ -464,6 +503,7 @@ document.getElementById('logoutButton').addEventListener('click',async function(
  try{await auth.signOut();}catch(error){alert('Could not log out. Please try again.');}
 });
 auth.onAuthStateChanged(function(user){
+ document.body.classList.toggle('signed-in',!!user);
  const memberSections=document.querySelectorAll('.member-only');
  memberSections.forEach(function(section){section.classList.toggle('unlocked',!!user);});
  document.getElementById('memberNav').classList.toggle('hidden',!user);
