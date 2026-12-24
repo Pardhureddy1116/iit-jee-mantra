@@ -718,6 +718,7 @@ function updateProfileStats(){
  ['Physics','Chemistry','Mathematics'].forEach((name,i)=>{let c=0,w=0,u=0;attempts.forEach(a=>{const x=a.subjects&&a.subjects[name];if(x){c+=Number(x.c)||0;w+=Number(x.w)||0;u+=Number(x.u)||0;}});const total=c+w+u,acc=c+w?Math.round(c/(c+w)*100):0;const card=subjectCards[i];if(card){card.querySelector('span').textContent=total?(acc+'% accuracy · '+c+'/'+total+' correct'):'No '+name+' attempts yet';const bar=card.querySelector('.profile-track i');if(bar)bar.style.width=acc+'%';}});
  const note=document.querySelector('#profile .profile-data-note');if(note)note.textContent='Practice records are saved in this browser only. They are not yet synced to your account or available across devices.';
  if(typeof window.refreshSmartDashboard==='function')window.refreshSmartDashboard();
+  if(typeof window.refreshChapterProgress==='function')window.refreshChapterProgress();
 }
 updateProfileStats();
 function setSidebarActive(link){document.querySelectorAll('.sidebar-link').forEach(function(item){item.classList.remove('active')});if(link)link.classList.add('active');}
