@@ -486,7 +486,7 @@ body.member-page-open footer{margin-top:0}
    <div class="custom-builder">
     <label>Subject<select id="customSubject" onchange="updateCustomChapters()"><option value="All">All subjects</option><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Mathematics">Mathematics</option></select></label>
     <label>Chapter(s)<select id="customChapters" multiple aria-describedby="customChapterHint"></select><small class="custom-hint" id="customChapterHint">Choose one or more chapters. Use Ctrl (Windows) to select multiple.</small></label>
-    <label>Difficulty<select id="customDifficulty"><option value="All">All levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></label>
+    <label>Difficulty<select id="customDifficulty"><option value="All">All levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option></select></label>
     <label>Number of questions<select id="customCount"><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option></select></label>
    </div>
    <button class="btn" type="button" onclick="startCustomPractice()">Generate my practice set</button>
@@ -1455,7 +1455,7 @@ function updateCustomAvailability(){
  const selected=[...document.getElementById('customChapters').selectedOptions].map(o=>o.value);
  const pool=mainMockBank.filter(q=>(subject==='All'||q.subject===subject)&&(!selected.length||selected.includes(q.chapter))&&(diff==='All'||q.difficulty===diff));
  const count=Number(document.getElementById('customCount').value);
- document.getElementById('customAvailability').textContent=pool.length+' matching questions currently available. Maximum selectable from this set: '+Math.min(pool.length,count)+'. More chapter-wise questions will be added as the question bank expands.';
+ document.getElementById('customAvailability').textContent=pool.length+' matching questions currently available. Maximum selectable from this set: '+Math.min(pool.length,count)+'. The current starter bank has 15 tagged questions; chapter coverage and question volume will expand in the next build.';
 }
 function startCustomPractice(){
  const subject=document.getElementById('customSubject').value,diff=document.getElementById('customDifficulty').value;
