@@ -563,6 +563,21 @@ document.getElementById('year').textContent=new Date().getFullYear();
   catch(e){msg.textContent='Could not save in this browser. Please check browser storage settings.';}
  });
 })();
+function updateProfileStats(){
+ let attempts=[];try{attempts=JSON.parse(localStorage.getItem('iitJeMantraAttempts')||'[]');if(!Array.isArray(attempts))attempts=[];}catch(e){}
+ const questions=attempts.reduce((n,a)=>n+(Number(a.total)||0),0);
+ const answered=attempts.reduce((n,a)=>n+(Number(a.correct)||0)+(Number(a.wrong)||0),0);
+ const correct=attempts.reduce((n,a)=>n+(Number(a.correct)||0),0);
+ const accuracy=answered?Math.round(correct/answered*100):0;
+ const cards=document.querySelectorAll('#profile .profile-stats .profile-stat');
+ if(cards.length>=3){cards[0].querySelector('strong').textContent=questions.toLocaleString('en-IN');cards[0].querySelector('small').textContent='Questions across saved practice attempts';cards[1].querySelector('strong').textContent=answered?accuracy+'%':'—';cards[1].querySelector('small').textContent=answered?correct+' correct out of '+answered+' answered':'Calculated after answering questions';cards[2].querySelector('strong').textContent=attempts.length.toLocaleString('en-IN');cards[2].querySelector('small').textContent='Saved on this browser';}
+ const level=document.querySelector('#profile .profile-level');
+ if(level){let label='Not assessed yet',desc='Complete a practice test to begin building a preparation record.';if(questions>0){label=attempts.length<2?'Getting started':accuracy<50?'Building fundamentals':accuracy<75?'Developing consistency':'Strong practice accuracy';desc='Based on '+questions+' questions across '+attempts.length+' saved test(s). This is a practice indicator, not an official JEE readiness prediction.';}level.querySelector('b').textContent=label;level.querySelector('p').textContent=desc;}
+ const subjectCards=document.querySelectorAll('#profile .profile-subjects article');
+ ['Physics','Chemistry','Mathematics'].forEach((name,i)=>{let c=0,w=0,u=0;attempts.forEach(a=>{const x=a.subjects&&a.subjects[name];if(x){c+=Number(x.c)||0;w+=Number(x.w)||0;u+=Number(x.u)||0;}});const total=c+w+u,acc=c+w?Math.round(c/(c+w)*100):0;const card=subjectCards[i];if(card){card.querySelector('span').textContent=total?(acc+'% accuracy · '+c+'/'+total+' correct'):'No '+name+' attempts yet';const bar=card.querySelector('.profile-track i');if(bar)bar.style.width=acc+'%';}});
+ const note=document.querySelector('#profile .profile-data-note');if(note)note.textContent='Practice records are saved in this browser only. They are not yet synced to your account or available across devices.';
+}
+updateProfileStats();
 function setSidebarActive(link){document.querySelectorAll('.sidebar-link').forEach(function(item){item.classList.remove('active')});if(link)link.classList.add('active');}
 function showMemberPage(page){
  const pages=document.querySelectorAll('.member-page');
@@ -1422,7 +1437,7 @@ function submitMainMock(autoSubmit){
  activeMock.forEach(q=>{const a=mockAnswers[q.id],st=subjects[q.subject];if(a===undefined){unanswered++;st.u++;}else if(a===q.a){correct++;score+=4;st.c++;st.score+=4;}else{wrong++;score-=1;st.w++;st.score-=1;}});
  const max=activeMock.length*4,accuracy=correct+wrong?Math.round(correct/(correct+wrong)*100):0;
  const attempt={date:new Date().toISOString(),exam:'JEE Main',mode:activeMock.length===15?'Mixed practice':'Subject practice',total:activeMock.length,correct,wrong,unanswered,score,max,accuracy,subjects};
- try{const old=JSON.parse(localStorage.getItem('iitJeMantraAttempts')||'[]');old.push(attempt);localStorage.setItem('iitJeMantraAttempts',JSON.stringify(old.slice(-100)));}catch(e){}
+ try{const old=JSON.parse(localStorage.getItem('iitJeMantraAttempts')||'[]');old.push(attempt);localStorage.setItem('iitJeMantraAttempts',JSON.stringify(old.slice(-100)));updateProfileStats();}catch(e){}
  const result=document.getElementById('mainMockResult');result.innerHTML='<div class="test-chip">TEST SUBMITTED'+(autoSubmit?' · TIME EXPIRED':'')+'</div><div class="mock-score">'+score+' / '+max+'</div><p>Score under this practice set’s +4 / −1 marking scheme.</p><div class="mock-metrics"><div class="mock-metric"><b>'+correct+'</b><span>Correct</span></div><div class="mock-metric"><b>'+wrong+'</b><span>Incorrect</span></div><div class="mock-metric"><b>'+unanswered+'</b><span>Unanswered</span></div><div class="mock-metric"><b>'+accuracy+'%</b><span>Accuracy</span></div></div><h3>Subject-wise analysis</h3>'+Object.keys(subjects).filter(k=>activeMock.some(q=>q.subject===k)).map(k=>'<div class="mock-metric" style="margin:8px 0"><b>'+k+': '+subjects[k].score+' marks</b><span>'+subjects[k].c+' correct · '+subjects[k].w+' incorrect · '+subjects[k].u+' unanswered</span></div>').join('')+'<h3>Solutions and answer review</h3>'+activeMock.map((q,i)=>'<article class="mock-review-item"><h4>Q'+(i+1)+' · '+q.subject+' · '+(mockAnswers[q.id]===q.a?'Correct':mockAnswers[q.id]===undefined?'Unanswered':'Incorrect')+'</h4><p><b>'+q.q+'</b></p><p>Your answer: '+(mockAnswers[q.id]===undefined?'Not answered':String.fromCharCode(65+mockAnswers[q.id])+'. '+q.o[mockAnswers[q.id]])+'</p><p>Correct answer: <b>'+String.fromCharCode(65+q.a)+'. '+q.o[q.a]+'</b></p><p><b>Explanation:</b> '+q.e+'</p></article>').join('')+'<button class="btn" type="button" onclick="startMainMock()">Retake practice set</button>';
  result.classList.add('active');document.getElementById('mainMockWorkspace').classList.remove('active');result.scrollIntoView({behavior:'smooth',block:'start'});
 }
