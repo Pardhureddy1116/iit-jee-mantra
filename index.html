@@ -1620,4 +1620,59 @@ document.getElementById('estimateAdvancedButton')?.addEventListener('click', fun
 });
 
 </script>
+
+<script>
+/* Standalone rank estimators: independent of the main learning/test scripts. */
+(function(){
+  function interpolate(points, score, xIndex, yIndex) {
+    let i=1;
+    while(i<points.length && score>points[i][xIndex]) i++;
+    const lo=points[Math.max(0,i-1)], hi=points[Math.min(i,points.length-1)];
+    if(lo[xIndex]===hi[xIndex]) return lo[yIndex];
+    return lo[yIndex]+(hi[yIndex]-lo[yIndex])*(score-lo[xIndex])/(hi[xIndex]-lo[xIndex]);
+  }
+  window.estimateMain = function(){
+    const input=document.getElementById('mainMarks');
+    const output=document.getElementById('mainEstimate');
+    if(!input||!output){return;}
+    const raw=input.value, score=Number(raw);
+    if(raw.trim()===''||!Number.isFinite(score)||score<0||score>300){
+      output.textContent='Enter a valid JEE Main score from 0 to 300.';
+      return;
+    }
+    const bands=[[0,0.8],[10,9.7],[20,33.2],[30,56.6],[40,71.3],[50,81],[60,86.9],[70,90.7],[80,94.75],[90,96.06],[100,96.98],[110,97.69],[120,98.25],[130,98.67],[140,98.99],[150,99.24],[160,99.43],[170,99.57],[180,99.69],[190,99.78],[200,99.85],[210,99.89],[220,99.93],[230,99.96],[240,99.975],[250,99.989],[260,99.994],[270,99.996],[280,99.9974],[300,99.9999]];
+    const percentile=interpolate(bands,score,0,1);
+    const rank=Math.max(1,Math.round((100-percentile)/100*1475103));
+    output.innerHTML='<b>Estimated percentile: '+percentile.toFixed(2)+'</b><br><b>Indicative AIR: '+rank.toLocaleString('en-IN')+'</b><br><span>Approximate estimate based on broad 2025 trends; actual results vary by shift and candidate pool.</span>';
+  };
+  window.estimateAdvanced = function(){
+    const input=document.getElementById('advMarks');
+    const output=document.getElementById('advEstimate');
+    if(!input||!output){return;}
+    const raw=input.value, score=Number(raw);
+    if(raw.trim()===''||!Number.isFinite(score)||score<0||score>360){
+      output.textContent='Enter a valid JEE Advanced aggregate score from 0 to 360.';
+      return;
+    }
+    const points=[[74,33859],[80,28750],[85,25001],[90,21800],[94,20001],[100,16502],[110,12702],[120,9702],[130,7402],[140,5602],[150,4302],[160,3302],[170,2602],[180,2002],[190,1602],[200,1202],[210,902],[220,702],[230,502],[240,402],[250,302],[260,202],[278,101],[332,1]];
+    if(score<74){output.textContent='Below the 2025 CRL aggregate qualifying-mark reference (74/360); a CRL rank was not assured at this score.';return;}
+    if(score>=332){output.textContent='At or above the 2025 top-score reference band. Exact rank depends on tie-break rules.';return;}
+    const rank=Math.round(interpolate(points,score,0,1));
+    const spread=Math.max(50,Math.round(rank*.06));
+    output.innerHTML='<b>Indicative 2025 CRL rank range: '+Math.max(1,rank-spread).toLocaleString('en-IN')+' – '+(rank+spread).toLocaleString('en-IN')+'</b><br><span>Historical trend estimate only, not an official prediction.</span>';
+  };
+  document.addEventListener('click',function(event){
+    const target=event.target.closest('#estimateMainButton, #estimateAdvancedButton');
+    if(!target)return;
+    if(target.id==='estimateMainButton') window.estimateMain();
+    else window.estimateAdvanced();
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key!=='Enter')return;
+    if(event.target&&event.target.id==='mainMarks'){event.preventDefault();window.estimateMain();}
+    if(event.target&&event.target.id==='advMarks'){event.preventDefault();window.estimateAdvanced();}
+  });
+})();
+</script>
+
 </body></html>
