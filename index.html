@@ -526,12 +526,14 @@ auth.onAuthStateChanged(function(user){
  document.body.classList.toggle('signed-in',!!user);
  const memberSections=document.querySelectorAll('.member-only');
  memberSections.forEach(function(section){section.classList.toggle('unlocked',!!user);});
- document.getElementById('memberNav').classList.toggle('hidden',!user);
+ const memberNav=document.getElementById('memberNav');
+ if(memberNav) memberNav.classList.toggle('hidden',!user);
  document.getElementById('publicInsights').classList.toggle('hidden',!!user);
  if(user){
   authPanels.classList.add('hidden');
   studentDashboard.classList.remove('hidden');
   document.getElementById('studentEmail').textContent=user.email||'Student account';
+  document.getElementById('profileEmail').textContent=user.email||'Student account';
   document.getElementById('student-area').scrollIntoView({behavior:'auto'});
  }else{
   authPanels.classList.remove('hidden');
