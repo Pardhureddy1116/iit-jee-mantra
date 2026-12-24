@@ -431,10 +431,8 @@ body.member-page-open footer{margin-top:0}
 <div class="day"><b>DAY 03</b><h3>Build accuracy</h3><p>Practise Mathematics problems with clear working.</p></div>
 <div class="day"><b>DAY 04</b><h3>Review & reflect</h3><p>Revisit mistakes and plan the next learning cycle.</p></div>
 </div></div></section>
-<section class="member-only"><div class="wrap"><div class="cta"><div><h2>Make your next study session count.</h2><p>Start with one topic. Keep showing up.</p></div><a class="btn" href="#contact">Get in touch</a></div></div></section>
-<section class="member-only" id="contact"><div class="wrap"><div class="section-head"><div class="kicker">Let's connect</div><h2>Ask about learning resources</h2><p>Send a message about a subject or topic you want to study.</p></div>
-<form id="contactForm"><div><label for="student">Your name</label><input id="student" required placeholder="Enter your name"></div><div><label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com"></div><div><label for="course">Interested in</label><select id="course"><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>JEE Main preparation</option><option>JEE Advanced preparation</option><option>Notes and revision</option><option>General enquiry</option></select></div><div><label for="message">Your message</label><textarea id="message" required placeholder="Tell us what you're looking for..."></textarea></div><button class="btn" type="submit">Prepare email enquiry</button><p class="notice">This demo opens your email app to send the enquiry. It does not store personal information or send anything automatically.</p></form>
-</div></section>
+
+
 </main>
 <footer><div class="wrap foot"><div><b>IIT-JEE MANTRA</b><br><small>Learn. Practise. Improve.</small></div><small>Independent educational project. Not affiliated with or endorsed by NTA, IITs or any coaching institute.<br>© <span id="year"></span> IIT-JEE Mantra</small></div></footer>
 <script>
@@ -461,8 +459,6 @@ function openSubjectPage(s){document.querySelectorAll("#subjectPages .subject-pa
 let answered=false;
 function answer(btn,correct){if(answered)return;answered=true;document.querySelectorAll('.option').forEach(b=>b.disabled=true);btn.classList.add(correct?'correct':'wrong');if(!correct)document.querySelectorAll('.option')[1].classList.add('correct');document.getElementById('feedback').textContent=correct?'Correct! By Coulomb’s law, force is inversely proportional to the square of distance.':'Not quite. The correct answer is F/4. Coulomb’s law gives F ∝ 1/r².';document.getElementById('score').textContent='Score: '+(correct?1:0)+' / 1';}
 function resetQuiz(){answered=false;document.querySelectorAll('.option').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});document.getElementById('feedback').textContent='Select one option to check your answer.';document.getElementById('score').textContent='Score: 0 / 1';}
-function setCourse(v){document.getElementById('course').value=v;}
-document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();const n=document.getElementById('student').value;const em=document.getElementById('email').value;const c=document.getElementById('course').value;const m=document.getElementById('message').value;const subject=encodeURIComponent('IIT-JEE Mantra enquiry — '+c);const body=encodeURIComponent('Name: '+n+'\nEmail: '+em+'\nInterested in: '+c+'\n\nMessage:\n'+m);window.location.href='mailto:?subject='+subject+'&body='+body;});
 </script>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
