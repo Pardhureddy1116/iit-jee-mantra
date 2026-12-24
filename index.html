@@ -486,7 +486,42 @@ const chapterExpansion={physics:{"Units, Dimensions and Errors":{sections:[
 }
 }
 }
-}}}};
+}}},
+chemistry:{
+"Mole Concept":{sections:[
+["Mole and Avogadro constant","The mole counts specified entities. Convert mass to moles using molar mass, then convert moles to particles using Avogadro's constant. Always state whether the entity is atoms, molecules, ions or formula units.","Balanced equations conserve atoms and give mole ratios; they do not directly give mass ratios.",["n=m/M","N=nNₐ","Nₐ=6.022×10²³ mol⁻¹"]],
+["Stoichiometry and limiting reagent","For aA+bB→products, compare available moles divided by their stoichiometric coefficients. The smaller ratio identifies the limiting reagent, which fixes the maximum product amount.","Calculate product only from the limiting reagent; excess reactant remains after completion.",["Extent ξ=min(nᵢ/νᵢ)","Theoretical yield from limiting reagent","% yield=(actual/theoretical)×100"]],
+["Empirical formula and concentration","Convert elemental percentages to mole ratios to obtain empirical formula. Molarity uses solution volume; molality uses solvent mass; mole fraction uses total moles.","Molarity varies with temperature through volume, while molality and mole fraction do not change if composition is fixed.",["M=nsolute/Vsolution(L)","m=nsolute/msolvent(kg)","xᵢ=nᵢ/Σnⱼ","Molecular formula=(empirical formula)ₙ"]]
+],problems:[
+["Molecules in water","How many molecules are in 9 g water? M=18 g mol⁻¹.","n=9/18=0.5 mol. N=0.5×6.022×10²³=3.011×10²³ molecules.","3.011×10²³ molecules."],
+["Limiting reagent","For 2H₂+O₂→2H₂O, 5 mol H₂ reacts with 2 mol O₂. Find limiting reagent and water formed.","n/ν for H₂=5/2=2.5; for O₂=2/1=2. Oxygen is limiting. Water formed=2×2=4 mol.","O₂ limits; 4 mol H₂O forms."],
+["Molarity","5.85 g NaCl (M=58.5) is made up to 500 mL solution. Find M.","n=5.85/58.5=0.10 mol; V=0.500 L; M=0.10/0.500=0.20 M.","0.20 mol L⁻¹."],
+["Advanced · Gas mixture","A mixture contains 2 mol N₂ and 3 mol O₂ at 10 bar total pressure. Find partial pressures.","Total=5 mol. xN₂=2/5 and xO₂=3/5. Dalton's law gives 2 bar? Calculate: PN₂=4 bar; PO₂=6 bar.","PN₂=4 bar and PO₂=6 bar."]
+],patterns:["Convert reactants to moles before stoichiometry.","Compare n/ν to find limiting reagent.","Choose concentration units by checking the denominator.","Use partial pressure= mole fraction × total pressure."],traps:["Balance first; use coefficients as mole ratios.","Molality uses solvent mass, not solution mass.","Smallest mass does not necessarily mean limiting reagent.","n-factor is reaction-dependent."]
+},
+"Atomic Structure":{sections:[
+["Photons and electromagnetic radiation","Frequency and wavelength are inversely related. Photon energy is proportional to frequency; convert nanometres to metres when using SI constants.","Higher frequency means shorter wavelength and greater photon energy.",["c=νλ","E=hν=hc/λ"]],
+["Bohr model and spectra","For hydrogen-like one-electron species, energy levels scale as −Z²/n² and orbital radii as n²/Z. Spectral lines arise from transitions between levels.","The Bohr model applies directly to H, He⁺, Li²⁺ and other one-electron ions, not general multi-electron atoms.",["Eₙ=−13.6Z²/n² eV","rₙ=a₀n²/Z","1/λ=RZ²(1/n₁²−1/n₂²)"]],
+["Quantum numbers and electronic configuration","n labels shell; l labels subshell; mₗ labels orbital orientation; mₛ labels spin. Allowed values are n≥1, l=0…n−1, mₗ=−l…+l and mₛ=±½.","Aufbau, Pauli and Hund rules determine ground-state configurations. Degenerate orbitals fill singly with parallel spins before pairing.",["Orbitals in shell=n²","Maximum shell electrons=2n²","Orbitals in subshell=2l+1","Subshell capacity=2(2l+1)"]]
+],problems:[
+["Photon energy","Find energy for wavelength 400 nm using hc=1240 eV nm.","E=1240/400=3.10 eV.","3.10 eV."],
+["Hydrogen line","Find wavelength for hydrogen n=3 to n=2, R=1.097×10⁷ m⁻¹.","1/λ=R(1/4−1/9)=5R/36, so λ=36/(5R)=6.57×10⁻⁷ m.","Approximately 657 nm."],
+["Shell capacity","How many orbitals and maximum electrons are in n=3 shell?","Orbitals=n²=9; maximum electrons=2n²=18.","9 orbitals; 18 electrons."],
+["Advanced · He⁺ ionisation","Find ground-state ionisation energy of He⁺.","E₁=−13.6×2²=−54.4 eV. Energy required to reach zero energy is 54.4 eV.","54.4 eV."]
+],patterns:["Use E=hc/λ with consistent wavelength units.","Include Z² for hydrogen-like energy levels.","Count shell orbitals as n² and capacity as 2n².","Check all quantum-number restrictions."],traps:["Bohr formula is not for multi-electron atoms.","l cannot equal n.","Ionisation energy is energy supplied, hence positive.","Do not confuse orbitals with electrons."]
+},
+"Chemical Bonding":{sections:[
+["Lewis structures and formal charge","Count total valence electrons, connect atoms, complete terminal octets and place remaining electrons. Formal charge helps compare plausible structures; octet rule has exceptions.","Electron-deficient, odd-electron and expanded-valence species require care.",["Formal charge=valence e⁻−nonbonding e⁻−½(bonding e⁻)"]],
+["VSEPR and hybridisation","Electron domains repel and arrange to minimise repulsion. Lone pairs repel more strongly than bonding pairs and compress bond angles. Hybridisation is a bonding model based on orbital mixing.","Count sigma bonds and lone pairs around the central atom; multiple bonds count as one domain in basic VSEPR.",["2 domains: sp; 3: sp²; 4: sp³","5 domains: trigonal bipyramidal","6 domains: octahedral"]],
+["Molecular orbital theory and polarity","Bonding and antibonding orbitals fill according to Aufbau, Pauli and Hund rules. Bond order estimates net bonding. Molecular polarity is the vector sum of bond dipoles and depends on geometry.","Unpaired electrons imply paramagnetism; all paired electrons imply diamagnetism in the simple MO description.",["Bond order=(Nbonding−Nantibonding)/2","μ⃗net=vector sum of bond dipoles","Double bond=1σ+1π; triple=1σ+2π"]]
+],problems:[
+["NH₃ shape","Predict NH₃ shape and approximate bond angle.","N has three bonding pairs and one lone pair: tetrahedral electron geometry, trigonal-pyramidal molecular shape. Lone-pair repulsion compresses angle to about 107°.","Trigonal pyramidal; approximately 107°."],
+["Formal charge","Find O formal charge in OH⁻ with one O−H bond and three lone pairs.","FC=6−6−(2/2)=−1.","Oxygen formal charge=−1."],
+["MO bond order","A diatomic species has 8 bonding and 4 antibonding electrons. Find bond order.","BO=(8−4)/2=2.","Bond order=2."],
+["Advanced · CO₂ polarity","Why is CO₂ non-polar though C=O bonds are polar?","CO₂ is linear and symmetric. Equal bond dipoles point oppositely and cancel vectorially.","Net dipole moment is zero."]
+],patterns:["Draw Lewis structure before geometry.","Separate electron-domain geometry from molecular shape.","Use bond order and electron pairing in MO questions.","Add dipoles as vectors."],traps:["Polar bonds do not guarantee a polar molecule.","Lone pairs change molecular shape.","A double bond is one VSEPR domain.","Do not mix bond order with bond count."]
+}
+}};
 function renderDeepNotes(subject,title){const groups=deepNotes[subject]&&deepNotes[subject][title];const full=chapterExpansion[subject]&&chapterExpansion[subject][title];let html='';if(full){html+='<h3>Complete chapter theory</h3>'+full.sections.map((g,i)=>'<article class="lesson-subtopic"><div class="lesson-label">Section '+(i+1)+'</div><h4>'+esc(g[0])+'</h4><p>'+esc(g[1])+'</p><p>'+esc(g[2])+'</p>'+g[3].map(f=>'<div class="formula">'+esc(f)+'</div>').join('')+'</article>').join('');html+='<h3>Fully solved JEE-level problems</h3>'+full.problems.map((p,i)=>'<article class="lesson-subtopic"><div class="lesson-label">Worked problem '+(i+1)+'</div><h4>'+esc(p[0])+'</h4><p><b>Question:</b> '+esc(p[1])+'</p><div class="solution-block"><b>Step-by-step solution</b><br>'+esc(p[2])+'</div><div class="topic-note"><b>Result / concept check</b><p>'+esc(p[3])+'</p></div></article>').join('');html+='<h3>Recurring JEE Main question patterns</h3><div class="topic-note"><ol>'+full.patterns.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div><h3>Common traps specific to this chapter</h3><div class="topic-note"><ul>'+full.traps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';}if(groups&&groups.length){html+='<h3>Detailed concept-by-concept notes</h3>'+groups.map((g,i)=>'<article class="lesson-subtopic"><div class="lesson-label">Concept '+(i+1)+'</div><h4>'+esc(g[0])+'</h4><p>'+esc(g[1])+'</p><div class="formula"><b>JEE application / method</b><br>'+esc(g[2])+'</div></article>').join('');}return html;}
 function showLesson(subject,title,data){
 activePage=document.getElementById(subject+'Page');activeKey=subject+'-'+title;
