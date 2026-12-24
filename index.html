@@ -265,6 +265,7 @@ let activePage=null, activeKey=null;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function closeLesson(){host.classList.add('hidden');if(activePage)activePage.scrollIntoView({behavior:'smooth'});}
 document.getElementById('generatedBack').addEventListener('click',closeLesson);
+const previousOpenSubjectPage=window.openSubjectPage;window.openSubjectPage=function(s){host.classList.add('hidden');if(previousOpenSubjectPage)previousOpenSubjectPage(s);};
 function showLesson(subject,title,data){
 activePage=document.getElementById(subject+'Page');activeKey=subject+'-'+title;
 document.querySelectorAll('#subjectPages .subject-page .chapter-content').forEach(el=>el.classList.add('hidden'));
