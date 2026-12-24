@@ -278,6 +278,25 @@ body.member-page-open footer{margin-top:0}
 .mock-review-item h4{margin:0 0 8px;color:#f4fbff}.mock-review-item p{margin:6px 0;color:#c1d3e7}
 @media(max-width:760px){.mock-body{grid-template-columns:1fr}.mock-metrics{grid-template-columns:repeat(2,1fr)}}
 
+
+.custom-practice-card{margin:24px 0;padding:24px;border:1px solid #28617c;border-radius:18px;background:radial-gradient(circle at 90% 5%,#16d3e51c,transparent 32%),linear-gradient(145deg,#102b44,#091a2d);color:#eaf6ff}
+.custom-practice-card h3{margin:6px 0;color:#f4fbff}.custom-practice-card p{color:#b5cadd;max-width:780px}
+.custom-builder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
+.custom-builder label{display:flex;flex-direction:column;gap:7px;color:#d9eaf7;font-size:.9rem;font-weight:700}
+.custom-builder select{width:100%;min-height:44px;padding:10px;border:1px solid #365a75;border-radius:9px;background:#0a1d31;color:#eff8ff}
+.custom-builder select[multiple]{min-height:125px}
+.custom-hint{font-size:.8rem;color:#93aec4!important}
+.custom-session{display:none;margin:22px 0;padding:22px;border:1px solid #2a526d;border-radius:18px;background:#091b2e;color:#eaf6ff}
+.custom-session.active{display:block}.custom-session-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.custom-question-card{padding:20px;margin:15px 0;border:1px solid #294963;border-radius:14px;background:#0e243a}
+.custom-question-card h4{color:#f4fbff;line-height:1.55;margin:10px 0 18px}
+.custom-answer{display:flex;gap:10px;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid #35536c;border-radius:10px;background:#091a2c;color:#e6f2ff;cursor:pointer;font:inherit}
+.custom-answer:disabled{cursor:default;opacity:1}.custom-answer.correct{border-color:#27b98b;background:#104231}.custom-answer.incorrect{border-color:#e07878;background:#46252c}
+.custom-feedback{display:none;margin-top:15px;padding:14px;border-radius:10px;background:#102d42;color:#d9efff;line-height:1.6}.custom-feedback.active{display:block}
+.custom-session-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.custom-result{display:none;margin:20px 0;padding:22px;border:1px solid #2a718a;border-radius:16px;background:#0d263b;color:#eaf6ff}.custom-result.active{display:block}
+@media(max-width:700px){.custom-builder{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -458,6 +477,27 @@ body.member-page-open footer{margin-top:0}
    <article class="test-option-card"><span class="test-chip">JEE MAIN</span><h3>Previous-year papers</h3><p>Open NTA's official paper and answer-key archive. Choose JEE (Main), select Past papers, and pick a year/session.</p><a class="btn" href="https://examination.nta.gov.in/documents/?type=answer-key" target="_blank" rel="noopener">Open NTA paper archive ↗</a><small>Official NTA document archive. Paper availability depends on the year and release.</small></article>
    <article class="test-option-card"><span class="test-chip">JEE ADVANCED</span><h3>Paper 1 + Paper 2</h3><p>Choose a year from the official JEE Advanced archive and attempt both papers together for a full simulation.</p><a class="btn" href="https://jeeadv.ac.in/archive.html" target="_blank" rel="noopener">Open official paper archive ↗</a><small>Includes official question papers from multiple years.</small></article>
   </div>
+
+
+  <section class="custom-practice-card" id="customPracticeLaunch">
+   <span class="test-chip">PERSONALISED QUESTION PRACTICE</span>
+   <h3>Custom Practice</h3>
+   <p>Create a practice session around exactly what you want to improve. Pick a subject, one or more available chapters, a difficulty level and the number of questions.</p>
+   <div class="custom-builder">
+    <label>Subject<select id="customSubject" onchange="updateCustomChapters()"><option value="All">All subjects</option><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Mathematics">Mathematics</option></select></label>
+    <label>Chapter(s)<select id="customChapters" multiple aria-describedby="customChapterHint"></select><small class="custom-hint" id="customChapterHint">Choose one or more chapters. Use Ctrl (Windows) to select multiple.</small></label>
+    <label>Difficulty<select id="customDifficulty"><option value="All">All levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></label>
+    <label>Number of questions<select id="customCount"><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option></select></label>
+   </div>
+   <button class="btn" type="button" onclick="startCustomPractice()">Generate my practice set</button>
+   <p class="custom-hint" id="customAvailability" aria-live="polite"></p>
+  </section>
+  <section class="custom-session" id="customPracticeSession">
+   <div class="custom-session-top"><div><b id="customSessionTitle">Custom practice</b><div class="custom-hint" id="customSessionProgress">Question 1</div></div><span class="test-chip" id="customDifficultyTag">MEDIUM</span></div>
+   <div class="custom-question-card" id="customQuestionArea"></div>
+   <div class="custom-session-actions"><button class="btn light" id="customNextButton" type="button" onclick="nextCustomQuestion()" disabled>Next question</button><button class="btn light" type="button" onclick="endCustomPractice()">End practice</button></div>
+  </section>
+  <section class="custom-result" id="customPracticeResult"></section>
 
   <div class="mock-launch" id="mainMockLaunch">
    <span class="test-chip">IN-SITE PRACTICE · ORIGINAL QUESTIONS</span>
@@ -1384,23 +1424,89 @@ item.addEventListener('click',open);item.addEventListener('keydown',e=>{if(e.key
 
 /* JEE MAIN MINI MOCK ENGINE — original practice questions */
 const mainMockBank = [
- {id:1,subject:'Physics',q:'A particle moves in a circle of radius r with constant speed v. Its centripetal acceleration is:',o:['v/r','v²/r','vr','v²r'],a:1,e:'Centripetal acceleration is a = v²/r, directed towards the centre.'},
- {id:2,subject:'Physics',q:'Two point charges exert force F on each other in vacuum. If their separation is doubled, the new force is:',o:['2F','F/2','F/4','4F'],a:2,e:'By Coulomb’s inverse-square law, F is proportional to 1/r². Doubling r makes the force F/4.'},
- {id:3,subject:'Physics',q:'A 2 kg body initially at rest is acted on by a constant net force of 6 N for 2 s. Its final speed is:',o:['3 m/s','6 m/s','9 m/s','12 m/s'],a:1,e:'Acceleration a = F/m = 3 m/s². From rest, v = at = 3 × 2 = 6 m/s.'},
- {id:4,subject:'Physics',q:'The equivalent capacitance of 3 μF and 6 μF capacitors connected in series is:',o:['9 μF','3 μF','2 μF','1 μF'],a:2,e:'For series capacitors, 1/C = 1/3 + 1/6 = 1/2, so C = 2 μF.'},
- {id:5,subject:'Physics',q:'A wave has frequency 50 Hz and wavelength 4 m. Its speed is:',o:['12.5 m/s','46 m/s','54 m/s','200 m/s'],a:3,e:'Wave speed v = fλ = 50 × 4 = 200 m/s.'},
- {id:6,subject:'Chemistry',q:'The number of molecules present in 0.5 mol of a substance is:',o:['6.022 × 10²³','3.011 × 10²³','1.204 × 10²⁴','0.5 × 10²²'],a:1,e:'Number of entities = nNA = 0.5 × 6.022 × 10²³ = 3.011 × 10²³.'},
- {id:7,subject:'Chemistry',q:'The oxidation number of chromium in K₂Cr₂O₇ is:',o:['+3','+4','+6','+7'],a:2,e:'2(+1) + 2x + 7(−2) = 0, giving x = +6.'},
- {id:8,subject:'Chemistry',q:'Which of the following has the highest bond order according to molecular orbital theory?',o:['O₂','O₂⁺','O₂⁻','O₂²⁻'],a:1,e:'Removing one electron from antibonding π* orbital of O₂ increases bond order from 2 to 2.5 in O₂⁺.'},
- {id:9,subject:'Chemistry',q:'For a first-order reaction, the unit of the rate constant is:',o:['mol L⁻¹ s⁻¹','L mol⁻¹ s⁻¹','s⁻¹','mol² L⁻² s⁻¹'],a:2,e:'For first order, rate = k[A]. Therefore k has units of time⁻¹, i.e. s⁻¹.'},
- {id:10,subject:'Chemistry',q:'The coordination number of the central metal ion in [Co(NH₃)₆]Cl₃ is:',o:['3','4','6','9'],a:2,e:'Six monodentate NH₃ ligands are directly bonded to Co, so coordination number is 6.'},
- {id:11,subject:'Mathematics',q:'If the roots of x² − 5x + 6 = 0 are α and β, then α + β equals:',o:['−6','−5','5','6'],a:2,e:'For ax² + bx + c, sum of roots = −b/a = 5.'},
- {id:12,subject:'Mathematics',q:'The sum of the first n natural numbers is:',o:['n²','n(n+1)/2','n(n−1)/2','2n+1'],a:1,e:'The standard arithmetic-series result is 1 + 2 + … + n = n(n+1)/2.'},
- {id:13,subject:'Mathematics',q:'The coefficient of x² in (1 + x)⁵ is:',o:['5','10','15','20'],a:1,e:'By the binomial theorem, the coefficient is C(5,2) = 10.'},
- {id:14,subject:'Mathematics',q:'The derivative of sin(3x) with respect to x is:',o:['cos(3x)','3cos(3x)','−3cos(3x)','sin(3x)/3'],a:1,e:'Apply the chain rule: d[sin(3x)]/dx = cos(3x) × 3.'},
- {id:15,subject:'Mathematics',q:'Two fair dice are thrown. The probability that their sum is 7 is:',o:['1/12','1/6','1/9','1/3'],a:1,e:'There are 6 favourable ordered outcomes out of 36 equally likely outcomes, so probability = 6/36 = 1/6.'}
+ {id:1,subject:'Physics',chapter:'Circular Motion',difficulty:'Easy',q:'A particle moves in a circle of radius r with constant speed v. Its centripetal acceleration is:',o:['v/r','v²/r','vr','v²r'],a:1,e:'Centripetal acceleration is a = v²/r, directed towards the centre.'},
+ {id:2,subject:'Physics',chapter:'Electrostatics',difficulty:'Easy',q:'Two point charges exert force F on each other in vacuum. If their separation is doubled, the new force is:',o:['2F','F/2','F/4','4F'],a:2,e:'By Coulomb’s inverse-square law, F is proportional to 1/r². Doubling r makes the force F/4.'},
+ {id:3,subject:'Physics',chapter:'Laws of Motion',difficulty:'Easy',q:'A 2 kg body initially at rest is acted on by a constant net force of 6 N for 2 s. Its final speed is:',o:['3 m/s','6 m/s','9 m/s','12 m/s'],a:1,e:'Acceleration a = F/m = 3 m/s². From rest, v = at = 3 × 2 = 6 m/s.'},
+ {id:4,subject:'Physics',chapter:'Capacitance',difficulty:'Medium',q:'The equivalent capacitance of 3 μF and 6 μF capacitors connected in series is:',o:['9 μF','3 μF','2 μF','1 μF'],a:2,e:'For series capacitors, 1/C = 1/3 + 1/6 = 1/2, so C = 2 μF.'},
+ {id:5,subject:'Physics',chapter:'Waves',difficulty:'Easy',q:'A wave has frequency 50 Hz and wavelength 4 m. Its speed is:',o:['12.5 m/s','46 m/s','54 m/s','200 m/s'],a:3,e:'Wave speed v = fλ = 50 × 4 = 200 m/s.'},
+ {id:6,subject:'Chemistry',chapter:'Mole Concept',difficulty:'Easy',q:'The number of molecules present in 0.5 mol of a substance is:',o:['6.022 × 10²³','3.011 × 10²³','1.204 × 10²⁴','0.5 × 10²²'],a:1,e:'Number of entities = nNA = 0.5 × 6.022 × 10²³ = 3.011 × 10²³.'},
+ {id:7,subject:'Chemistry',chapter:'Redox Reactions',difficulty:'Easy',q:'The oxidation number of chromium in K₂Cr₂O₇ is:',o:['+3','+4','+6','+7'],a:2,e:'2(+1) + 2x + 7(−2) = 0, giving x = +6.'},
+ {id:8,subject:'Chemistry',chapter:'Chemical Bonding',difficulty:'Medium',q:'Which of the following has the highest bond order according to molecular orbital theory?',o:['O₂','O₂⁺','O₂⁻','O₂²⁻'],a:1,e:'Removing one electron from antibonding π* orbital of O₂ increases bond order from 2 to 2.5 in O₂⁺.'},
+ {id:9,subject:'Chemistry',chapter:'Chemical Kinetics',difficulty:'Easy',q:'For a first-order reaction, the unit of the rate constant is:',o:['mol L⁻¹ s⁻¹','L mol⁻¹ s⁻¹','s⁻¹','mol² L⁻² s⁻¹'],a:2,e:'For first order, rate = k[A]. Therefore k has units of time⁻¹, i.e. s⁻¹.'},
+ {id:10,subject:'Chemistry',chapter:'Coordination Compounds',difficulty:'Easy',q:'The coordination number of the central metal ion in [Co(NH₃)₆]Cl₃ is:',o:['3','4','6','9'],a:2,e:'Six monodentate NH₃ ligands are directly bonded to Co, so coordination number is 6.'},
+ {id:11,subject:'Mathematics',chapter:'Quadratic Equations',difficulty:'Easy',q:'If the roots of x² − 5x + 6 = 0 are α and β, then α + β equals:',o:['−6','−5','5','6'],a:2,e:'For ax² + bx + c, sum of roots = −b/a = 5.'},
+ {id:12,subject:'Mathematics',chapter:'Sequence and Series',difficulty:'Easy',q:'The sum of the first n natural numbers is:',o:['n²','n(n+1)/2','n(n−1)/2','2n+1'],a:1,e:'The standard arithmetic-series result is 1 + 2 + … + n = n(n+1)/2.'},
+ {id:13,subject:'Mathematics',chapter:'Binomial Theorem',difficulty:'Easy',q:'The coefficient of x² in (1 + x)⁵ is:',o:['5','10','15','20'],a:1,e:'By the binomial theorem, the coefficient is C(5,2) = 10.'},
+ {id:14,subject:'Mathematics',chapter:'Differentiation',difficulty:'Easy',q:'The derivative of sin(3x) with respect to x is:',o:['cos(3x)','3cos(3x)','−3cos(3x)','sin(3x)/3'],a:1,e:'Apply the chain rule: d[sin(3x)]/dx = cos(3x) × 3.'},
+ {id:15,subject:'Mathematics',chapter:'Probability',difficulty:'Medium',q:'Two fair dice are thrown. The probability that their sum is 7 is:',o:['1/12','1/6','1/9','1/3'],a:1,e:'There are 6 favourable ordered outcomes out of 36 equally likely outcomes, so probability = 6/36 = 1/6.'}
 ];
 let activeMock=[],mockIndex=0,mockAnswers={},mockReview={},mockSeconds=1800,mockTimer=null,mockFinished=false;
+
+/* CUSTOM PRACTICE BUILDER */
+let customPool=[],customIndex=0,customCorrect=0,customWrong=0,customResponses=[],customCurrentAnswered=false;
+function updateCustomChapters(){
+ const subject=document.getElementById('customSubject').value,sel=document.getElementById('customChapters');
+ const chapters=[...new Set(mainMockBank.filter(q=>subject==='All'||q.subject===subject).map(q=>q.chapter))].sort();
+ sel.innerHTML=chapters.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+ updateCustomAvailability();
+}
+function updateCustomAvailability(){
+ const subject=document.getElementById('customSubject').value,diff=document.getElementById('customDifficulty').value;
+ const selected=[...document.getElementById('customChapters').selectedOptions].map(o=>o.value);
+ const pool=mainMockBank.filter(q=>(subject==='All'||q.subject===subject)&&(!selected.length||selected.includes(q.chapter))&&(diff==='All'||q.difficulty===diff));
+ const count=Number(document.getElementById('customCount').value);
+ document.getElementById('customAvailability').textContent=pool.length+' matching questions currently available. Maximum selectable from this set: '+Math.min(pool.length,count)+'. More chapter-wise questions will be added as the question bank expands.';
+}
+function startCustomPractice(){
+ const subject=document.getElementById('customSubject').value,diff=document.getElementById('customDifficulty').value;
+ const selected=[...document.getElementById('customChapters').selectedOptions].map(o=>o.value),count=Number(document.getElementById('customCount').value);
+ let pool=mainMockBank.filter(q=>(subject==='All'||q.subject===subject)&&(!selected.length||selected.includes(q.chapter))&&(diff==='All'||q.difficulty===diff));
+ if(!pool.length){alert('No questions match those filters yet. Try another subject, chapter or difficulty.');return;}
+ pool=pool.slice().sort(()=>Math.random()-.5).slice(0,count);
+ customPool=pool;customIndex=0;customCorrect=0;customWrong=0;customResponses=[];customCurrentAnswered=false;
+ document.getElementById('customPracticeResult').classList.remove('active');
+ document.getElementById('customPracticeSession').classList.add('active');
+ document.getElementById('customPracticeLaunch').scrollIntoView({behavior:'smooth',block:'start'});
+ const label=subject==='All'?'All subjects':subject;
+ document.getElementById('customSessionTitle').textContent=label+' · '+pool.length+' question practice';
+ renderCustomQuestion();
+}
+function renderCustomQuestion(){
+ const q=customPool[customIndex];customCurrentAnswered=false;
+ document.getElementById('customSessionProgress').textContent='Question '+(customIndex+1)+' of '+customPool.length+' · '+q.chapter;
+ document.getElementById('customDifficultyTag').textContent=q.difficulty.toUpperCase();
+ document.getElementById('customNextButton').disabled=true;
+ document.getElementById('customNextButton').textContent=customIndex===customPool.length-1?'View results':'Next question';
+ document.getElementById('customQuestionArea').innerHTML='<div class="test-chip">'+q.subject.toUpperCase()+' · '+q.chapter.toUpperCase()+'</div><h4>'+q.q+'</h4>'+q.o.map((v,i)=>'<button class="custom-answer" type="button" onclick="answerCustomQuestion('+i+')"><b>'+String.fromCharCode(65+i)+'.</b><span>'+v+'</span></button>').join('')+'<div class="custom-feedback" id="customFeedback" aria-live="polite"></div>';
+}
+function answerCustomQuestion(choice){
+ if(customCurrentAnswered)return;customCurrentAnswered=true;
+ const q=customPool[customIndex],correct=choice===q.a;
+ if(correct)customCorrect++;else customWrong++;
+ customResponses.push({question:q,choice,correct});
+ document.querySelectorAll('#customQuestionArea .custom-answer').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('correct');else if(i===choice)b.classList.add('incorrect');});
+ const f=document.getElementById('customFeedback');f.innerHTML='<b>'+(correct?'Correct!':'Not quite.')+'</b> Correct answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]+'<br><b>Explanation:</b> '+q.e;f.classList.add('active');
+ document.getElementById('customNextButton').disabled=false;
+}
+function nextCustomQuestion(){if(!customCurrentAnswered)return;if(customIndex<customPool.length-1){customIndex++;renderCustomQuestion();document.getElementById('customQuestionArea').scrollIntoView({behavior:'smooth',block:'center'});}else showCustomResults();}
+function endCustomPractice(){if(customResponses.length)showCustomResults();else{document.getElementById('customPracticeSession').classList.remove('active');document.getElementById('customPracticeLaunch').scrollIntoView({behavior:'smooth'});}}
+function showCustomResults(){
+ document.getElementById('customPracticeSession').classList.remove('active');
+ const total=customPool.length,answered=customResponses.length,unanswered=total-answered,accuracy=answered?Math.round(customCorrect/answered*100):0,score=customCorrect*4-customWrong;
+ const bySubject={};customPool.forEach(q=>{if(!bySubject[q.subject])bySubject[q.subject]={total:0,correct:0};bySubject[q.subject].total++;});
+ customResponses.forEach(x=>{if(x.correct)bySubject[x.question.subject].correct++;});
+ const attempt={date:new Date().toISOString(),exam:'Custom Practice',mode:'Custom chapter practice',total,correct:customCorrect,wrong:customWrong,unanswered,score,max:total*4,accuracy,subjects:{}};
+ Object.keys(bySubject).forEach(k=>{const done=customResponses.filter(x=>x.question.subject===k);attempt.subjects[k]={c:done.filter(x=>x.correct).length,w:done.filter(x=>!x.correct).length,u:bySubject[k].total-done.length,score:done.reduce((n,x)=>n+(x.correct?4:-1),0)};});
+ try{const old=JSON.parse(localStorage.getItem('iitJeMantraAttempts')||'[]');old.push(attempt);localStorage.setItem('iitJeMantraAttempts',JSON.stringify(old.slice(-100)));if(typeof updateProfileStats==='function')updateProfileStats();}catch(e){}
+ const result=document.getElementById('customPracticeResult');
+ result.innerHTML='<div class="test-chip">CUSTOM PRACTICE COMPLETE</div><div style="font-size:2rem;font-weight:900;color:#62e8f2">'+customCorrect+' / '+total+' correct</div><p>Accuracy: <b>'+accuracy+'%</b> · Incorrect: <b>'+customWrong+'</b> · Unattempted: <b>'+unanswered+'</b></p><p>Practice score (+4 / −1): <b>'+score+' / '+(total*4)+'</b></p><h3>Subject breakdown</h3>'+Object.keys(bySubject).map(k=>'<p>'+k+': '+bySubject[k].correct+' / '+bySubject[k].total+' correct</p>').join('')+'<h3>Review your answers</h3>'+customResponses.map(x=>'<article class="mock-review-item"><h4>'+x.question.subject+' · '+x.question.chapter+' · '+(x.correct?'Correct':'Incorrect')+'</h4><p>'+x.question.q+'</p><p>Your answer: '+x.question.o[x.choice]+'</p><p>Correct answer: <b>'+x.question.o[x.question.a]+'</b></p><p><b>Explanation:</b> '+x.question.e+'</p></article>').join('')+'<button class="btn" type="button" onclick="startCustomPractice()">Generate another set</button>';
+ result.classList.add('active');result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('customChapters').addEventListener('change',updateCustomAvailability);
+document.getElementById('customDifficulty').addEventListener('change',updateCustomAvailability);
+document.getElementById('customCount').addEventListener('change',updateCustomAvailability);
+updateCustomChapters();
+
 function startMainMock(){
  const mode=document.getElementById('mockSet').value;
  activeMock=mode==='mixed'?mainMockBank.slice():mainMockBank.filter(q=>q.subject.toLowerCase()===mode);
