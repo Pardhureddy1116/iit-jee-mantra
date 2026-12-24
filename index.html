@@ -243,6 +243,13 @@ body.signed-in main>.auth-section{padding-left:24px;padding-right:24px}
  body.signed-in main{padding-bottom:68px}
 }
 
+
+/* TRUE FULL-PAGE MODE FOR TEST CENTRE AND STUDY PLAN */
+body.member-page-open main>section{display:none!important}
+body.member-page-open main>section.member-page.active{display:block!important;min-height:calc(100vh - 110px);padding-top:34px}
+body.member-page-open main>section.member-page.active>.wrap{max-width:1120px}
+body.member-page-open footer{margin-top:0}
+
 </style>
 </head>
 <body>
@@ -435,17 +442,20 @@ body.signed-in main>.auth-section{padding-left:24px;padding-right:24px}
 document.getElementById('year').textContent=new Date().getFullYear();
 function setSidebarActive(link){document.querySelectorAll('.sidebar-link').forEach(function(item){item.classList.remove('active')});if(link)link.classList.add('active');}
 function showMemberPage(page){
- if(page==='dashboard'){setSidebarActive(document.querySelector('.sidebar-link'));}
  const pages=document.querySelectorAll('.member-page');
  pages.forEach(function(section){section.classList.remove('active')});
  if(page==='dashboard'){
+  document.body.classList.remove('member-page-open');
+  setSidebarActive(document.querySelector('.sidebar-link'));
   document.getElementById('student-area').scrollIntoView({behavior:'smooth'});
   return;
  }
  const target=document.getElementById(page);
  if(target && target.classList.contains('member-page')){
+  document.body.classList.add('member-page-open');
   target.classList.add('active');
-  target.scrollIntoView({behavior:'smooth',block:'start'});
+  setSidebarActive(document.querySelector('.sidebar-link[ href="#'+page+'"]'));
+  window.scrollTo({top:0,behavior:'smooth'});
  }
 }
 function openSubjectPage(s){document.querySelectorAll("#subjectPages .subject-page").forEach(function(p){p.classList.add("hidden")});var p=document.getElementById(s+"Page");if(p){document.getElementById("subjectPages").classList.remove("hidden");p.classList.remove("hidden");document.getElementById("subjectPages").scrollIntoView({behavior:"smooth"})}}function closeSubjectPages(){document.getElementById("subjectPages").classList.add("hidden");document.getElementById("student-area").scrollIntoView({behavior:"smooth"})}
