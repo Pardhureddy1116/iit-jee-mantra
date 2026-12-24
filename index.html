@@ -350,6 +350,24 @@ body.member-page-open footer{margin-top:0}
 .planner-note{font-size:.82rem;margin-top:18px}
 @media(max-width:720px){.planner-settings,.planner-days{grid-template-columns:1fr}.smart-planner{padding:15px}}
 
+
+.smart-dash{margin:26px 0;padding:23px;border:1px solid #244a65;border-radius:18px;background:linear-gradient(145deg,#102b44,#091a2d);color:#eff8ff}
+.smart-dash .dash-section-heading{margin-top:0}
+.smart-dash-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.smart-dash-stats article{padding:16px;border:1px solid #2a536e;border-radius:13px;background:#071a2b;display:grid;gap:6px}
+.smart-dash-stats small{font-size:.68rem;letter-spacing:.8px;color:#9ebbd0;font-weight:800}
+.smart-dash-stats b{font-size:1.8rem;color:#67e8f9}.smart-dash-stats span{font-size:.78rem;color:#9ebbd0}
+.smart-dash-columns{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}
+.smart-dash-panel{padding:18px;border:1px solid #2a536e;border-radius:13px;background:#0b2034}
+.smart-dash-panel h3{margin:0 0 7px;color:#f4faff;font-size:1.05rem}.smart-dash-panel>p{font-size:.82rem;color:#9ebbd0;line-height:1.5}
+.sd-subject{margin:14px 0}.sd-subject-head{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:#e4f3fb}
+.sd-track{height:9px;background:#1c3a50;border-radius:30px;overflow:hidden;margin-top:7px}.sd-track i{display:block;height:100%;background:linear-gradient(90deg,#0ba7c2,#56e0d0);border-radius:30px}
+.sd-insight{padding:11px 12px;margin:9px 0;border-left:3px solid #1eb7ca;background:#102b44;border-radius:7px;color:#d9edf7;font-size:.88rem;line-height:1.5}
+.sd-history-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #1c3b52;color:#d8eaf5;font-size:.86rem}
+.sd-history-item small{color:#9ebbd0;white-space:nowrap}
+.smart-dash-note{font-size:.78rem;color:#9ebbd0;line-height:1.5;margin-top:15px}
+@media(max-width:760px){.smart-dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.smart-dash-columns{grid-template-columns:1fr}.smart-dash{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -407,7 +425,22 @@ body.member-page-open footer{margin-top:0}
     <a href="#plan" onclick="showMemberPage('plan');return false;"><span class="quick-symbol">◷</span><span><b>Study plan</b><small>Build a steady study routine</small></span><span class="quick-arrow">→</span></a>
     <a href="#courses"><span class="quick-symbol">▤</span><span><b>Explore learning</b><small>Browse the learning platform</small></span><span class="quick-arrow">→</span></a>
   </div>
-  <div class="dash-honesty-note"><span>i</span><p>Study progress and test scores are not saved yet. This dashboard currently provides access to your learning sections.</p></div>
+  
+<div class="smart-dash" id="smartDashboardInsights">
+ <div class="dash-section-heading"><div><div class="kicker">YOUR PERFORMANCE</div><h3>Smart student dashboard</h3></div><span class="dash-small-note">Personal progress overview</span></div>
+ <div class="smart-dash-stats">
+  <article><small>QUESTIONS PRACTISED</small><b id="sdQuestions">0</b><span>Across saved attempts</span></article>
+  <article><small>OVERALL ACCURACY</small><b id="sdAccuracy">—</b><span id="sdAccuracyNote">Complete a practice session</span></article>
+  <article><small>TESTS COMPLETED</small><b id="sdTests">0</b><span>Saved on this device</span></article>
+  <article><small>WEEKLY PLAN</small><b id="sdPlan">0%</b><span id="sdPlanNote">Checklist completion</span></article>
+ </div>
+ <div class="smart-dash-columns">
+  <article class="smart-dash-panel"><h3>Subject performance</h3><p>Accuracy based on answered questions in saved tests.</p><div id="sdSubjects"></div></article>
+  <article class="smart-dash-panel"><h3>What to focus on next</h3><p id="sdFocusIntro">Your practice insights will appear here.</p><div id="sdFocus"></div></article>
+ </div>
+ <article class="smart-dash-panel smart-history"><h3>Recent practice activity</h3><div id="sdHistory"></div></article>
+ <p class="smart-dash-note">These insights use practice attempts and weekly checklist data stored in this browser. They are not synced across devices. Chapter-level accuracy will be added when practice sessions save verified chapter tags.</p>
+</div>
 </div></div></section>
 
 <section id="subjectPages" class="hidden" style="padding:35px 0"><div class="wrap"><div class="subject-page hidden" id="physicsPage"><button class="back-link" onclick="closeSubjectPages()">Back to dashboard</button><h2>PHYSICS - Chapters</h2><p>Chapter-wise learning list for your JEE preparation.</p><div class="chapter-grid"><div class="chapter-item"><b>1. Units, Dimensions and Errors</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>2. Vectors</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>3. Kinematics</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>4. Laws of Motion</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>5. Work, Power and Energy</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>6. Circular Motion</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>7. Centre of Mass and Rotation</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>8. Gravitation</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>9. Fluids</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>10. Thermal Physics</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>11. Oscillations and Waves</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>12. Electrostatics and Capacitance</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>13. Current Electricity</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>14. Magnetism and EMI</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>15. Optics</b><span>JEE Main and Advanced</span></div><div class="chapter-item"><b>16. Modern Physics</b><span>JEE Main and Advanced</span></div></div>
@@ -1882,6 +1915,47 @@ document.getElementById('estimateAdvancedButton')?.addEventListener('click', fun
  $('plannerReset').addEventListener('click',()=>{if(!confirm('Reset all completed sessions in this weekly plan?'))return;state.done={};save();draw();$('plannerMessage').textContent='Weekly checklist reset.';});
  read();if(state.hours)$('plannerHours').value=state.hours;if(state.focus)$('plannerFocus').value=state.focus;
  $('plannerHours').addEventListener('change',save);$('plannerFocus').addEventListener('change',()=>{save();draw();});draw();
+})();
+</script>
+
+<script>
+(function(){
+ function refreshSmartDashboard(){
+  const root=document.getElementById('smartDashboardInsights');if(!root)return;
+  const $=id=>document.getElementById(id),names=['Physics','Chemistry','Mathematics'];
+  let attempts=[];try{attempts=JSON.parse(localStorage.getItem('iitJeMantraAttempts')||'[]');if(!Array.isArray(attempts))attempts=[];}catch(e){attempts=[];}
+  const total=attempts.reduce((n,a)=>n+(Number(a.total)||0),0);
+  const correct=attempts.reduce((n,a)=>n+(Number(a.correct)||0),0);
+  const wrong=attempts.reduce((n,a)=>n+(Number(a.wrong)||0),0);
+  const answered=correct+wrong,accuracy=answered?Math.round(correct/answered*100):null;
+  $('sdQuestions').textContent=total.toLocaleString('en-IN');$('sdAccuracy').textContent=accuracy===null?'—':accuracy+'%';$('sdAccuracyNote').textContent=answered?correct+' correct of '+answered+' answered':'Complete a practice session';$('sdTests').textContent=attempts.length.toLocaleString('en-IN');
+  let planner={};try{planner=JSON.parse(localStorage.getItem('iitJeMantraWeeklyPlanner')||'{}');}catch(e){}
+  const done=Object.values(planner.done||{}).filter(Boolean).length;
+  const focus=planner.focus||'balanced';
+  const count=focus==='balanced'||focus==='revision'?20:20;
+  const pct=Math.min(100,Math.round(done/count*100));
+  $('sdPlan').textContent=pct+'%';$('sdPlanNote').textContent=done+' checklist sessions completed';
+  const stats=names.map(name=>{let c=0,w=0,u=0;attempts.forEach(a=>{const x=a.subjects&&a.subjects[name];if(x){c+=Number(x.c)||0;w+=Number(x.w)||0;u+=Number(x.u)||0;}});return{name,c,w,u,answered:c+w,accuracy:c+w?Math.round(c/(c+w)*100):null,total:c+w+u};});
+  $('sdSubjects').innerHTML='';
+  stats.forEach(x=>{const row=document.createElement('div');row.className='sd-subject';const head=document.createElement('div');head.className='sd-subject-head';const a=document.createElement('b');a.textContent=x.name;const b=document.createElement('span');b.textContent=x.accuracy===null?'No data':x.accuracy+'% · '+x.c+'/'+x.answered;head.append(a,b);const track=document.createElement('div');track.className='sd-track';const bar=document.createElement('i');bar.style.width=(x.accuracy||0)+'%';track.appendChild(bar);row.append(head,track);$('sdSubjects').appendChild(row);});
+ const ranked=stats.filter(x=>x.answered>0).sort((a,b)=>a.accuracy-b.accuracy);
+ $('sdFocus').innerHTML='';
+ const insights=[];
+ if(!attempts.length)insights.push('Start with Custom Practice in Test Centre. Your dashboard will build insights after your first saved attempt.');
+ else{
+  if(ranked.length){const weak=ranked[0];insights.push('Priority: '+weak.name+' currently has your lowest recorded accuracy ('+weak.accuracy+'%). Revisit its concepts and practise a small focused set.');const strong=ranked[ranked.length-1];if(ranked.length>1&&strong.name!==weak.name)insights.push('Relative strength: '+strong.name+' is currently your strongest subject at '+strong.accuracy+'%. Keep it active with regular revision.');}
+  if(accuracy!==null)insights.push(accuracy<60?'Work on accuracy first: review every incorrect answer and identify the concept behind the mistake.':'Maintain consistency: continue mixed practice and review mistakes instead of only increasing question volume.');
+ }
+ if(done===0)insights.push('Your weekly planner has no completed checklist sessions yet. Tick off a session in Study Plan when you finish it.');
+ else insights.push('You have checked off '+done+' planner sessions. Keep your plan realistic and allow time for rest.');
+ insights.forEach(t=>{const d=document.createElement('div');d.className='sd-insight';d.textContent=t;$('sdFocus').appendChild(d);});
+ $('sdFocusIntro').textContent=attempts.length?'Suggestions based on your recorded practice.':'Your personal insights will appear after your first practice session.';
+ const history=$('sdHistory');history.innerHTML='';
+ attempts.slice(-5).reverse().forEach(a=>{const row=document.createElement('div');row.className='sd-history-item';const left=document.createElement('span');left.textContent=(a.exam||'Practice')+' · '+(a.mode||'Test');const right=document.createElement('small');const d=a.date?new Date(a.date):null;right.textContent=(d&&!isNaN(d)?d.toLocaleDateString('en-IN'):'Date unavailable')+' · '+(Number(a.correct)||0)+'/'+(Number(a.total)||0)+' correct';row.append(left,right);history.appendChild(row);});
+ if(!attempts.length){const empty=document.createElement('p');empty.textContent='No saved practice activity yet. Complete a Custom Practice session or mock test to see your history here.';empty.style.color='#a9c2d7';history.appendChild(empty);}
+ }
+ window.refreshSmartDashboard=refreshSmartDashboard;refreshSmartDashboard();
+ window.addEventListener('storage',refreshSmartDashboard);
 })();
 </script>
 </body></html>
