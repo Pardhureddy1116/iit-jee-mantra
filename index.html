@@ -246,6 +246,10 @@ body.signed-in main>.auth-section{padding-left:24px;padding-right:24px}
 }
 
 
+
+/* MEMBER PAGE FOCUS: hide landing-page promos and all other main siblings while a sidebar page is open. Dashboard keeps its full home view. */
+body.member-page-open main>*:not(section.member-page.active){display:none!important}
+body.member-page-open main>section.member-page.active{display:block!important}
 /* TRUE FULL-PAGE MODE FOR TEST CENTRE AND STUDY PLAN */
 body.member-page-open main>section{display:none!important}
 body.member-page-open main>section.member-page.active{display:block!important;min-height:calc(100vh - 110px);padding-top:34px}
