@@ -430,6 +430,30 @@ body.member-page-open footer{margin-top:0}
 
  
 .ai-search-panel{padding:18px}.ai-search-panel label{display:block;color:#eaf5ff;margin-bottom:9px}.ai-search-panel textarea{display:block;width:100%;min-height:100px;resize:vertical;background:#10283c;border:1px solid #31556d;border-radius:10px;padding:13px;color:#fff;font:inherit}.ai-search-panel button{margin-top:11px;border:1px solid #3b9eae;border-radius:10px;padding:11px 18px;background:#123c50;color:#dffcff;font-weight:800;cursor:pointer}.ai-search-panel button:hover{background:#18536a}.ai-results{margin-top:16px;color:#b6cad9}.ai-results p{line-height:1.6}.ai-result{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;margin:9px 0;border:1px solid #2a526c;background:#0b2033;border-radius:11px}.ai-result b{color:#effaff}.ai-result small{display:block;color:#9cb8ca;margin-top:4px}.ai-result button{margin:0;white-space:nowrap;padding:8px 12px}.ai-results .ai-result-empty{padding:13px;border:1px dashed #456178;border-radius:10px}
+
+/* CHAPTER-WISE QUESTION PRACTICE */
+.qb-notice{padding:15px 18px;border:1px solid #b9d8f2;background:#eef7ff;border-radius:12px;color:#23415d;margin:18px 0}
+.qb-builder,.qb-session,.qb-results{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 8px 28px #17233d08}
+.qb-builder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.qb-field{display:flex;flex-direction:column;gap:7px}.qb-field label,.qb-field-label{font-weight:750;color:var(--navy)}
+.qb-field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.qb-chapter-field{grid-column:1/-1}.qb-field-label small{font-weight:500;color:var(--muted)}
+.qb-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:210px;overflow:auto;padding:10px;border:1px solid var(--line);border-radius:10px}
+.custom-chapter-option{display:flex;align-items:center;gap:7px;font-size:.9rem;color:var(--ink);font-weight:500}
+.qb-availability{grid-column:1/-1;color:var(--muted);font-size:.9rem;margin:0}
+.qb-builder>.btn{justify-self:start}
+.qb-session,.qb-results{display:none}.qb-session.active,.qb-results.active{display:block}
+.qb-session-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.qb-session-head h3{margin:5px 0}.qb-session-head p{margin:0;color:var(--muted)}
+.qb-question h4{font-size:1.12rem;line-height:1.6}
+.custom-answer{display:flex;gap:10px;width:100%;text-align:left;padding:13px;margin:9px 0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.custom-answer:hover:not(:disabled){border-color:var(--blue);background:#f4f7ff}
+.custom-answer.correct{border-color:#16a34a;background:#effaf2}.custom-answer.incorrect{border-color:#dc5555;background:#fff2f2}.custom-answer:disabled{cursor:default}
+.custom-feedback{display:none;padding:14px;margin-top:14px;border-radius:10px;background:#eff7ff;line-height:1.6}.custom-feedback.active{display:block}
+.qb-session-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.qb-results h3{margin-top:18px}.qb-results .mock-review-item{border-top:1px solid var(--line);padding:14px 0}
+@media(max-width:700px){.qb-builder{grid-template-columns:1fr}.qb-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -446,6 +470,7 @@ body.member-page-open footer{margin-top:0}
   <a href="#profile" class="sidebar-link" onclick="showMemberPage('profile');return false;"><span>◎</span> Profile</a>
   <div class="sidebar-label">PREPARATION</div>
   <a href="#practice" class="sidebar-link" onclick="showMemberPage('practice');setSidebarActive(this);return false;"><span>✦</span> Test Centre</a>
+  <a href="#questionBank" class="sidebar-link" onclick="showMemberPage('questionBank');return false;"><span>▤</span> Question Practice</a>
   <a href="#plan" class="sidebar-link" onclick="showMemberPage('plan');setSidebarActive(this);return false;"><span>◷</span> Study Plan</a>
   <a href="#mantraAI" class="sidebar-link" onclick="showMemberPage('mantraAI');return false;"><span>✧</span> MANTRA AI</a>
   <div class="sidebar-bottom"><span class="sidebar-status"></span><span>Student workspace</span></div>
@@ -664,6 +689,27 @@ body.member-page-open footer{margin-top:0}
   </div>
   <div class="test-notice"><b>Important:</b> These calculators are historical practice guides only. JEE Main percentile depends on shift normalisation. JEE Advanced rank depends on that year's paper, qualifying marks, category and tie-break rules. Official results always take priority.</div>
   <p class="official-paper-note">These links open the examination authorities' websites in a new tab. IIT-JEE MANTRA is an independent learning platform and is not affiliated with NTA or the IITs.</p>
+ </div>
+</section>
+<section class="member-only member-page" id="questionBank">
+ <div class="wrap">
+  <button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
+  <div class="section-head"><div class="kicker">CHAPTER-WISE QUESTION PRACTICE</div><h2>Question Practice</h2><p>Build a focused practice set from the questions currently available in the IIT-JEE MANTRA library.</p></div>
+  <div class="qb-notice"><b>About this question bank:</b> The current set contains original practice questions written for this website. They are not labelled as official JEE previous-year questions. Verified PYQs will be added separately when reliable source material is available.</div>
+  <div class="qb-builder" id="customPracticeLaunch">
+   <div class="qb-field"><label for="customSubject">Subject</label><select id="customSubject"><option value="All">All subjects</option><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Mathematics">Mathematics</option></select></div>
+   <div class="qb-field"><label for="customDifficulty">Difficulty</label><select id="customDifficulty"><option value="All">All levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></div>
+   <div class="qb-field"><label for="customCount">Number of questions</label><select id="customCount"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="15">15 questions</option><option value="30">30 questions</option><option value="45">All available (up to 45)</option></select></div>
+   <div class="qb-field qb-chapter-field"><span class="qb-field-label">Chapters <small>(leave all unchecked to include every chapter)</small></span><div id="customChapters" class="qb-chapters"></div></div>
+   <p id="customAvailability" class="qb-availability" aria-live="polite">Loading available questions…</p>
+   <button class="btn" type="button" onclick="startCustomPractice()">Start practice</button>
+  </div>
+  <div class="qb-session" id="customPracticeSession">
+   <div class="qb-session-head"><div><span class="profile-label">YOUR PRACTICE SESSION</span><h3 id="customSessionTitle">Practice session</h3><p id="customSessionProgress">Question 1</p></div><span id="customDifficultyTag" class="test-chip">LEVEL</span></div>
+   <div id="customQuestionArea" class="qb-question" aria-live="polite"></div>
+   <div class="qb-session-actions"><button class="btn light" type="button" onclick="endCustomPractice()">Finish session</button><button class="btn" id="customNextButton" type="button" onclick="nextCustomQuestion()" disabled>Next question</button></div>
+  </div>
+  <div class="qb-results" id="customPracticeResult"></div>
  </div>
 </section>
 <section class="member-only member-page" id="plan"><div class="wrap">
