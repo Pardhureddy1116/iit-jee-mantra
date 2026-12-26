@@ -465,6 +465,20 @@ body.member-page-open footer{margin-top:0}
 #questionBank .custom-feedback{background:#eaf4ff;color:#17324d;border:1px solid #c5ddf5}
 #questionBank .qb-results .mock-review-item{color:#172033}
 
+
+/* JEE MAIN PYQ LIBRARY */
+.pyq-source-note{padding:16px 18px;border:1px solid #2d6a86;border-radius:12px;background:#0b263b;color:#c8e5f5;line-height:1.65;margin:18px 0 24px}
+.pyq-year-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pyq-year-card{padding:24px;border:1px solid #244a65;border-radius:16px;background:linear-gradient(145deg,#102b44,#0b1d31);color:#eaf6ff;display:flex;flex-direction:column;align-items:flex-start;min-height:220px}
+.pyq-year-card h3{color:#f5fbff;margin:9px 0}
+.pyq-year-card p{color:#b5c9dc;line-height:1.65;flex:1}
+.pyq-year-tag{font-size:.68rem;font-weight:850;letter-spacing:1.2px;color:#58e1ed}
+.pyq-year-card .btn{margin-top:12px}
+.pyq-next-step{margin-top:25px;padding:22px;border:1px solid #24516c;border-radius:14px;background:#0b2033;color:#d9eafa}
+.pyq-next-step h3{margin:0 0 7px;color:#f4fbff}.pyq-next-step p{color:#adc3d7}
+.pyq-footnote{font-size:.82rem;color:#9aacc8;margin-top:18px}
+@media(max-width:700px){.pyq-year-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -481,6 +495,7 @@ body.member-page-open footer{margin-top:0}
   <a href="#profile" class="sidebar-link" onclick="showMemberPage('profile');return false;"><span>◎</span> Profile</a>
   <div class="sidebar-label">PREPARATION</div>
   <a href="#practice" class="sidebar-link" onclick="showMemberPage('practice');setSidebarActive(this);return false;"><span>✦</span> Test Centre</a>
+  <a href="#pyqLibrary" class="sidebar-link" onclick="showMemberPage('pyqLibrary');return false;"><span>▣</span> JEE Main PYQ Library</a>
   <a href="#questionBank" class="sidebar-link" onclick="showMemberPage('questionBank');return false;"><span>▤</span> Question Practice</a>
   <a href="#plan" class="sidebar-link" onclick="showMemberPage('plan');setSidebarActive(this);return false;"><span>◷</span> Study Plan</a>
   <a href="#mantraAI" class="sidebar-link" onclick="showMemberPage('mantraAI');return false;"><span>✧</span> MANTRA AI</a>
@@ -688,6 +703,38 @@ body.member-page-open footer{margin-top:0}
   <p class="official-paper-note">These links open the examination authorities' websites in a new tab. IIT-JEE MANTRA is an independent learning platform and is not affiliated with NTA or the IITs.</p>
  </div>
 </section>
+<section class="member-only member-page" id="pyqLibrary">
+ <div class="wrap">
+  <button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
+  <div class="section-head"><div class="kicker">OFFICIAL PREVIOUS YEAR PAPERS</div><h2>JEE Main PYQ Library</h2><p>Find official JEE Main question papers by examination year. Start with a full paper, then use Question Practice for chapter-wise drills.</p></div>
+  <div class="pyq-source-note"><b>Official-source policy:</b> These links open NTA-hosted papers and documents. IIT-JEE MANTRA does not reproduce or relabel third-party question sets as official PYQs.</div>
+  <div class="pyq-year-grid">
+   <article class="pyq-year-card">
+    <span class="pyq-year-tag">LATEST AVAILABLE</span><h3>JEE Main 2026</h3>
+    <p>Open the official NTA JEE Main website. The Question Papers menu lists 2026 B.Tech shift-wise papers.</p>
+    <a class="btn" href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer">Open 2026 papers at NTA ↗</a>
+   </article>
+   <article class="pyq-year-card">
+    <span class="pyq-year-tag">SESSION-WISE PAPERS</span><h3>JEE Main 2025</h3>
+    <p>Browse the official NTA table of 2025 question papers, including B.Tech shifts from both sessions.</p>
+    <a class="btn" href="https://jeemain.nta.nic.in/question-papers-2025/" target="_blank" rel="noopener noreferrer">Open 2025 papers at NTA ↗</a>
+   </article>
+   <article class="pyq-year-card">
+    <span class="pyq-year-tag">OLDER YEARS</span><h3>NTA Paper Archive</h3>
+    <p>Use NTA's archive to locate older JEE Main examination resources and year-wise notices.</p>
+    <a class="btn light" href="https://jeemain.nta.nic.in/document-category/archive/" target="_blank" rel="noopener noreferrer">Browse NTA archive ↗</a>
+   </article>
+   <article class="pyq-year-card">
+    <span class="pyq-year-tag">ANSWER KEY REFERENCE</span><h3>Official answer keys</h3>
+    <p>Check NTA's official documents for final answer keys and examination notices when reviewing a paper.</p>
+    <a class="btn light" href="https://jeemain.nta.nic.in/documents/" target="_blank" rel="noopener noreferrer">Open NTA documents ↗</a>
+   </article>
+  </div>
+  <div class="pyq-next-step"><h3>Chapter-wise practice</h3><p>After attempting a full paper, practise a specific topic in the original question bank. Those questions are clearly labelled as MANTRA practice questions, not official PYQs.</p><button class="btn" type="button" onclick="showMemberPage('questionBank')">Go to Question Practice →</button></div>
+  <p class="pyq-footnote">NTA may update or reorganise its pages. If a paper is not listed, use the official archive or documents page. IIT-JEE MANTRA is an independent student project and is not affiliated with NTA.</p>
+ </div>
+</section>
+
 <section class="member-only member-page" id="questionBank">
  <div class="wrap">
   <button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
