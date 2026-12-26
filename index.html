@@ -459,7 +459,7 @@ body.member-page-open footer{margin-top:0}
 <body>
 <header><div class="wrap nav" id="nav">
 <a class="brand" href="#student-area">IIT-JEE <span>MANTRA</span></a>
-<div class="public-header-note">Your JEE Main + Advanced learning space</div>
+<div class="public-header-note">Your JEE Main preparation space</div>
 
 </div></header>
 
@@ -648,13 +648,13 @@ body.member-page-open footer{margin-top:0}
 <article class="card"><div class="icon">🧪</div><h3>Chemistry</h3><p>Organise your learning across Physical, Organic and Inorganic Chemistry.</p><a href="#contact" onclick="setCourse('Chemistry')">Explore Chemistry →</a></article>
 <article class="card"><div class="icon">📐</div><h3>Mathematics</h3><p>Develop problem-solving skills through clear methods and regular practice.</p><a href="#contact" onclick="setCourse('Mathematics')">Explore Mathematics →</a></article>
 <article class="card"><div class="icon">🎓</div><h3>JEE Main pathway</h3><p>Revise key concepts, practise timed questions and review your mistakes.</p><a href="#plan" onclick="showMemberPage('plan');return false;">View study plan →</a></article>
-<article class="card"><div class="icon">🏆</div><h3>JEE Advanced pathway</h3><p>Work on deeper understanding, multi-step reasoning and mixed concepts.</p><a href="#practice" onclick="showMemberPage('practice');return false;">Try a question →</a></article>
+<article class="card"><div class="icon">🏆</div><h3>JEE Main practice pathway</h3><p>Work on deeper understanding, multi-step reasoning and mixed concepts.</p><a href="#practice" onclick="showMemberPage('practice');return false;">Try a question →</a></article>
 <article class="card"><div class="icon">🗂️</div><h3>Notes & revision</h3><p>Use concise topic notes and a repeatable revision routine.</p><a href="#contact" onclick="setCourse('Notes and revision')">Request resources →</a></article>
 </div></div></section>
 <section class="member-only member-page" id="practice">
  <div class="wrap test-centre-wrap">
   <button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
-  <div class="section-head"><div class="kicker">OFFICIAL JEE RESOURCES</div><h2>Previous Year Question Papers</h2><p>Access previous-year JEE question papers directly from the official examination websites.</p></div>
+  <div class="section-head"><div class="kicker">OFFICIAL JEE RESOURCES</div><h2>Previous Year Question Papers</h2><p>Prepare for JEE Main with official NTA paper resources and chapter-wise practice.</p></div>
   <div class="official-papers-grid">
    <article class="official-paper-card">
     <div class="official-paper-icon">NTA</div>
@@ -663,13 +663,6 @@ body.member-page-open footer{margin-top:0}
     <p>Open the official JEE Main website for question papers, shift-wise papers, notices and examination resources.</p>
     <a class="official-paper-link" href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer">Open official JEE Main website ↗</a>
     <a class="official-paper-secondary" href="https://jeemain.nta.nic.in/document-category/archive/" target="_blank" rel="noopener noreferrer">NTA archive ↗</a>
-   </article>
-   <article class="official-paper-card">
-    <div class="official-paper-icon">JEE</div>
-    <div class="test-chip">JOINT ADMISSION BOARD</div>
-    <h3>JEE Advanced</h3>
-    <p>Browse official English question papers for Paper 1 and Paper 2 from previous JEE Advanced examinations.</p>
-    <a class="official-paper-link" href="https://jeeadv.ac.in/archive.html" target="_blank" rel="noopener noreferrer">Open official JEE Advanced paper archive ↗</a>
    </article>
   </div>
 
@@ -680,21 +673,14 @@ body.member-page-open footer{margin-top:0}
    <div class="estimate-result" id="mainEstimate" aria-live="polite">Your estimate will appear here.</div>
    <small>Historical reference only. Rank uses an approximate candidate pool and is not an NTA prediction or guarantee.</small>
   </div>
-  <div class="test-section-title"><span class="profile-label">02 / PERFORMANCE ESTIMATOR</span><h3>JEE Advanced rank estimate</h3><p>Enter your combined Paper 1 + Paper 2 score out of 360. The estimate follows historical Common Rank List trends.</p></div>
-  <div class="estimator-card">
-   <label for="advMarks">JEE Advanced aggregate score (out of 360)</label><input id="advMarks" type="number" min="0" max="360" step="1" placeholder="Enter combined marks">
-   <button class="btn" type="button" id="estimateAdvancedButton">Estimate CRL rank range</button>
-   <div class="estimate-result" id="advEstimate" aria-live="polite">Your estimate will appear here.</div>
-   <small>Historical reference only. Subject-wise qualifying marks and tie-break rules also affect rank.</small>
-  </div>
-  <div class="test-notice"><b>Important:</b> These calculators are historical practice guides only. JEE Main percentile depends on shift normalisation. JEE Advanced rank depends on that year's paper, qualifying marks, category and tie-break rules. Official results always take priority.</div>
+  <div class="test-notice"><b>Important:</b> These calculators are historical practice guides only. JEE Main percentile depends on shift normalisation. Percentile and rank estimates are approximate and depend on the examination session. Official results always take priority.</div>
   <p class="official-paper-note">These links open the examination authorities' websites in a new tab. IIT-JEE MANTRA is an independent learning platform and is not affiliated with NTA or the IITs.</p>
  </div>
 </section>
 <section class="member-only member-page" id="questionBank">
  <div class="wrap">
   <button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
-  <div class="section-head"><div class="kicker">CHAPTER-WISE QUESTION PRACTICE</div><h2>Question Practice</h2><p>Build a focused practice set from the questions currently available in the IIT-JEE MANTRA library.</p></div>
+  <div class="section-head"><div class="kicker">JEE MAIN · CHAPTER-WISE PRACTICE</div><h2>JEE Main Question Practice</h2><p>Build a focused practice set from the questions currently available in the IIT-JEE MANTRA library.</p></div>
   <div class="qb-notice"><b>About this question bank:</b> The current set contains original practice questions written for this website. They are not labelled as official JEE previous-year questions. Verified PYQs will be added separately when reliable source material is available.</div>
   <div class="qb-builder" id="customPracticeLaunch">
    <div class="qb-field"><label for="customSubject">Subject</label><select id="customSubject"><option value="All">All subjects</option><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Mathematics">Mathematics</option></select></div>
