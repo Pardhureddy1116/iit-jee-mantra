@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "IIT-JEE MANTRA",
+  "short_name": "JEE MANTRA",
+  "description": "A focused JEE Main preparation space for learning, practice, previous-year paper resources and study planning.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#08182a",
+  "theme_color": "#08182a",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
