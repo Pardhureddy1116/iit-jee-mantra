@@ -1039,7 +1039,7 @@ function updateProfileStats(){
  const note=document.querySelector('#profile .profile-data-note');if(note)note.textContent='Practice records are saved in this browser only. They are not yet synced to your account or available across devices.';
  if(typeof window.refreshSmartDashboard==='function')window.refreshSmartDashboard();
   if(typeof window.refreshChapterProgress==='function')window.refreshChapterProgress();
-  renderMantraChapterAnalytics(attempts);
+  if(typeof renderMantraChapterAnalytics==='function')renderMantraChapterAnalytics(attempts);
 }
 updateProfileStats();
 function setSidebarActive(link){document.querySelectorAll('.sidebar-link').forEach(function(item){item.classList.remove('active')});if(link)link.classList.add('active');}
@@ -2518,7 +2518,7 @@ function mantraRead(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');retur
 function mantraWrite(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function mantraEscape(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function mantraHasBookmark(id){return mantraRead('iitJeMantraBookmarks').some(x=>String(x.id)===String(id))}
-function toggleMantraBookmark(id){var q=mainMockBank.find(x=>String(x.id)===String(id));if(!q)return;var a=mantraRead('iitJeMantraBookmarks'),i=a.findIndex(x=>String(x.id)===String(id));if(i>=0)a.splice(i,1);else a.push({id:q.id,subject:q.subject,chapter:q.chapter,q:q.q,o:q.o,a:q.a,e:q.e});mantraWrite('iitJeMantraBookmarks',a);renderMantraRevision();if(typeof renderCustomQuestion==='function')renderCustomQuestion()}
+function toggleMantraBookmark(id){var q=mainMockBank.find(x=>String(x.id)===String(id));if(!q)return;var a=mantraRead('iitJeMantraBookmarks'),i=a.findIndex(x=>String(x.id)===String(id));if(i>=0)a.splice(i,1);else a.push({id:q.id,subject:q.subject,chapter:q.chapter,q:q.q,o:q.o,a:q.a,e:q.e});mantraWrite('iitJeMantraBookmarks',a);renderMantraRevision();var button=document.querySelector('#customQuestionArea .question-tools button');if(button){var saved=mantraHasBookmark(id);button.classList.toggle('saved',saved);button.textContent=saved?'★ Saved':'☆ Save question'}}
 function saveMantraMistake(q,choice){var a=mantraRead('iitJeMantraMistakes'),x=a.find(v=>String(v.id)===String(q.id));if(!x){x={id:q.id,subject:q.subject,chapter:q.chapter,q:q.q,o:q.o,a:q.a,e:q.e,chosen:choice,stage:0,dueAt:new Date(Date.now()+86400000).toISOString()};a.push(x)}else{x.chosen=choice;x.dueAt=new Date(Date.now()+86400000).toISOString()}mantraWrite('iitJeMantraMistakes',a);renderMantraRevision()}
 function renderMantraRevision(){
  var m=mantraRead('iitJeMantraMistakes'),b=mantraRead('iitJeMantraBookmarks'),due=m.filter(x=>!x.dueAt||new Date(x.dueAt).getTime()<=Date.now()).length;
