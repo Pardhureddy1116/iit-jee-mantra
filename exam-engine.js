@@ -9,7 +9,7 @@ var extraMCQ=[
 {id:48,subject:'Physics',chapter:'Simple Harmonic Motion',difficulty:'Medium',q:'For a particle executing SHM, the magnitude of acceleration is maximum at:',o:['Mean position','Extreme positions','One-fourth amplitude','Every point equally'],a:1,e:'In SHM, a = −ω²x. Its magnitude is maximum when |x| = A, at the extremes.'},
 {id:49,subject:'Physics',chapter:'Ray Optics',difficulty:'Medium',q:'An object is placed at 2f in front of a thin convex lens. The image is formed:',o:['At f, diminished','At 2f, same size','At infinity','Between f and 2f, enlarged'],a:1,e:'For an object at 2f, a convex lens forms a real, inverted image at 2f of the same size.'},
 {id:50,subject:'Physics',chapter:'Thermodynamics',difficulty:'Easy',q:'For an ideal gas undergoing an isothermal process, the change in internal energy is:',o:['Positive','Negative','Zero','Equal to the work done'],a:2,e:'For an ideal gas, internal energy depends only on temperature. In an isothermal process ΔT = 0, so ΔU = 0.'},
-{id:51,subject:'Chemistry',chapter:'Atomic Structure',difficulty:'Easy',q:'The maximum number of electrons that can be accommodated in the shell with principal quantum number n = 3 is:',o:['8','18',' orbital 9','32'],a:1,e:'The maximum number of electrons in a shell is 2n² = 2 × 3² = 18.'},
+{id:51,subject:'Chemistry',chapter:'Atomic Structure',difficulty:'Easy',q:'The maximum number of electrons that can be accommodated in the shell with principal quantum number n = 3 is:',o:['8','18','9','32'],a:1,e:'The maximum number of electrons in a shell is 2n² = 2 × 3² = 18.'},
 {id:52,subject:'Chemistry',chapter:'Chemical Equilibrium',difficulty:'Medium',q:'For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), increasing pressure at constant temperature shifts equilibrium:',o:['To the left','To the right','No change','First left, then right'],a:1,e:'The product side has fewer moles of gas (2 versus 4), so increased pressure favours NH₃ formation.'},
 {id:53,subject:'Chemistry',chapter:'Periodic Properties',difficulty:'Easy',q:'Across a period from left to right, the general trend in atomic radius is:',o:['Increases','Decreases','Remains constant','First decreases then always increases'],a:1,e:'Effective nuclear charge generally increases across a period, pulling electrons closer and decreasing atomic radius.'},
 {id:54,subject:'Chemistry',chapter:'Solutions',difficulty:'Medium',q:'Which concentration term is independent of temperature?',o:['Molarity','Normality','Molality','Volume percentage'],a:2,e:'Molality is moles of solute per kilogram of solvent; mass does not change with temperature.'},
@@ -18,7 +18,7 @@ var extraMCQ=[
 {id:57,subject:'Mathematics',chapter:'Matrices',difficulty:'Easy',q:'The determinant of the matrix [[2, 1], [3, 4]] is:',o:['5','8','11','−5'],a:0,e:'For a 2×2 matrix, determinant = ad − bc = 2×4 − 1×3 = 5.'},
 {id:58,subject:'Mathematics',chapter:'Trigonometry',difficulty:'Easy',q:'If sin θ = 3/5 and θ is acute, then cos θ equals:',o:['2/5','3/4','4/5','5/4'],a:2,e:'Using sin²θ + cos²θ = 1, cos θ = √(1 − 9/25) = 4/5 for an acute angle.'},
 {id:59,subject:'Mathematics',chapter:'Coordinate Geometry',difficulty:'Easy',q:'The distance between the points (1, 2) and (4, 6) is:',o:['3','4','5','6'],a:2,e:'Distance = √[(4−1)² + (6−2)²] = √(9+16) = 5.'},
-{id:60,subject:'Mathematics',chapter:'Permutations and Combinations',difficulty:'Easy',q:'The number of ways to arrange 4 distinct books in a row is:',o:['12','16','24',' factorial 4'],a:2,e:'The number of arrangements is 4! = 4×3×2×1 = 24.'}
+{id:60,subject:'Mathematics',chapter:'Permutations and Combinations',difficulty:'Easy',q:'The number of ways to arrange 4 distinct books in a row is:',o:['12','16','24','4'],a:2,e:'The number of arrangements is 4! = 4×3×2×1 = 24.'}
 ];
 var numeric=[
 {id:61,subject:'Physics',chapter:'Laws of Motion',difficulty:'Easy',type:'numeric',q:'A 2 kg body has an acceleration of 3 m s⁻². Find the magnitude of the net force in newtons.',answer:6,e:'Newton’s second law gives F = ma = 2 × 3 = 6 N.'},
@@ -94,6 +94,7 @@ function renderExam(){
  $('mantraExamSection').textContent='Section '+currentSection()+' · '+(q.type==='numeric'?'Numerical value':'Single-correct MCQ');
  $('mantraExamQuestion').innerHTML='<div class="me-question-meta">'+esc(q.subject)+' · '+esc(q.chapter)+' · '+(q.type==='numeric'?'SECTION B':'SECTION A')+'</div><h3>'+esc(q.q)+'</h3>'+(q.type==='numeric'?'<label class="me-numeric-label" for="meNumericAnswer">Enter numerical answer (nearest integer)</label><input id="meNumericAnswer" class="me-numeric-input" inputmode="decimal" type="number" step="1" value="'+(session.answers[String(q.id)]==null?'':esc(session.answers[String(q.id)]))+'" oninput="mantraExamSetNumeric(this.value)" placeholder="Enter your answer">':'<div class="me-options">'+q.o.map(function(v,i){return '<button type="button" class="me-option '+(session.answers[String(q.id)]===i?'selected':'')+'" onclick="mantraExamChoose('+i+')"><span class="me-option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(v)+'</span></button>';}).join('')+'</div>');
  $('mantraExamSectionA').classList.toggle('active',currentSection()==='A');$('mantraExamSectionB').classList.toggle('active',currentSection()==='B');
+ document.querySelectorAll('.me-subject-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-subject')===q.subject);});
  $('mantraExamSave').textContent='Save & Next';$('mantraExamMark').textContent='Mark for Review & Next';
  renderPalette();updateExamSummary();
 }
@@ -150,6 +151,12 @@ function showExamTab(tab){
  var list=activeQuestions(),idx=list.findIndex(function(x){return x.subject===q.subject&&(tab==='A'?x.type!=='numeric':x.type==='numeric');});
  if(idx>=0){session.index=idx;renderExam();}
 }
+function setExamSubject(sub){
+ if(!session)return;var q=getCurrent(),section=q.type==='numeric'?'B':'A',list=activeQuestions();
+ var idx=list.findIndex(function(x){return x.subject===sub&&(section==='B'?x.type==='numeric':x.type!=='numeric');});
+ if(idx<0)idx=list.findIndex(function(x){return x.subject===sub;});
+ if(idx>=0){session.index=idx;renderExam();}
+}
 window.startMantraExam=startExam;
 window.resumeMantraExam=resumeExam;
 window.mantraExamChoose=mantraExamChoose;
@@ -163,6 +170,7 @@ window.mantraExamClear=mantraExamClear;
 window.mantraExamSubmit=mantraExamSubmit;
 window.mantraExamRestart=mantraExamRestart;
 window.mantraExamShowTab=showExamTab;
+window.mantraExamSetSubject=setExamSubject;
 window.addEventListener('load',function(){
  var full=examBank.filter(function(q){return q.type!=='numeric';}).length;
  var numericCount=examBank.filter(function(q){return q.type==='numeric';}).length;
