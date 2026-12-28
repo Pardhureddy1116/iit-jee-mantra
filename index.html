@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="JEE MANTRA">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="stylesheet" href="./exam-engine.css">
 <link rel="apple-touch-icon" href="./icons/icon.svg">
 <meta name="description" content="IIT-JEE MANTRA — focused JEE Main learning resources, practice and study plans.">
 <title>IIT-JEE Mantra | Learn. Practice. Improve.</title>
@@ -826,6 +827,41 @@ body.member-page-open main>section.member-page.active{
  <div class="wrap test-centre-wrap">
   <button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
   <div class="section-head"><div class="kicker">OFFICIAL JEE RESOURCES</div><h2>Previous Year Question Papers</h2><p>Prepare for JEE Main with official NTA paper resources and chapter-wise practice.</p></div>
+  <div id="mantraExamSetup">
+   <h3>JEE Main CBT Mock Tests</h3>
+   <p class="me-intro">Attempt a timed computer-based test with a question palette, subject sections, numerical answers, review flags, auto-save and detailed solutions. The full mock follows the JEE Main 2027 Paper 1 structure.</p>
+   <div class="me-test-grid">
+    <article class="me-test-card"><h4>Full-length JEE Main mock</h4><p>All three subjects · 75 questions · 180 minutes · 300 marks.</p><small>20 MCQs + 5 numerical questions per subject</small><button class="btn" type="button" onclick="startMantraExam('full')">Start full mock</button></article>
+    <article class="me-test-card"><h4>Physics subject test</h4><p>25 questions across Physics, with a separate numerical section.</p><small>60 minutes · 100 marks</small><button class="btn" type="button" onclick="startMantraExam('Physics')">Start Physics test</button></article>
+    <article class="me-test-card"><h4>Chemistry subject test</h4><p>25 questions across Chemistry, with a separate numerical section.</p><small>60 minutes · 100 marks</small><button class="btn" type="button" onclick="startMantraExam('Chemistry')">Start Chemistry test</button></article>
+    <article class="me-test-card"><h4>Mathematics subject test</h4><p>25 questions across Mathematics, with a separate numerical section.</p><small>60 minutes · 100 marks</small><button class="btn" type="button" onclick="startMantraExam('Mathematics')">Start Mathematics test</button></article>
+    <article class="me-test-card"><h4>Quick CBT sampler</h4><p>A shorter mixed set to learn the interface and practise navigating the question palette.</p><small>15 questions · 30 minutes</small><button class="btn light" type="button" onclick="startMantraExam('sampler')">Start sampler</button></article>
+    <article class="me-test-card"><h4>Previous Year Papers</h4><p>Official NTA paper PDFs and answer-key resources are available in the PYQ Library.</p><small>In-app PYQ conversion is not connected yet; no generated question is labelled as an official PYQ.</small><button class="btn light" type="button" onclick="showMemberPage('pyqLibrary')">Open PYQ Library</button></article>
+   </div>
+   <div id="meResumeCard" class="hidden"><b>Saved test found</b><p id="meResumeText">Your active test is saved on this device.</p><button class="btn" type="button" onclick="resumeMantraExam()">Resume saved test</button></div>
+   <p id="meBankInfo" class="me-bank-info">Loading question-bank details…</p>
+   <p class="me-disclaimer">IIT-JEE MANTRA is an independent practice platform, not an NTA product. Mock questions in this test are original MANTRA practice questions, not official previous-year questions. Your active answers are saved in this browser on this device.</p>
+  </div>
+  <div id="mantraExamWorkspace">
+   <div class="me-exam-top"><div><div class="me-exam-brand">IIT-JEE MANTRA · CBT PRACTICE</div><div id="mantraExamName" class="me-exam-title">JEE Main mock test</div></div><div id="mantraExamTimer" aria-live="off">180:00</div></div>
+   <div class="me-exam-subjects"><span>SUBJECT</span><button type="button" class="me-subject-btn active" data-subject="Physics" onclick="mantraExamSetSubject('Physics')">Physics</button><button type="button" class="me-subject-btn" data-subject="Chemistry" onclick="mantraExamSetSubject('Chemistry')">Chemistry</button><button type="button" class="me-subject-btn" data-subject="Mathematics" onclick="mantraExamSetSubject('Mathematics')">Mathematics</button><span style="margin-left:auto">SECTION</span><button type="button" id="mantraExamSectionA" class="active" onclick="mantraExamShowTab('A')">A · MCQ</button><button type="button" id="mantraExamSectionB" onclick="mantraExamShowTab('B')">B · Numerical</button></div>
+   <div class="me-exam-body">
+    <div class="me-question-panel">
+     <div class="me-question-head"><strong id="mantraExamSubject">Physics</strong><span id="mantraExamCounter">Question 1 of 75</span></div>
+     <div id="mantraExamSection" class="me-question-meta">Section A · Single-correct MCQ</div>
+     <div id="mantraExamQuestion" aria-live="polite"></div>
+     <div class="me-question-actions"><button type="button" onclick="mantraExamPrev()">Previous</button><button type="button" onclick="mantraExamClear()" class="danger">Clear response</button><button type="button" onclick="mantraExamMarkNext()" class="review">Mark for Review & Next</button><button type="button" onclick="mantraExamSaveNext()" class="primary">Save & Next</button></div>
+    </div>
+    <aside class="me-palette-panel">
+     <h4>Question palette</h4>
+     <div class="me-palette-legend"><span><i class="me-legend-dot answered"></i>Answered</span><span><i class="me-legend-dot unanswered"></i>Not answered</span><span><i class="me-legend-dot review"></i>Review</span><span><i class="me-legend-dot visited"></i>Not visited</span></div>
+     <div id="mantraExamPalette" class="me-palette-grid"></div>
+     <div class="me-palette-summary"><div><b id="meAnswered">0</b><small>Answered</small></div><div><b id="meReview">0</b><small>Marked for review</small></div><div><b id="meNotAnswered">0</b><small>Visited, unanswered</small></div><div><b id="meNotVisited">0</b><small>Not visited</small></div></div>
+    </aside>
+   </div>
+   <div class="me-submit-wrap"><p id="mantraExamSubmitNote">Your answers are saved automatically on this device. The timer continues if you refresh the page.</p><button type="button" onclick="mantraExamSubmit(false)">Submit test</button></div>
+  </div>
+  <div id="mantraExamResult"></div>
   <div class="official-papers-grid">
    <article class="official-paper-card">
     <div class="official-paper-icon">NTA</div>
@@ -2537,6 +2573,7 @@ function filterMantraPYQ(){var y=(document.getElementById('pyqYearFilter')||{}).
 function renderMantraChapterAnalytics(attempts){var host=document.getElementById('chapterAnalytics');if(!host)return;var map={};attempts.forEach(function(a){(a.responses||[]).forEach(function(x){var k=x.subject+'||'+x.chapter;if(!map[k])map[k]={s:x.subject,c:x.chapter,right:0,total:0};map[k].total++;if(x.correct)map[k].right++})});var rows=Object.values(map).sort(function(a,b){return a.right/a.total-b.right/b.total});host.innerHTML='<h3>Chapter-wise accuracy</h3>'+(rows.length?'<p>From new question-level practice records saved in this browser. Lowest accuracy appears first.</p><table class="analytics-table"><thead><tr><th>Chapter</th><th>Subject</th><th>Correct</th><th>Accuracy</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+mantraEscape(x.c)+'</td><td>'+mantraEscape(x.s)+'</td><td>'+x.right+'/'+x.total+'</td><td>'+Math.round(x.right/x.total*100)+'%</td></tr>').join('')+'</tbody></table>':'<p>Complete a new practice session to build chapter analytics. Older attempts may not include question-level details.</p>')}
 document.addEventListener('DOMContentLoaded',renderMantraRevision);
 </script>
+<script src="./exam-engine.js"></script>
 </body></html>
 <script>
 function selectMantraSubject(button,subject){document.querySelectorAll('.ai-subject').forEach(function(item){item.classList.remove('selected')});button.classList.add('selected');var title=document.getElementById('mantraAiSubject');if(title)title.textContent=subject+' doubt solving';}
