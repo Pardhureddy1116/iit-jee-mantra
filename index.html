@@ -564,12 +564,37 @@ html[data-theme="light"] .back-link{color:#087da7}
 html[data-theme="light"] .profile-theme-options .theme-choice{background:#f3f7fb;color:#29445f;border-color:#cad9e7}
 html[data-theme="light"] .profile-theme-options .theme-choice[aria-pressed="true"]{background:#e4f3ff;color:#075a9c;border-color:#258bc5}
 
+
+/* NATIVE-FEEL APP LAUNCH SPLASH */
+#mantraSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#123b60 0%,#08182a 52%,#050d19 100%);color:#f4fbff;opacity:1;visibility:visible;transition:opacity .38s ease,visibility .38s ease}
+#mantraSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.mantra-splash-inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px;animation:mantraSplashRise .55s ease both}
+.mantra-splash-logo{width:104px;height:104px;border-radius:26px;box-shadow:0 0 42px #21c8f044,0 16px 40px #0007}
+.mantra-splash-name{margin:22px 0 3px;font-size:1.55rem;font-weight:900;letter-spacing:1.4px}
+.mantra-splash-name span{color:#39dff1}
+.mantra-splash-tagline{margin:0;color:#a9c5df;font-size:.88rem;letter-spacing:.6px}
+.mantra-splash-loader{width:118px;height:3px;margin-top:30px;border-radius:8px;background:#1b3852;overflow:hidden}
+.mantra-splash-loader:after{content:"";display:block;width:42%;height:100%;border-radius:8px;background:linear-gradient(90deg,#3283ff,#35e5ed);animation:mantraSplashProgress 1.15s ease-in-out infinite}
+@keyframes mantraSplashRise{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mantraSplashProgress{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#mantraSplash,.mantra-splash-inner{transition:none;animation:none}.mantra-splash-loader:after{animation:none;width:100%}}
+
 </style>
 <script>
 (function(){try{var t=localStorage.getItem('iitJeMantraTheme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
 </script>
 </head>
 <body>
+
+<div id="mantraSplash" role="status" aria-label="Loading IIT-JEE MANTRA">
+  <div class="mantra-splash-inner">
+    <img class="mantra-splash-logo" src="./icons/icon.svg" alt="">
+    <div class="mantra-splash-name">IIT-JEE <span>MANTRA</span></div>
+    <p class="mantra-splash-tagline">LEARN · PRACTISE · IMPROVE</p>
+    <div class="mantra-splash-loader" aria-hidden="true"></div>
+  </div>
+</div>
+
 <header><div class="wrap nav" id="nav">
 <a class="brand" href="#student-area">IIT-JEE <span>MANTRA</span></a>
 <div class="public-header-note">Your JEE Main preparation space</div>
@@ -2378,6 +2403,23 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
+<script>
+(function(){
+  var splash=document.getElementById('mantraSplash');
+  if(!splash)return;
+  var started=Date.now(),hidden=false;
+  function hideSplash(){
+    if(hidden)return;
+    hidden=true;
+    var delay=Math.max(0,650-(Date.now()-started));
+    setTimeout(function(){splash.classList.add('is-hidden');setTimeout(function(){splash.remove();},450);},delay);
+  }
+  window.addEventListener('load',hideSplash,{once:true});
+  setTimeout(hideSplash,1800);
+})();
+</script>
+
 </body></html>
 <script>
 function selectMantraSubject(button,subject){document.querySelectorAll('.ai-subject').forEach(function(item){item.classList.remove('selected')});button.classList.add('selected');var title=document.getElementById('mantraAiSubject');if(title)title.textContent=subject+' doubt solving';}
