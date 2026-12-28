@@ -1,7 +1,7 @@
 /* IIT-JEE MANTRA offline support.
    Cache only the public app shell and same-origin static assets.
    Firebase/auth/student data and cross-origin requests are never cached. */
-const CACHE_NAME = "jee-mantra-shell-v2";
+const CACHE_NAME = "jee-mantra-shell-v3";
 const APP_SHELL = new URL("./", self.registration.scope).href;
 const SHELL_FILES = [
   APP_SHELL,
