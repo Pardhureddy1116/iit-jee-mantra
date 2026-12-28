@@ -629,9 +629,70 @@ body.member-page-open main>section.member-page.active{
 .formula-search,.pyq-filter-row select{padding:11px;border:1px solid var(--line,#cbd5e1);border-radius:9px;background:var(--card-bg,#fff);color:var(--text,#172033)}
 .formula-item{padding:12px;border-bottom:1px solid var(--line,#dbe3ee)}.formula-item b{display:block;margin-bottom:6px}.formula-item code{white-space:normal;color:#087da5}
 .analytics-table{width:100%;border-collapse:collapse;margin-top:10px}.analytics-table th,.analytics-table td{text-align:left;padding:8px;border-bottom:1px solid var(--line,#dbe3ee)}
+
+/* CLEAN WHITE LIGHT THEME — consistent across the website, app and CBT */
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"] body{background:#fff;color:#172b43}
+html[data-theme="light"] body:before{display:none}
+html[data-theme="light"] header{background:rgba(255,255,255,.97);border-color:#e6edf5;box-shadow:0 3px 18px #17365b0a}
+html[data-theme="light"] .hero,html[data-theme="light"] .landing-auth{background:#f7faff;border-color:#e5edf6}
+html[data-theme="light"] .hero:after{display:none}
+html[data-theme="light"] .hero h1,html[data-theme="light"] .landing-heading h1{color:#142f4d;text-shadow:none}
+html[data-theme="light"] .hero p,html[data-theme="light"] .landing-heading p{color:#52677f}
+html[data-theme="light"] .hero .eyebrow{color:#087da7}
+html[data-theme="light"] .hero .btn.light{background:#eaf3ff;color:#145a9b;border-color:#cfe0f2}
+html[data-theme="light"] .study-card,html[data-theme="light"] .stat,html[data-theme="light"] .card,html[data-theme="light"] .quiz,html[data-theme="light"] .day,html[data-theme="light"] .subject-page,html[data-theme="light"] .auth-card,html[data-theme="light"] .dashboard-card,html[data-theme="light"] .chapter-content,html[data-theme="light"] .chapter-item,html[data-theme="light"] .topic-note,html[data-theme="light"] .solution-block,html[data-theme="light"] .lesson-subtopic,html[data-theme="light"] .insight-card{background:#fff;color:#203852;border-color:#e4ebf3;box-shadow:0 5px 20px #193b5c08}
+html[data-theme="light"] .practice,html[data-theme="light"] .auth-section{background:#f7f9fc;border-color:#e6edf5}
+html[data-theme="light"] .cta{background:#eef5fc;color:#173653;border:1px solid #dce8f3;box-shadow:none}
+html[data-theme="light"] .cta h2,html[data-theme="light"] .cta p{color:#173653}
+html[data-theme="light"] .profile-theme-panel{background:#fff;border-color:#dfe8f1;color:#203852}
+html[data-theme="light"] .profile-theme-panel p{color:#64788d}
+html[data-theme="light"] .profile-theme-options .theme-choice{background:#f7f9fc;color:#29445f;border-color:#d5e0eb}
+html[data-theme="light"] .profile-theme-options .theme-choice[aria-pressed="true"]{background:#eaf4ff;color:#075a9c;border-color:#258bc5}
+html[data-theme="light"] .landing-auth .auth-card{background:#fff;color:#203852;border-color:#e1eaf3;box-shadow:0 8px 28px #17365b0a}
+html[data-theme="light"] .landing-auth .auth-card h3,html[data-theme="light"] .landing-auth .auth-card label{color:#203852}
+html[data-theme="light"] .landing-auth .auth-card input{background:#fff;color:#1b3048;border-color:#cbd9e7}
+html[data-theme="light"] .public-insights .insight-card{background:#fff;border-color:#e1eaf3}
+html[data-theme="light"] .dash-welcome{background:#f1f7fd;border-color:#dce8f3}
+html[data-theme="light"] .dash-welcome h2,html[data-theme="light"] .dash-welcome p,html[data-theme="light"] .dash-orbit span{color:#173653}
+html[data-theme="light"] .dash-subject,html[data-theme="light"] .dash-quick-links>a,html[data-theme="light"] .dash-honesty-note{background:#fff;border-color:#e1eaf3;color:#203852}
+html[data-theme="light"] .student-sidebar{background:#fff;border-color:#e5edf5;color:#203852}
+html[data-theme="light"] .sidebar-brand,html[data-theme="light"] .sidebar-link{color:#29445f}
+html[data-theme="light"] .sidebar-link.active,html[data-theme="light"] .sidebar-link:hover{background:#edf5ff;color:#075a9c}
+html[data-theme="light"] .profile-card,html[data-theme="light"] .profile-goals,html[data-theme="light"] .profile-stat,html[data-theme="light"] .profile-subjects article,html[data-theme="light"] .profile-level{background:#fff;color:#203852;border-color:#e1eaf3;box-shadow:0 5px 20px #193b5c08}
+html[data-theme="light"] .profile-card h3,html[data-theme="light"] .profile-subhead h3,html[data-theme="light"] .profile-stat strong,html[data-theme="light"] .profile-subjects b{color:#173653}
+html[data-theme="light"] .profile-label,html[data-theme="light"] .profile-goals label,html[data-theme="light"] .profile-stat span,html[data-theme="light"] .profile-stat small,html[data-theme="light"] .profile-subjects span{color:#60758a}
+html[data-theme="light"] .profile-goals input,html[data-theme="light"] .profile-goals select{background:#fff;color:#203852;border-color:#d5e0eb}
+html[data-theme="light"] .pyq-viewer-card,html[data-theme="light"] .pyq-year-card,html[data-theme="light"] .pyq-next-step{background:#fff;color:#203852;border-color:#e1eaf3}
+html[data-theme="light"] .pyq-viewer-heading h3,html[data-theme="light"] .pyq-year-card h3,html[data-theme="light"] .pyq-next-step h3{color:#173653}
+html[data-theme="light"] .pyq-viewer-heading p,html[data-theme="light"] .pyq-viewer-controls label,html[data-theme="light"] .pyq-viewer-footnote,html[data-theme="light"] .pyq-year-card p,html[data-theme="light"] .pyq-next-step p{color:#60758a}
+html[data-theme="light"] .revision-item,html[data-theme="light"] .formula-item,html[data-theme="light"] .analytics-panel{background:#fff;color:#203852;border-color:#e1eaf3}
+html[data-theme="light"] .revision-item h4,html[data-theme="light"] .analytics-panel h3{color:#173653}
+html[data-theme="light"] footer{background:#f4f7fb;color:#425b73;border-color:#e3eaf2}
+html[data-theme="light"] #mantraSplash{background:#fff;color:#173653}
+html[data-theme="light"] #mantraSplash .mantra-splash-loader{border-color:#dce8f3;border-top-color:#2563eb}
+html[data-theme="light"] #mantraExamSetup,html[data-theme="light"] #mantraExamWorkspace,html[data-theme="light"] #mantraExamResult{background:#fff;color:#203852;border-color:#dce6f0;box-shadow:0 8px 28px #17365b0b}
+html[data-theme="light"] #mantraExamSetup h3,html[data-theme="light"] .me-test-card h4,html[data-theme="light"] .me-palette-panel h4,html[data-theme="light"] .me-question-head strong,html[data-theme="light"] #mantraExamQuestion h3{color:#173653}
+html[data-theme="light"] .me-intro,html[data-theme="light"] .me-test-card p,html[data-theme="light"] .me-disclaimer,html[data-theme="light"] .me-question-head span,html[data-theme="light"] .me-palette-legend span,html[data-theme="light"] .me-numeric-label,html[data-theme="light"] .me-submit-wrap p{color:#60758a}
+html[data-theme="light"] .me-test-card,html[data-theme="light"] .me-exam-top,html[data-theme="light"] .me-exam-subjects,html[data-theme="light"] .me-palette-panel,html[data-theme="light"] .me-submit-wrap{background:#f7f9fc;border-color:#e1eaf3}
+html[data-theme="light"] .me-exam-brand{color:#173653}
+html[data-theme="light"] .me-exam-title{color:#60758a}
+html[data-theme="light"] #mantraExamTimer{background:#fff;color:#075a9c;border-color:#cbdceb}
+html[data-theme="light"] .me-exam-subjects span{color:#60758a}
+html[data-theme="light"] .me-exam-subjects button,html[data-theme="light"] .me-option,html[data-theme="light"] .me-question-actions button{background:#fff;color:#29445f;border-color:#d5e0eb}
+html[data-theme="light"] .me-exam-subjects button.active,html[data-theme="light"] .me-option.selected{background:#eaf4ff;color:#075a9c;border-color:#258bc5}
+html[data-theme="light"] .me-option-letter{background:#edf4fb;color:#075a9c}
+html[data-theme="light"] .me-question-meta{color:#087da7}
+html[data-theme="light"] .me-palette-summary div,html[data-theme="light"] .me-result-metrics div,html[data-theme="light"] .me-subject-results>div,html[data-theme="light"] .me-review-list article{background:#f8fafc;color:#203852;border-color:#e1eaf3}
+html[data-theme="light"] .me-palette-summary b,html[data-theme="light"] .me-result-metrics b{color:#173653}
+html[data-theme="light"] .me-palette-summary small,html[data-theme="light"] .me-result-metrics span,html[data-theme="light"] .me-subject-results small,html[data-theme="light"] .me-review-list p{color:#60758a}
+html[data-theme="light"] .me-result-head h2,html[data-theme="light"] .me-subject-results strong{color:#087da7}
+html[data-theme="light"] .me-result-head p{color:#60758a}
+html[data-theme="light"] .me-review-list h4{color:#087da7}
+
 </style>
 <script>
-(function(){try{var t=localStorage.getItem('iitJeMantraTheme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+(function(){try{var t=localStorage.getItem('iitJeMantraTheme');if(t!=='light'&&t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
 </head>
 <body>
@@ -1074,12 +1135,12 @@ document.getElementById('year').textContent=new Date().getFullYear();
  const root=document.documentElement,buttons=document.querySelectorAll('[data-theme-choice]'),message=document.getElementById('profileThemeMessage');
  function applyTheme(theme,save){
   theme=theme==='light'?'light':'dark';
-  root.setAttribute('data-theme',theme);
+  root.setAttribute('data-theme',theme);\n   var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute('content',theme==='light'?'#ffffff':'#071326');
   buttons.forEach(function(button){button.setAttribute('aria-pressed',String(button.getAttribute('data-theme-choice')===theme));});
   if(message)message.textContent=(theme==='light'?'Light':'Dark')+' mode is currently selected.';
   if(save){try{localStorage.setItem('iitJeMantraTheme',theme);}catch(e){if(message)message.textContent='Theme changed for this visit, but could not be saved on this device.';}}
  }
- let initial='dark';try{initial=localStorage.getItem('iitJeMantraTheme')==='light'?'light':'dark';}catch(e){}
+ let initial='light';try{initial=localStorage.getItem('iitJeMantraTheme')==='dark'?'dark':'light';}catch(e){}
  applyTheme(initial,false);
  buttons.forEach(function(button){button.addEventListener('click',function(){applyTheme(button.getAttribute('data-theme-choice'),true);});});
 })();
