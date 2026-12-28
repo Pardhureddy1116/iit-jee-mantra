@@ -579,6 +579,20 @@ html[data-theme="light"] .profile-theme-options .theme-choice[aria-pressed="true
 @keyframes mantraSplashProgress{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
 @media(prefers-reduced-motion:reduce){#mantraSplash,.mantra-splash-inner{transition:none;animation:none}.mantra-splash-loader:after{animation:none;width:100%}}
 
+
+/* SMOOTH IN-APP PAGE TRANSITIONS */
+@keyframes mantraPageEnter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+body.member-page-open main>section.member-page.active{
+  animation:mantraPageEnter .24s ease-out both;
+  will-change:opacity,transform;
+}
+@media(prefers-reduced-motion:reduce){
+  body.member-page-open main>section.member-page.active{animation:none;will-change:auto}
+}
+
 </style>
 <script>
 (function(){try{var t=localStorage.getItem('iitJeMantraTheme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
@@ -1013,7 +1027,7 @@ function showMemberPage(page){
   document.body.classList.add('member-page-open');
   target.classList.add('active');
   setSidebarActive(document.querySelector('.sidebar-link[ href="#'+page+'"]'));
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0,0);
  }
 }
 function openSubjectPage(s){document.querySelectorAll("#subjectPages .subject-page").forEach(function(p){p.classList.add("hidden")});var p=document.getElementById(s+"Page");if(p){document.getElementById("subjectPages").classList.remove("hidden");p.classList.remove("hidden");document.getElementById("subjectPages").scrollIntoView({behavior:"smooth"})}}function closeSubjectPages(){document.getElementById("subjectPages").classList.add("hidden");document.getElementById("student-area").scrollIntoView({behavior:"smooth"})}
