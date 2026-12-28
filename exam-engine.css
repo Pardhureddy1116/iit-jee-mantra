@@ -1,0 +1,82 @@
+/* MANTRA CBT EXAM INTERFACE */
+#mantraExamSetup{margin:30px 0;padding:24px;border:1px solid #28516d;border-radius:20px;background:linear-gradient(145deg,#102a43,#0b1c30);color:#eaf6ff;box-shadow:0 18px 44px #0004}
+#mantraExamSetup h3{margin:0 0 8px;color:#f4f9ff;font-size:1.35rem}
+.me-intro{color:#b2c7dc;margin:0 0 20px;line-height:1.65}
+.me-test-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.me-test-card{border:1px solid #315a75;border-radius:15px;padding:18px;background:linear-gradient(145deg,#0d2035,#102a43)}
+.me-test-card h4{margin:0 0 8px;color:#effaff}
+.me-test-card p{color:#a9c2d7;font-size:.88rem;min-height:66px}
+.me-test-card small{display:block;color:#70e5ee;margin:8px 0 14px}
+.me-test-card .btn{width:100%}
+.me-bank-info{margin:16px 0 0;padding:12px 14px;border:1px solid #28516d;border-radius:11px;background:#07192a;color:#a9c7dc;font-size:.85rem}
+.me-disclaimer{margin-top:12px;color:#91a9c1;font-size:.82rem;line-height:1.55}
+#meResumeCard{margin:16px 0;padding:15px;border:1px solid #1d8b9b;border-radius:12px;background:#0b3440;color:#d9fbff}
+#meResumeCard p{margin:4px 0 10px;color:#b7dce3}
+#mantraExamWorkspace{display:none;margin:26px 0;padding:0;border:1px solid #31516d;border-radius:18px;overflow:hidden;background:#09192b;color:#eaf5ff;box-shadow:0 18px 50px #0005}
+#mantraExamWorkspace.active{display:block}
+.me-exam-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px;background:#102b45;border-bottom:1px solid #31516d}
+.me-exam-brand{font-weight:850;color:#effaff;letter-spacing:.3px}
+.me-exam-title{color:#9fc0d8;font-size:.82rem}
+#mantraExamTimer{font-size:1.2rem;font-weight:900;letter-spacing:1px;color:#65eff2;background:#061321;border:1px solid #2c6578;border-radius:10px;padding:8px 13px;font-variant-numeric:tabular-nums}
+#mantraExamTimer.urgent{color:#ff9b9b;border-color:#a54b5c}
+.me-exam-subjects{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;background:#0b2034;border-bottom:1px solid #284862}
+.me-exam-subjects span{color:#a8c4da;font-size:.8rem;margin:auto 6px auto 0}
+.me-exam-subjects button{border:1px solid #345c78;border-radius:8px;background:#102b45;color:#cce4f6;padding:8px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.me-exam-subjects button.active{background:#0d6171;border-color:#36d8e6;color:#fff}
+.me-exam-body{display:grid;grid-template-columns:minmax(0,1fr) 280px;min-height:520px}
+.me-question-panel{padding:24px;min-width:0}
+.me-question-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #284862;padding-bottom:13px;margin-bottom:18px}
+.me-question-head strong{color:#eaf7ff}
+.me-question-head span{font-size:.83rem;color:#9db9d1}
+.me-question-meta{font-size:.75rem;color:#65dce9;font-weight:850;letter-spacing:.7px;text-transform:uppercase;margin-bottom:12px}
+#mantraExamQuestion h3{font-size:1.12rem;line-height:1.8;font-weight:650;color:#eff7ff;margin:10px 0 22px;white-space:pre-wrap}
+.me-options{display:grid;gap:12px;max-width:800px}
+.me-option{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;padding:14px;border:1px solid #31516d;border-radius:11px;background:#0d2238;color:#e6f4ff;font:inherit;cursor:pointer;line-height:1.6}
+.me-option:hover{border-color:#3bbdd1;background:#102c45}
+.me-option.selected{border-color:#39d8e6;background:#0d3a4a;box-shadow:inset 0 0 0 1px #39d8e6}
+.me-option-letter{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#193c59;color:#78e7f1;font-weight:850}
+.me-numeric-label{display:block;color:#b8d0e3;font-weight:700;margin:16px 0 8px}
+.me-numeric-input{max-width:280px!important;font-size:1.1rem!important}
+.me-question-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid #284862}
+.me-question-actions button{padding:10px 13px;border-radius:9px;border:1px solid #355b77;background:#102b45;color:#d9efff;font:inherit;font-size:.85rem;cursor:pointer}
+.me-question-actions .primary{background:linear-gradient(110deg,#2563eb,#08a9c5);border-color:#5bdcf1;color:#fff;font-weight:800}
+.me-question-actions .review{border-color:#b78a42;color:#ffe0a4}
+.me-question-actions .danger{border-color:#90505c;color:#ffc4cd}
+.me-palette-panel{padding:20px;background:#0c2034;border-left:1px solid #284862}
+.me-palette-panel h4{margin:0 0 12px;color:#eff8ff}
+.me-palette-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 17px}
+.me-palette-legend span{font-size:.72rem;color:#a9c2d7;display:flex;align-items:center;gap:6px}
+.me-legend-dot{width:10px;height:10px;border-radius:3px;display:inline-block;background:#40536a}
+.me-legend-dot.answered{background:#14966e}.me-legend-dot.review{background:#8c5ac5}.me-legend-dot.unanswered{background:#bd5965}.me-legend-dot.visited{background:#40536a}
+.me-palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:300px;overflow:auto;padding:2px}
+.me-palette-q{min-height:34px;border:1px solid #40536a;border-radius:7px;background:#152b41;color:#d9e8f7;font-weight:800;cursor:pointer}
+.me-palette-q.current{outline:2px solid #5de5f1;outline-offset:1px}
+.me-palette-q.answered{background:#147b60;border-color:#1dbb8b;color:#fff}
+.me-palette-q.not-answered{background:#7c3544;border-color:#b95d70;color:#fff}
+.me-palette-q.review{background:#64428c;border-color:#a17bd0;color:#fff}
+.me-palette-q.answered-review{background:#237e8a;border-color:#67dce5;color:#fff}
+.me-palette-q.not-visited{background:#26394d;border-color:#40536a;color:#d9e8f7}
+.me-palette-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.me-palette-summary div{padding:9px;border:1px solid #294963;border-radius:8px;background:#0a1929}
+.me-palette-summary b{display:block;font-size:1.05rem;color:#e8f8ff}
+.me-palette-summary small{font-size:.7rem;color:#9fb6cc}
+.me-submit-wrap{padding:14px 20px;background:#0b1c2d;border-top:1px solid #284862;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.me-submit-wrap p{font-size:.8rem;color:#9fb6cc;margin:0}
+.me-submit-wrap button{border:0;border-radius:9px;padding:11px 17px;background:#b83f54;color:#fff;font-weight:850;cursor:pointer}
+#mantraExamResult{display:none;margin:25px 0;padding:24px;border:1px solid #31516d;border-radius:18px;background:#0b1d30;color:#eaf6ff}
+#mantraExamResult.active{display:block}
+.me-result-head{text-align:center;padding:15px 0 20px}
+.me-result-head h2{font-size:2.8rem;color:#66e8f2;margin:10px 0}
+.me-result-head p{color:#a9c2d7}
+.me-result-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.me-result-metrics div,.me-subject-results>div{padding:14px;border:1px solid #294963;border-radius:11px;background:#10243a;text-align:center}
+.me-result-metrics b{display:block;font-size:1.45rem;color:#e9f8ff}
+.me-result-metrics span,.me-subject-results small{display:block;color:#a8bfd4;font-size:.78rem}
+.me-subject-results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 24px}
+.me-subject-results strong{display:block;color:#65e8f2;font-size:1.15rem;margin:6px 0}
+.me-review-list{display:grid;gap:10px;margin:14px 0 22px}
+.me-review-list article{padding:15px;border:1px solid #2a4861;border-radius:10px;background:#0e2439}
+.me-review-list h4{margin:0 0 8px;color:#70e7ef}
+.me-review-list p{color:#c6d8e9;line-height:1.65;margin:7px 0}
+@media(max-width:850px){.me-test-grid{grid-template-columns:1fr}.me-test-card p{min-height:0}.me-exam-body{grid-template-columns:1fr}.me-palette-panel{border-left:0;border-top:1px solid #284862}.me-palette-grid{grid-template-columns:repeat(8,1fr);max-height:220px}.me-palette-legend{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:520px){#mantraExamSetup{padding:17px}.me-exam-top{padding:12px;align-items:flex-start}.me-exam-brand{font-size:.85rem}.me-exam-title{font-size:.72rem}.me-question-panel{padding:16px}.me-palette-panel{padding:15px}.me-palette-grid{grid-template-columns:repeat(6,1fr)}.me-result-metrics{grid-template-columns:repeat(2,1fr)}.me-subject-results{grid-template-columns:1fr}.me-submit-wrap{align-items:flex-start;flex-direction:column}.me-exam-subjects{padding:10px}.me-question-actions button{flex:1 1 auto}}
