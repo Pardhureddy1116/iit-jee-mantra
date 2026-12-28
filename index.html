@@ -593,6 +593,12 @@ body.member-page-open main>section.member-page.active{
   body.member-page-open main>section.member-page.active{animation:none;will-change:auto}
 }
 
+
+/* NETWORK STATUS NOTICE */
+#mantraNetworkNotice{position:fixed;left:50%;top:12px;z-index:99990;transform:translate(-50%,-14px);width:min(92vw,560px);padding:11px 15px;border:1px solid #2b6a87;border-radius:12px;background:#0b263c;color:#e8faff;box-shadow:0 12px 34px #0007;font-size:.88rem;font-weight:650;text-align:center;opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
+#mantraNetworkNotice.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#mantraNetworkNotice.offline{border-color:#d49a43;background:#382812;color:#fff1d6}
+
 </style>
 <script>
 (function(){try{var t=localStorage.getItem('iitJeMantraTheme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
@@ -600,6 +606,7 @@ body.member-page-open main>section.member-page.active{
 </head>
 <body>
 
+<div id="mantraNetworkNotice" role="status" aria-live="polite"></div>
 <div id="mantraSplash" role="status" aria-label="Loading IIT-JEE MANTRA">
   <div class="mantra-splash-inner">
     <img class="mantra-splash-logo" src="./icons/icon.svg" alt="">
@@ -2431,6 +2438,30 @@ if ('serviceWorker' in navigator) {
   }
   window.addEventListener('load',hideSplash,{once:true});
   setTimeout(hideSplash,1800);
+})();
+</script>
+
+
+<script>
+(function(){
+  var notice=document.getElementById('mantraNetworkNotice');
+  if(!notice)return;
+  var hideTimer;
+  function showNetworkState(){
+    clearTimeout(hideTimer);
+    if(!navigator.onLine){
+      notice.classList.add('offline','visible');
+      notice.textContent='You are offline. The saved app shell may open, but sign-in and cloud sync need internet.';
+    }else{
+      notice.classList.remove('offline');
+      notice.classList.add('visible');
+      notice.textContent='You are back online.';
+      hideTimer=setTimeout(function(){notice.classList.remove('visible');},2600);
+    }
+  }
+  window.addEventListener('offline',showNetworkState);
+  window.addEventListener('online',showNetworkState);
+  if(!navigator.onLine)showNetworkState();
 })();
 </script>
 
