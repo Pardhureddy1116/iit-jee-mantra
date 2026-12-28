@@ -479,6 +479,25 @@ body.member-page-open footer{margin-top:0}
 #questionBank .qb-results .mock-review-item{color:#172033}
 
 
+
+/* IN-APP NTA PYQ PDF VIEWER */
+.pyq-viewer-card{margin:22px 0;padding:20px;border:1px solid #28516d;border-radius:18px;background:linear-gradient(145deg,#102b44,#091b2d);color:#eaf6ff}
+.pyq-viewer-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.pyq-viewer-heading h3{margin:8px 0;color:#f5fbff;font-size:1.3rem}
+.pyq-viewer-heading p{margin:0;color:#b5c9dc;line-height:1.6}
+.pyq-verified-tag{flex:none;padding:7px 10px;border:1px solid #2c8b83;border-radius:999px;color:#8bf0d2;background:#0d3a3b;font-size:.72rem;font-weight:800}
+.pyq-viewer-controls{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:18px 0}
+.pyq-viewer-controls label{display:grid;gap:7px;flex:1 1 300px;color:#b9d1e4;font-size:.83rem;font-weight:750}
+.pyq-viewer-controls select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #355b77;border-radius:9px;background:#071a2c;color:#eaf6ff;font:inherit}
+.pyq-pdf-frame{display:block;width:100%;height:78vh;min-height:540px;border:1px solid #365a75;border-radius:12px;background:#fff}
+.pyq-viewer-footnote{font-size:.8rem;line-height:1.6;color:#9fb8cd;margin:12px 0 0}
+.pyq-archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+@media(max-width:650px){.pyq-viewer-card{padding:13px}.pyq-viewer-heading{flex-direction:column}.pyq-pdf-frame{height:70vh;min-height:430px}.pyq-archive-grid{grid-template-columns:1fr}.pyq-viewer-controls .btn{width:100%;text-align:center}}
+html[data-theme="light"] .pyq-viewer-card{background:#f7fbff;border-color:#cbdbea;color:#17324d}
+html[data-theme="light"] .pyq-viewer-heading h3{color:#17324d}
+html[data-theme="light"] .pyq-viewer-heading p,html[data-theme="light"] .pyq-viewer-controls label,html[data-theme="light"] .pyq-viewer-footnote{color:#536b82}
+html[data-theme="light"] .pyq-viewer-controls select{background:#fff;color:#17324d;border-color:#cbdbea}
+
 /* JEE MAIN PYQ LIBRARY */
 .pyq-source-note{padding:16px 18px;border:1px solid #2d6a86;border-radius:12px;background:#0b263b;color:#c8e5f5;line-height:1.65;margin:18px 0 24px}
 .pyq-year-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -889,28 +908,45 @@ body.member-page-open main>section.member-page.active{
   <button class="back-link page-back" type="button" onclick="showMemberPage('dashboard')">← Back to dashboard</button>
   <div class="section-head"><div class="kicker">OFFICIAL PREVIOUS YEAR PAPERS</div><h2>JEE Main PYQ Library</h2><p>Find official JEE Main question papers by examination year. Start with a full paper, then use Question Practice for chapter-wise drills.</p></div>
   <div class="pyq-source-note"><b>Official-source policy:</b> These links open NTA-hosted papers and documents. IIT-JEE MANTRA does not reproduce or relabel third-party question sets as official PYQs.</div>
-  <div class="pyq-filter-row"><label>Year <select id="pyqYearFilter" onchange="filterMantraPYQ()"><option value="all">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="older">Older</option></select></label><label>Resource <select id="pyqTypeFilter" onchange="filterMantraPYQ()"><option value="all">All resources</option><option value="paper">Question papers</option><option value="archive">Archives</option><option value="key">Answer keys</option></select></label></div>
-  <div class="pyq-year-grid">
-   <article class="pyq-year-card" data-pyq-year="2026" data-pyq-type="paper">
-    <span class="pyq-year-tag">LATEST AVAILABLE</span><h3>JEE Main 2026</h3>
-    <p>Open the official NTA JEE Main website. The Question Papers menu lists 2026 B.Tech shift-wise papers.</p>
-    <a class="btn" href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer">Open 2026 papers at NTA ↗</a>
-   </article>
-   <article class="pyq-year-card" data-pyq-year="2025" data-pyq-type="paper">
-    <span class="pyq-year-tag">SESSION-WISE PAPERS</span><h3>JEE Main 2025</h3>
-    <p>Browse the official NTA table of 2025 question papers, including B.Tech shifts from both sessions.</p>
-    <a class="btn" href="https://jeemain.nta.nic.in/question-papers-2025/" target="_blank" rel="noopener noreferrer">Open 2025 papers at NTA ↗</a>
-   </article>
-   <article class="pyq-year-card" data-pyq-year="older" data-pyq-type="archive">
-    <span class="pyq-year-tag">OLDER YEARS</span><h3>NTA Paper Archive</h3>
-    <p>Use NTA's archive to locate older JEE Main examination resources and year-wise notices.</p>
-    <a class="btn light" href="https://jeemain.nta.nic.in/document-category/archive/" target="_blank" rel="noopener noreferrer">Browse NTA archive ↗</a>
-   </article>
-   <article class="pyq-year-card" data-pyq-year="all" data-pyq-type="key">
-    <span class="pyq-year-tag">ANSWER KEY REFERENCE</span><h3>Official answer keys</h3>
-    <p>Check NTA's official documents for final answer keys and examination notices when reviewing a paper.</p>
-    <a class="btn light" href="https://jeemain.nta.nic.in/documents/" target="_blank" rel="noopener noreferrer">Open NTA documents ↗</a>
-   </article>
+  <div class="pyq-viewer-card">
+   <div class="pyq-viewer-heading"><div><span class="pyq-year-tag">OFFICIAL NTA PDF VIEWER</span><h3>Attempt a previous-year paper</h3><p>Select an available B.Tech paper below. The original NTA-hosted PDF opens inside MANTRA.</p></div><span class="pyq-verified-tag">NTA source</span></div>
+   <div class="pyq-viewer-controls">
+    <label for="mantraPYQSelect">Year and examination shift
+     <select id="mantraPYQSelect" onchange="setMantraPYQPaper(this.value)">
+      <optgroup label="JEE Main 2026">
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/202604092096865379.pdf">2 April 2026 · Shift 1</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409481957146.pdf">2 April 2026 · Shift 2</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/202604091916616339.pdf">4 April 2026 · Shift 1</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409432593766.pdf">4 April 2026 · Shift 2</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409828731207.pdf">5 April 2026 · Shift 1</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409829414602.pdf">5 April 2026 · Shift 2</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/202604092007095665.pdf">6 April 2026 · Shift 1</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409725707538.pdf">6 April 2026 · Shift 2</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409932754345.pdf">8 April 2026 · Shift 2</option>
+      </optgroup>
+      <optgroup label="JEE Main 2025">
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611201173848642.pdf">28 January 2025 · Shift 1</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/20261120569639672.pdf">23 January 2025 · Shift 2</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611201861541815.pdf">2 April 2025 · Shift 2</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/20261120756935664.pdf">8 April 2025 · Shift 2</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/20261120998443382.pdf">7 April 2025 · Shift 2</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611201193130010.pdf">7 April 2025 · Shift 1</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611201015393057.pdf">4 April 2025 · Shift 2</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/2026112022376238.pdf">4 April 2025 · Shift 1</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/2026112014447862.pdf">3 April 2025 · Shift 2</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611201343557125.pdf">3 April 2025 · Shift 1</option>
+       <option value="https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/2026112046597796.pdf">2 April 2025 · Shift 1</option>
+      </optgroup>
+     </select>
+    </label>
+    <a id="mantraPYQOpenOriginal" class="btn light" href="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/202604092096865379.pdf" target="_blank" rel="noopener noreferrer">Open original PDF ↗</a>
+   </div>
+   <iframe id="mantraPYQFrame" class="pyq-pdf-frame" title="Official NTA JEE Main previous-year question paper" src="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/202604092096865379.pdf" loading="lazy"></iframe>
+   <p class="pyq-viewer-footnote">The PDF is served directly by NTA's document host and displayed here. Use the PDF viewer controls to zoom or print. If your browser blocks the embedded preview, choose “Open original PDF”. This is a paper viewer, not an interactive answer sheet yet.</p>
+  </div>
+  <div class="pyq-archive-grid">
+   <article class="pyq-year-card"><span class="pyq-year-tag">OFFICIAL ARCHIVE</span><h3>Older JEE Main papers</h3><p>Find additional years and examination resources in NTA's archive.</p><a class="btn light" href="https://jeemain.nta.nic.in/document-category/archive/" target="_blank" rel="noopener noreferrer">Browse NTA archive ↗</a></article>
+   <article class="pyq-year-card"><span class="pyq-year-tag">ANSWER KEY REFERENCE</span><h3>Official answer keys</h3><p>Check NTA documents for final answer keys and notices when reviewing a paper.</p><a class="btn light" href="https://jeemain.nta.nic.in/documents/" target="_blank" rel="noopener noreferrer">Open NTA documents ↗</a></article>
   </div>
   <div class="pyq-next-step"><h3>Chapter-wise practice</h3><p>After attempting a full paper, practise a specific topic in the original question bank. Those questions are clearly labelled as MANTRA practice questions, not official PYQs.</p><button class="btn" type="button" onclick="showMemberPage('questionBank')">Go to Question Practice →</button></div>
   <p class="pyq-footnote">NTA may update or reorganise its pages. If a paper is not listed, use the official archive or documents page. IIT-JEE MANTRA is an independent student project and is not affiliated with NTA.</p>
@@ -2574,6 +2610,19 @@ function renderMantraChapterAnalytics(attempts){var host=document.getElementById
 document.addEventListener('DOMContentLoaded',renderMantraRevision);
 </script>
 <script src="./exam-engine.js"></script>
+
+<script>
+function setMantraPYQPaper(url){
+ var frame=document.getElementById('mantraPYQFrame');
+ var link=document.getElementById('mantraPYQOpenOriginal');
+ var select=document.getElementById('mantraPYQSelect');
+ if(!frame||!link||!select)return;
+ var valid=Array.from(select.options).some(function(option){return option.value===url;});
+ if(!valid)return;
+ frame.src=url;
+ link.href=url;
+}
+</script>
 </body></html>
 <script>
 function selectMantraSubject(button,subject){document.querySelectorAll('.ai-subject').forEach(function(item){item.classList.remove('selected')});button.classList.add('selected');var title=document.getElementById('mantraAiSubject');if(title)title.textContent=subject+' doubt solving';}
