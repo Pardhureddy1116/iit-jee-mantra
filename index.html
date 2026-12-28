@@ -1135,7 +1135,8 @@ document.getElementById('year').textContent=new Date().getFullYear();
  const root=document.documentElement,buttons=document.querySelectorAll('[data-theme-choice]'),message=document.getElementById('profileThemeMessage');
  function applyTheme(theme,save){
   theme=theme==='light'?'light':'dark';
-  root.setAttribute('data-theme',theme);\n   var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute('content',theme==='light'?'#ffffff':'#071326');
+  root.setAttribute('data-theme',theme);
+   var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute('content',theme==='light'?'#ffffff':'#071326');
   buttons.forEach(function(button){button.setAttribute('aria-pressed',String(button.getAttribute('data-theme-choice')===theme));});
   if(message)message.textContent=(theme==='light'?'Light':'Dark')+' mode is currently selected.';
   if(save){try{localStorage.setItem('iitJeMantraTheme',theme);}catch(e){if(message)message.textContent='Theme changed for this visit, but could not be saved on this device.';}}
